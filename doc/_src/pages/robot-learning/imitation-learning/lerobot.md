@@ -1,12 +1,12 @@
 ---
-title: Train your first tactile policy
-sidebar_label: Train a policy
-description: Add touch to ACT with LeFlexiTac's flags, then train it with and without touch, on an SO-100/101 arm or from public data.
+title: Example with LeRobot
+sidebar_label: Example with LeRobot
+description: Add touch to ACT on LeFlexiTac's LeRobot fork, train it with and without touch on an SO-100/101 arm or from public data, then check that touch made the difference.
 ---
 
 [LeFlexiTac](https://tna001-ai.github.io/LeFlexiTac/) brings FlexiTac to [LeRobot](https://github.com/huggingface/lerobot) on SO-100/101 arms. Its lightest policy, ACT (Action Chunking with Transformers), is the shortest path to a first tactile policy: train it twice on the same demonstrations, once with touch and once without, and compare. The commands come from LeFlexiTac's docs, **steps 08–10** of its [reproduction guide](https://tna001-ai.github.io/LeFlexiTac/docs.html#reproduction), which also has them for Diffusion Policy, Pi0.5 and SmolVLA. If the two ever differ, follow LeFlexiTac's.
 
-Why touch helps: [Imitation learning with touch](/doc/robot-learning/imitation-learning/#why). How it enters ACT: [a separate tactile encoder](/doc/robot-learning/imitation-learning/#separate).
+Why touch helps: [Imitation learning with touch](/doc/robot-learning/imitation-learning/#why). How it enters ACT: [Separate tactile encoder](/doc/robot-learning/imitation-learning/separate-encoder/).
 
 <div class="routes">
 <a class="route" href="#with-robot"><b>With a robot</b><span>An SO-100/101 arm and one sensor</span><ol><li>Set up the arm, the sensor and a task</li><li>Record demonstrations</li><li>Train with and without touch</li><li>Run both and compare</li></ol></a>
@@ -128,7 +128,7 @@ lerobot-train \
 </details>
 
 #### Run both and compare
-Give both policies the same trials, from the same object placements and starting poses, so touch is the only difference ([Compare fairly](/doc/robot-learning/imitation-learning/evaluate/#fair) has the full list). Roll each checkpoint out on the arm with the full record command from step 2, with these lines changed or added:
+Give both policies the same trials, from the same object placements and starting poses, so touch is the only difference ([Compare fairly](#fair) has the full list). Roll each checkpoint out on the arm with the full record command from step 2, with these lines changed or added:
 
 ```bash title="Run with touch"
   --dataset.repo_id=${HF_USER}/eval_act_tactile_pen_bag \
@@ -138,7 +138,7 @@ Give both policies the same trials, from the same object placements and starting
   --policy.path=YOUR_CHECKPOINT_PATH
 ```
 
-LeFlexiTac's step 10 has the whole command. For the vision-only policy, also leave out `--robot.tactile_sensors`, and give it its own `--dataset.repo_id` and checkpoint. Run ACT at the 30 fps you recorded at. Then [evaluate](/doc/robot-learning/imitation-learning/evaluate/) the two side by side.
+LeFlexiTac's step 10 has the whole command. For the vision-only policy, also leave out `--robot.tactile_sensors`, and give it its own `--dataset.repo_id` and checkpoint. Run ACT at the 30 fps you recorded at. Then [evaluate](#evaluate) the two side by side.
 ::::
 
 ## Without a robot {#no-robot}
@@ -170,5 +170,52 @@ LeRobot's `lerobot-dataset-viz` plays an episode's camera video, joint positions
 Run the two [training commands](#train-with-and-without-touch) with `--dataset.repo_id=Tna001/tactile_test_tube_pyflexitac` and names of your own. Or skip training: the two checkpoints above were trained that way, for 100,000 steps with a batch size of 32.
 
 #### Compare their predictions
-Run both policies on the same recorded frames and compare their actions with the demonstrated ones, then give the tactile one [the wrong touch](/doc/robot-learning/imitation-learning/evaluate/#uses-touch) and see how much its actions change. There's no ready-made script for this yet. The published checkpoints trained on all 64 episodes, so to test on episodes a policy hasn't seen, train your own on part of them (`--dataset.episodes` takes the list). And predictions on recorded frames show what a policy uses, not whether it succeeds: only trials on a robot show that.
+Run both policies on the same recorded frames and compare their actions with the demonstrated ones, then give the tactile one [the wrong touch](#uses-touch) and see how much its actions change. There's no ready-made script for this yet. The published checkpoints trained on all 64 episodes, so to test on episodes a policy hasn't seen, train your own on part of them (`--dataset.episodes` takes the list). And predictions on recorded frames show what a policy uses, not whether it succeeds: only trials on a robot show that.
 ::::
+
+## Evaluate your tactile policy {#evaluate}
+
+A tactile policy can beat a vision-only one for reasons other than touch. Two questions settle that: did touch make the difference, and does the policy really use it? The examples come from LeFlexiTac, 3D-ViTac and Touch in the Wild, the open projects in [Imitation learning with touch](/doc/robot-learning/imitation-learning/#integrate).
+
+Most checks need trials on a robot. If you trained [without one](#no-robot), you can still give the tactile policy [the wrong touch](#uses-touch) on recorded frames. LeFlexiTac's public checkpoints trained on all 64 episodes, so train your own on part of them to keep some unseen.
+
+### Compare fairly {#fair}
+
+A higher success rate shows touch helped only if touch is the one thing that changed:
+
+- **The same demonstrations.** Train both policies on one dataset, and switch touch off in the vision-only one with `--policy.use_tactile=false` ([touch flags](#configure)). This vision-only twin is the one ablation LeFlexiTac's code supports directly.
+- **The same training.** Keep the steps, batch size, learning rate and seed. Most of LeFlexiTac's published pairs of ACT, Diffusion Policy and SmolVLA policies differ only in their tactile settings.
+- **The same evaluation.** Give both the same number of trials, from the same object placements and starting poses.
+- **More than a success rate.** Note the step at which each one fails and how, and what it does after contact: whether it tries again, adjusts, or presses on. [3D-ViTac](https://binghao-huang.github.io/3D-ViTac/) and [Touch in the Wild](https://binghao-huang.github.io/touch_in_the_wild/) report success for every step of a task, not just the whole.
+
+### Does your policy use touch? {#uses-touch}
+
+These checks show how the tactile policy uses touch:
+
+- **Give it the wrong touch.** On recorded episodes it didn't train on, replace the tactile input during contact with zeros (no contact), or with frames from other moments, and compare the actions it predicts with those for the real input. If they barely change, the policy may rely only weakly on touch, at least in the states you tested. Touch may matter in just a few moments of contact, and zeros or swapped frames are inputs the policy never saw in training, so read the result with care. [Policy Consensus](/doc/robot-learning/imitation-learning/consensus/) runs this check through whole episodes: it adds noise to one sense at a time and tracks how much the actions change. On its marker task, vision leads the approach, and touch's influence rises sharply at contact while vision stays important ([paper](https://arxiv.org/abs/2509.23468), Sec. IV-C).
+- **Watch the moments touch should decide.** A missed grasp should lead to another try: in 3D-ViTac's egg task, when a person puts the egg back mid-grasp, the policy with touch grasps again ("Confirm the grasp" in [Why touch matters](/doc/robot-learning/imitation-learning/#why)). A tilted object should be straightened first: in Touch in the Wild's test-tube task, when a person knocks the tube tilted again, its policy reorients it before inserting.
+- **Check that touch reaches the policy.** LeFlexiTac's Pi0.5 and SmolVLA keep running without their tactile tokens if the robot has no tactile sensor configured, so pass `--robot.tactile_sensors` whenever you run a tactile policy.
+
+## Best practices {#tips}
+
+Before you conclude that touch doesn't help, check these. They are specific to touch, beyond the usual imitation-learning advice:
+
+| Topic | What to do |
+| --- | --- |
+| **Signal quality** | Before each session, press the pad and check that every row and column responds. Redo the baseline after mounting ([Good data](/doc/robot-learning/data-collection/#tips)), and, as the readings drift with temperature, once the sensor has been on for more than 30 minutes, as LeFlexiTac advises: restarting [`lerobot-record`](#record-demonstrations), which also runs the rollouts, takes a new one. |
+| **Normalization** | LeFlexiTac's maps keep the contact's shape but not its force ([why](/doc/get-started/pyflexitac/#normalized)). Its ACT also standardizes them with one mean and spread per column, computed over the whole dataset, so a column rarely pressed in training can give extreme values when it is. Look for `std` near 0 under `observation.tactile.primary` in the dataset's `meta/stats.json`. |
+| **Timing** | Record at 30 fps. ACT runs at that rate; LeFlexiTac trains Diffusion Policy, Pi0.5 and SmolVLA with `--policy.frame_stride=3` and runs them at 10 fps. Run a policy at the rate it was trained at, and process touch exactly as in the dataset: the same firmware, frame shape and normalization. |
+| **Feedback rate** | How often a policy reads touch depends on how many actions it runs per prediction. By default, ACT reads it once per 100 actions: every 3.3 s at 30 fps ([above](#feedback)). |
+
+## Where to go next {#next}
+
+:::cards
+#### VLA with touch | /doc/robot-learning/vla/ | book
+Language-conditioned policies: Pi0.5 and SmolVLA take the same `use_tactile` switch as ACT.
+
+#### Reinforcement learning | /doc/simulation/#vt-refine | sim
+Refine a visuo-tactile policy in simulation, as VT-Refine does.
+
+#### Pretraining | /doc/robot-learning/pretraining/ | net
+Learn reusable visuo-tactile features from large datasets, as Touch in the Wild does.
+:::

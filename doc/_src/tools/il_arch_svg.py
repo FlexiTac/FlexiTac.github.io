@@ -1,4 +1,4 @@
-"""Draw the ACT and Diffusion Policy architecture figures on Imitation learning as inline, theme-aware SVG.
+"""Draw the ACT, Diffusion Policy and 3D-ViTac figures on Imitation learning as inline, theme-aware SVG.
 
     python3 doc/_src/tools/il_arch_svg.py
 
@@ -8,16 +8,22 @@ ACT with --policy.n_tactile_tokens=4 at 224 x 224, Diffusion Policy with --polic
 --policy.frame_stride=3 and DDIM with 16 inference steps.
 
 The SVG uses CSS classes (.arch ... in doc/assets/docs.css) so it follows the light and dark themes. It is written
-into pages/robot-learning/imitation-learning.md between the <!-- arch:act --> / <!-- /arch:act --> and
+into pages/robot-learning/imitation-learning/separate-encoder.md between the <!-- arch:act --> / <!-- /arch:act --> and
 <!-- arch:dp --> / <!-- /arch:dp --> markers. The camera and tactile thumbnails (img/il-arch-cam.webp,
-img/il-arch-tac.webp) are cropped from LeFlexiTac's ACT figure. Standard library only.
+img/il-arch-tac.webp) are cropped from LeFlexiTac's ACT figure.
+
+The 3D-ViTac figure (<!-- arch:vitac --> markers, in pages/robot-learning/imitation-learning/3d-space.md) is redrawn from Figure 3 of the 3D-ViTac paper (Huang et al., CoRL
+2024, arXiv 2410.24091) with that figure's own point-cloud renders (img/il-3dv-*.webp, cropped from the authors'
+method_v5.pptx). Its numbers are the paper's for the two-arm tasks: 512 visual points (Sec. 4.2), 4 pads x 256 taxels,
+PointNet++ to 256 features (App. B.4). Standard library only.
 """
 import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
-PAGE = ROOT / "doc/_src/pages/robot-learning/imitation-learning.md"
+PAGES = ROOT / "doc/_src/pages/robot-learning/imitation-learning"
 CAM, TAC = "/doc/assets/img/il-arch-cam.webp", "/doc/assets/img/il-arch-tac.webp"
+V3D = {k: f"/doc/assets/img/il-3dv-{k}.webp" for k in ("raw", "visual", "maps", "tactile", "fused")}
 ACTION_FILLS = ["#ee9a8f", "#f5c98a", "#f3e59a", "#a9d99b", "#e7a1c9"]
 
 
@@ -267,16 +273,86 @@ def dp():
     return g.svg()
 
 
+def vitac():
+    g = Svg(720, 326, "3D-ViTac's policy. Three RGB-D cameras give a raw point cloud, which is cropped to the workspace "
+            "and reduced to 512 visual points by farthest point sampling. The four pads' 16 by 16 tactile maps and the "
+            "robot's joint positions give 1,024 tactile points: forward kinematics places each taxel in 3D, and each "
+            "point keeps its reading. Both sets are joined into one point cloud of 1,536 points in the robot's base "
+            "frame, each flagged visual or tactile. A PointNet++ encoder turns it into 256 numbers, which condition a "
+            "Diffusion Policy that denoises a sequence of joint positions.")
+
+    def tile(x, y, w, h, key, pad=6):
+        g.rect(x, y, w, h, "ph", 8)
+        g.add(f'<image href="{V3D[key]}" x="{x + pad}" y="{y + pad}" width="{w - 2 * pad}" height="{h - 2 * pad}" '
+              'preserveAspectRatio="xMidYMid meet"/>')
+
+    # vision (top row)
+    g.text(0, 12, "Vision", "cap", "start")
+    tile(0, 22, 140, 120, "raw")
+    g.text(70, 158, "Raw point cloud")
+    g.text(70, 171, "3 RGB-D cameras, merged", "mut")
+    g.text(181, 66, "crop to the", "mut")
+    g.text(181, 78, "workspace", "mut")
+    g.arrow([(140, 86), (220, 86)])
+    tile(222, 22, 140, 120, "visual")
+    g.text(292, 158, "512 visual points")
+    g.text(292, 171, "farthest point sampling", "mut")
+    # touch (bottom row)
+    g.text(0, 196, "Touch", "cap", "start")
+    for q in range(4):                      # the four pads' maps, one 16 x 16 tile each (quarters of the strip)
+        g.add(f'<svg x="{36 * q}" y="205" width="32" height="32" viewBox="{75 * q} 0 75 75" preserveAspectRatio="none">'
+              f'<image href="{V3D["maps"]}" width="300" height="75"/></svg>')
+    g.text(70, 252, "Tactile maps, 16 × 16 each", "mut")
+    g.rect(0, 262, 140, 26, "b", 6)
+    g.text(70, 279, "Joint positions")
+    g.add('<path class="ln" d="M140 222 L152 222 L152 275 L140 275"/>')
+    g.text(187, 236, "forward", "mut")
+    g.text(187, 248, "kinematics", "mut")
+    g.arrow([(152, 256), (220, 256)])
+    tile(222, 206, 140, 84, "tactile")
+    g.text(292, 306, "1,024 tactile points")
+    g.text(292, 319, "4 pads × 256 taxels, with readings", "mut")
+    # one point cloud
+    g.add('<path class="ln" d="M362 86 L381 86 L381 256 L362 256"/>')
+    g.arrow([(381, 150), (398, 150)])
+    tile(400, 40, 175, 200, "fused")
+    g.text(400, 30, "One point cloud", "cap", "start")
+    g.text(487, 256, "1,536 points, robot's base frame")
+    g.text(487, 270, "each flagged visual or tactile", "mut")
+    # policy (right column)
+    g.text(600, 30, "Policy", "cap", "start")
+    g.arrow([(575, 140), (588, 140), (588, 72), (598, 72)])
+    g.rect(600, 40, 120, 64, "blk", 8)
+    g.text(660, 62, "PointNet++")
+    g.text(660, 77, "3 set abstractions", "mut")
+    g.text(660, 91, "→ 256 numbers", "mut")
+    g.arrow([(660, 104), (660, 128)])
+    g.rect(600, 130, 120, 64, "blk", 8)
+    g.text(660, 152, "Diffusion Policy")
+    g.text(660, 167, "denoises, conditioned", "mut")
+    g.text(660, 181, "on the 256 numbers", "mut")
+    g.arrow([(660, 194), (660, 218)])
+    for k in range(4):
+        g.add(f'<rect class="act" x="{619 + 18 * k}" y="222" width="14" height="14" rx="2" fill="{ACTION_FILLS[k]}"/>')
+    g.hdots(691, 229)
+    g.add(f'<rect class="act" x="705" y="222" width="14" height="14" rx="2" fill="{ACTION_FILLS[4]}"/>')
+    g.text(660, 254, "Action sequence")
+    g.text(660, 268, "joint positions", "mut")
+    return g.svg()
+
+
 def main():
-    s = PAGE.read_text()
-    for name, fn in (("act", act), ("dp", dp)):
-        start, end = f"<!-- arch:{name} -->", f"<!-- /arch:{name} -->"
-        pat = re.compile(re.escape(start) + r".*?" + re.escape(end), re.S)
-        if not pat.search(s):
-            raise SystemExit(f"missing markers {start} ... {end} in {PAGE}")
-        s = pat.sub(lambda m: start + "\n" + fn() + "\n" + end, s)
-    PAGE.write_text(s)
-    print("wrote", PAGE.relative_to(ROOT))
+    for page, figures in (("separate-encoder.md", (("act", act), ("dp", dp))), ("3d-space.md", (("vitac", vitac),))):
+        path = PAGES / page
+        s = path.read_text()
+        for name, fn in figures:
+            start, end = f"<!-- arch:{name} -->", f"<!-- /arch:{name} -->"
+            pat = re.compile(re.escape(start) + r".*?" + re.escape(end), re.S)
+            if not pat.search(s):
+                raise SystemExit(f"missing markers {start} ... {end} in {path}")
+            s = pat.sub(lambda m: start + "\n" + fn() + "\n" + end, s)
+        path.write_text(s)
+        print("wrote", path.relative_to(ROOT))
 
 
 if __name__ == "__main__":

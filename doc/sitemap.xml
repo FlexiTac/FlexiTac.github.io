@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://flexitac.github.io/doc/</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://flexitac.github.io/doc/get-started/</loc><lastmod>2026-11-27</lastmod></url>
+  <url><loc>https://flexitac.github.io/doc/get-started/</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://flexitac.github.io/doc/get-started/order-parts/</loc><lastmod>2026-11-27</lastmod></url>
   <url><loc>https://flexitac.github.io/doc/get-started/fabricate/</loc><lastmod>2026-11-27</lastmod></url>
   <url><loc>https://flexitac.github.io/doc/get-started/stream/</loc><lastmod>2026-11-27</lastmod></url>
@@ -12,8 +12,11 @@
   <url><loc>https://flexitac.github.io/doc/robot-learning/data-collection/</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://flexitac.github.io/doc/robot-learning/tactile-representation/</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://flexitac.github.io/doc/robot-learning/imitation-learning/</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://flexitac.github.io/doc/robot-learning/imitation-learning/train/</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://flexitac.github.io/doc/robot-learning/imitation-learning/evaluate/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://flexitac.github.io/doc/robot-learning/imitation-learning/separate-encoder/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://flexitac.github.io/doc/robot-learning/imitation-learning/3d-space/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://flexitac.github.io/doc/robot-learning/imitation-learning/pretrained/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://flexitac.github.io/doc/robot-learning/imitation-learning/consensus/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://flexitac.github.io/doc/robot-learning/imitation-learning/lerobot/</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://flexitac.github.io/doc/robot-learning/vla/</loc><lastmod>2026-11-26</lastmod></url>
   <url><loc>https://flexitac.github.io/doc/robot-learning/reinforcement-learning/</loc><lastmod>2026-11-26</lastmod></url>
   <url><loc>https://flexitac.github.io/doc/robot-learning/pretraining/</loc><lastmod>2026-11-29</lastmod></url>

@@ -20,14 +20,14 @@ Flash the reading board and read tactile data in Stream the sensor.
 <div class="build-col build-a">
 <figure class="figure exploded">
 <div class="xstage">
-<img src="/doc/assets/img/build-setup.webp" alt="A FlexiTac sensor on an orange UMI soft gripper finger standing upright. Its two tails reach out to the left and end in two small FFC extenders side by side; two white flat cables with blue ends hang straight down from them, bend onto the table and run to the green 32 x 16 reading board, where an Arduino Nano sits in two sockets." width="1600" height="1200" loading="lazy">
-<svg class="xlines" viewBox="0 0 1600 1200" preserveAspectRatio="none" aria-hidden="true"><line x1="1396" y1="191" x2="1140" y2="263"/><circle cx="1140" cy="263" r="5"/><line x1="1400" y1="821" x2="1192" y2="677"/><circle cx="1192" cy="677" r="5"/><line x1="528" y1="324" x2="727" y2="507"/><circle cx="727" cy="507" r="5"/><line x1="528" y1="324" x2="846" y2="640"/><circle cx="846" cy="640" r="5"/><line x1="992" y1="1080" x2="583" y2="932"/><circle cx="583" cy="932" r="5"/><line x1="992" y1="1080" x2="728" y2="977"/><circle cx="728" cy="977" r="5"/><line x1="655" y1="1152" x2="495" y2="1126"/><circle cx="495" cy="1126" r="5"/><line x1="217" y1="742" x2="345" y2="910"/><circle cx="345" cy="910" r="5"/></svg>
+<img src="/doc/assets/img/build-setup.webp?v=62c6f0b6" alt="A FlexiTac sensor on an orange UMI soft gripper finger standing upright. Its two tails reach out to the left and end in two small FFC extenders side by side; two white flat cables with blue ends hang straight down from them, bend onto the table and run to the green 32 x 16 reading board, where an Arduino Nano sits in two sockets." width="1600" height="1200" loading="lazy">
+<svg class="xlines" viewBox="0 0 1600 1200" preserveAspectRatio="none" aria-hidden="true"><line x1="1396" y1="191" x2="1140" y2="263"/><circle cx="1140" cy="263" r="5"/><line x1="1400" y1="821" x2="1192" y2="677"/><circle cx="1192" cy="677" r="5"/><line x1="528" y1="324" x2="705" y2="502"/><circle cx="705" cy="502" r="5"/><line x1="528" y1="324" x2="837" y2="638"/><circle cx="837" cy="638" r="5"/><line x1="992" y1="1080" x2="575" y2="930"/><circle cx="575" cy="930" r="5"/><line x1="992" y1="1080" x2="714" y2="973"/><circle cx="714" cy="973" r="5"/><line x1="644" y1="1152" x2="484" y2="1122"/><circle cx="484" cy="1122" r="5"/><line x1="207" y1="739" x2="335" y2="907"/><circle cx="335" cy="907" r="5"/></svg>
 <span class="xmark" style="left:87.3%;top:16.0%">1</span>
 <span class="xmark" style="left:87.6%;top:68.4%">2</span>
 <span class="xmark" style="left:33.0%;top:27.0%">3</span>
 <span class="xmark" style="left:62.0%;top:90.0%">4</span>
-<span class="xmark" style="left:41.0%;top:96.0%">5</span>
-<span class="xmark" style="left:13.6%;top:61.9%">6</span>
+<span class="xmark" style="left:40.3%;top:96.0%">5</span>
+<span class="xmark" style="left:13.0%;top:61.6%">6</span>
 </div>
 <figcaption>(a) The whole setup</figcaption>
 </figure>
@@ -43,7 +43,7 @@ Flash the reading board and read tactile data in Stream the sensor.
 <div class="build-col build-b">
 <figure class="figure exploded">
 <div class="xstage">
-<img src="/doc/assets/img/build-pad.webp" alt="The assembled sensor pad seen from above: on the left the 24 by 64 mm sensing area with the top FPC's 12 column electrodes showing through its back; the bottom FPC's A-shaped tail runs right to its 32 gold fingers, and the top FPC's straight tail runs along the bottom, with brown stiffeners." width="1600" height="1400" loading="lazy">
+<img src="/doc/assets/img/build-pad.webp?v=6fd29699" alt="The assembled sensor pad seen from above: on the left the 24 by 64 mm sensing area with the top FPC's 12 column electrodes showing through its back; the bottom FPC's A-shaped tail runs right to its 32 gold fingers, and the top FPC's straight tail runs along the bottom, with brown stiffeners." width="1600" height="1400" loading="lazy">
 <svg class="xlines" viewBox="0 0 1600 1400" preserveAspectRatio="none" aria-hidden="true"><line x1="819" y1="281" x2="500" y2="421"/><circle cx="500" cy="421" r="5"/><line x1="1452" y1="958" x2="1324" y2="1084"/><circle cx="1324" cy="1084" r="5"/><line x1="1487" y1="1322" x2="1391" y2="1224"/><circle cx="1391" cy="1224" r="5"/><line x1="257" y1="1280" x2="385" y2="1140"/><circle cx="385" cy="1140" r="5"/><g class="xdim"><line x1="271" y1="108" x2="614" y2="108"/><line x1="271" y1="91" x2="271" y2="156"/><line x1="614" y1="91" x2="614" y2="156"/><line x1="215" y1="164" x2="215" y2="1079"/><line x1="196" y1="164" x2="262" y2="164"/><line x1="196" y1="1079" x2="262" y2="1079"/></g></svg>
 <span class="xmark" style="left:51.2%;top:20.1%">7</span>
 <span class="xmark" style="left:90.8%;top:68.5%">8</span>

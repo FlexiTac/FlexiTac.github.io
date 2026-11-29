@@ -40,7 +40,7 @@ The firmware sends each frame as `uint8[12][32]`, row by row ([PyFlexiTac](/doc/
 A policy can take the map in two ways:
 
 - **As a vector.** Flatten the 384 readings into one list and feed it to an MLP. It's the simplest input, but the network has to learn which taxels are neighbours.
-- **As an image.** Keep the grid and use a small CNN, as for a one-channel camera image, so a contact's shape looks the same wherever it falls on the pad. LeFlexiTac does this: three 3 × 3 convolution layers with pooling, then two fully connected layers, turn each map into extra tokens for ACT or part of Diffusion Policy's conditioning ([encoder](https://github.com/TNA001-AI/lerobot_tactile/blob/6e59779ac4a711155474477e7ab6997d7160ead0/src/lerobot/policies/tactile/encoder.py); [how it joins each policy](/doc/robot-learning/imitation-learning/#separate)). Touch in the Wild treats touch as images too: its pretraining learns to rebuild masked tactile images from the camera image.
+- **As an image.** Keep the grid and use a small CNN, as for a one-channel camera image, so a contact's shape looks the same wherever it falls on the pad. LeFlexiTac does this: three 3 × 3 convolution layers with pooling, then two fully connected layers, turn each map into extra tokens for ACT or part of Diffusion Policy's conditioning ([encoder](https://github.com/TNA001-AI/lerobot_tactile/blob/6e59779ac4a711155474477e7ab6997d7160ead0/src/lerobot/policies/tactile/encoder.py); [how it joins each policy](/doc/robot-learning/imitation-learning/separate-encoder/)). Touch in the Wild treats touch as images too: its pretraining learns to rebuild masked tactile images from the camera image.
 
 Settle two things before you record:
 
@@ -61,7 +61,7 @@ Settle two things before you record:
 
 :::steps
 #### Proprioception
-Read the 16 joint positions of both arms and grippers: per arm, 6 joints and 2 fingers. They do two jobs. Forward kinematics turns them into each pad's pose, which the next step needs, and they go to the policy as an input of their own, through a small MLP. (That is the design in both papers. VT-Refine's released ALOHA config leaves this input out and uses the cloud alone.)
+Read the 16 joint positions of both arms and grippers: per arm, 6 joints and 2 fingers. They do two jobs. Forward kinematics turns them into each pad's pose, which the next step needs, and they go to the policy as an input of their own, through a small MLP. (That is VT-Refine's design, following 3D Diffusion Policy. The 3D-ViTac paper conditions its policy on the point cloud alone, and VT-Refine's released ALOHA config leaves this input out too.)
 
 #### Tactile points
 Each taxel has a fixed spot on its pad: a 12 × 32 grid, 2 mm apart. Moving the grid by its pad's pose puts every taxel in the table's frame (its origin is the centre of the table). Each tactile point carries its reading. Untouched taxels stay, with a reading of 0, so there are always 4 × 384 = 1,536 of them, and they also show where the fingers are.
@@ -120,7 +120,7 @@ The data is about 909 MB, under CC BY-NC 4.0. Download it with `data/fetch_vt-re
 ## Next {#next}
 
 :::cards
-#### Train with 2D tactile maps | /doc/robot-learning/imitation-learning/train/ | grid
+#### Train with 2D tactile maps | /doc/robot-learning/imitation-learning/lerobot/ | grid
 LeFlexiTac and ACT, with a small CNN on each map.
 
 #### Train with 3D tactile points | /doc/simulation/#vt-refine | layers

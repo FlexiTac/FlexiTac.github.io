@@ -50,7 +50,7 @@ BASE = "/doc/"
 SITE = "https://flexitac.github.io"
 EDIT_BASE = "https://github.com/FlexiTac/FlexiTac.github.io/edit/main/doc/_src/pages/"
 ISSUE_URL = "https://github.com/FlexiTac/FlexiTac.github.io/issues/new"
-ASSET_VERSION = "20261128d"
+ASSET_VERSION = "20261129c"
 
 # --------------------------------------------------------------------------------------------
 # Navigation: the one place that decides page order (sidebar, and prev/next unless FLOW below says otherwise).
@@ -74,8 +74,11 @@ NAV = [
         "robot-learning/data-collection",
         "robot-learning/tactile-representation",
         ("robot-learning/imitation-learning", [
-            "robot-learning/imitation-learning/train",
-            "robot-learning/imitation-learning/evaluate",
+            "robot-learning/imitation-learning/separate-encoder",
+            "robot-learning/imitation-learning/3d-space",
+            "robot-learning/imitation-learning/pretrained",
+            "robot-learning/imitation-learning/consensus",
+            "robot-learning/imitation-learning/lerobot",
         ]),
         "robot-learning/vla",
         "robot-learning/reinforcement-learning",
@@ -125,6 +128,9 @@ FLOW = {
 # (robot-learning, retired 2026-11-26 and a redirect to data-collection since, is the Learning overview again from
 # 2026-11-27; its page forwards the retired page's old anchors itself.)
 REDIRECTS = {
+    # Train a policy and Evaluate a policy (live 2026-11-29) became one page, Example with LeRobot, the same day.
+    "robot-learning/imitation-learning/train": ("robot-learning/imitation-learning/lerobot", {}),
+    "robot-learning/imitation-learning/evaluate": ("robot-learning/imitation-learning/lerobot", {"": "#evaluate"}),
     # Next steps became the last section of Stream the sensor on 2026-11-27; its sharing list went to Contributing and
     # its citation to the docs home.
     "get-started/next-steps": ("get-started/stream", {"": "#next-steps", "#learn": "#next-steps",
