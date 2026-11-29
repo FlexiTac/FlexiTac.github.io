@@ -40,7 +40,7 @@ The firmware sends each frame as `uint8[12][32]`, row by row ([PyFlexiTac](/doc/
 A policy can take the map in two ways:
 
 - **As a vector.** Flatten the 384 readings into one list and feed it to an MLP. It's the simplest input, but the network has to learn which taxels are neighbours.
-- **As an image.** Keep the grid and use a small CNN, as for a one-channel camera image, so a contact's shape looks the same wherever it falls on the pad. LeFlexiTac does this: three 3 × 3 convolution layers with pooling turn each map into 256 features, which become extra tokens for ACT, or part of Diffusion Policy's conditioning ([encoder](https://github.com/TNA001-AI/lerobot_tactile/blob/6e59779ac4a711155474477e7ab6997d7160ead0/src/lerobot/policies/tactile/encoder.py)). Touch in the Wild treats touch as images too: its pre-training learns to rebuild masked tactile images from the camera image.
+- **As an image.** Keep the grid and use a small CNN, as for a one-channel camera image, so a contact's shape looks the same wherever it falls on the pad. LeFlexiTac does this: three 3 × 3 convolution layers with pooling, then two fully connected layers, turn each map into extra tokens for ACT or part of Diffusion Policy's conditioning ([encoder](https://github.com/TNA001-AI/lerobot_tactile/blob/6e59779ac4a711155474477e7ab6997d7160ead0/src/lerobot/policies/tactile/encoder.py); [how it joins each policy](/doc/robot-learning/imitation-learning/#separate)). Touch in the Wild treats touch as images too: its pretraining learns to rebuild masked tactile images from the camera image.
 
 Settle two things before you record:
 
@@ -120,11 +120,11 @@ The data is about 909 MB, under CC BY-NC 4.0. Download it with `data/fetch_vt-re
 ## Next {#next}
 
 :::cards
-#### Train with 2D tactile maps | /doc/robot-learning/imitation-learning/#leflexitac | grid
-LeFlexiTac: ACT and Diffusion Policy, with a small CNN on each map.
+#### Train with 2D tactile maps | /doc/robot-learning/imitation-learning/train/ | grid
+LeFlexiTac and ACT, with a small CNN on each map.
 
 #### Train with 3D tactile points | /doc/simulation/#vt-refine | layers
-VT-Refine, and 3D-ViTac's [training code](https://github.com/binghao-huang/3d-vitac-training-code).
+VT-Refine's code, which 3D-ViTac's [repository](https://github.com/binghao-huang/3d-vitac-training-code) points to.
 
 #### Learn tactile features from large datasets | /doc/robot-learning/pretraining/ | net
 Touch in the Wild's visuo-tactile MAE, pretrained on its released data.

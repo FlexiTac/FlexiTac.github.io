@@ -20,7 +20,9 @@ The FlexiTac Developer Handbook is at https://flexitac.github.io/doc/. Every pag
 - [Learning with FlexiTac](https://flexitac.github.io/doc/robot-learning/): From tactile observations to contact-aware robot policies.
 - [Data collection](https://flexitac.github.io/doc/robot-learning/data-collection/): Two ways to record touch together with vision and actions, by teleoperation or with a handheld UMI gripper.
 - [Tactile representation](https://flexitac.github.io/doc/robot-learning/tactile-representation/): Give touch to a policy as a 2D map per pad, or as 3D tactile points in one point cloud with the camera's, shown on a simulated two-armed demonstration.
-- [Imitation learning with touch](https://flexitac.github.io/doc/robot-learning/imitation-learning/) (in progress): ACT and Diffusion Policy.
+- [Imitation learning with touch](https://flexitac.github.io/doc/robot-learning/imitation-learning/): What touch adds to robot policies, shown on four tasks, and three ways to bring it into one.
+- [Train your first tactile policy](https://flexitac.github.io/doc/robot-learning/imitation-learning/train/): Add touch to ACT with LeFlexiTac's flags, then train it with and without touch, on an SO-100/101 arm or from public data.
+- [Evaluate your tactile policy](https://flexitac.github.io/doc/robot-learning/imitation-learning/evaluate/): Compare a tactile policy with its vision-only twin, test how much its actions depend on touch, and rule out touch-specific pitfalls.
 - [VLA with touch](https://flexitac.github.io/doc/robot-learning/vla/) (in progress): Integrating touch into VLA models.
 - [Reinforcement learning with touch](https://flexitac.github.io/doc/robot-learning/reinforcement-learning/) (in progress): Tactile simulation and sim-to-real refinement.
 - [Pretraining with touch](https://flexitac.github.io/doc/robot-learning/pretraining/) (in progress): Learning tactile representations from large datasets.

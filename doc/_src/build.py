@@ -50,7 +50,7 @@ BASE = "/doc/"
 SITE = "https://flexitac.github.io"
 EDIT_BASE = "https://github.com/FlexiTac/FlexiTac.github.io/edit/main/doc/_src/pages/"
 ISSUE_URL = "https://github.com/FlexiTac/FlexiTac.github.io/issues/new"
-ASSET_VERSION = "20261127r"
+ASSET_VERSION = "20261128d"
 
 # --------------------------------------------------------------------------------------------
 # Navigation: the one place that decides page order (sidebar, and prev/next unless FLOW below says otherwise).
@@ -73,7 +73,10 @@ NAV = [
         "robot-learning",
         "robot-learning/data-collection",
         "robot-learning/tactile-representation",
-        "robot-learning/imitation-learning",
+        ("robot-learning/imitation-learning", [
+            "robot-learning/imitation-learning/train",
+            "robot-learning/imitation-learning/evaluate",
+        ]),
         "robot-learning/vla",
         "robot-learning/reinforcement-learning",
         "robot-learning/pretraining",
@@ -309,7 +312,8 @@ class Renderer:
     def _text(self, h: str) -> None:
         """Append visible text to the current search section."""
         if self.sections:
-            t = re.sub(r"<[^>]+>", " ", h)
+            t = re.sub(r"<(script|style)\b[^>]*>.*?</\1\s*>", " ", h, flags=re.S | re.I)   # code, not text
+            t = re.sub(r"<[^>]+>", " ", t)
             self.sections[-1]["x"] += " " + html.unescape(t)
 
     # -- block parser --------------------------------------------------------------------------
@@ -654,11 +658,15 @@ def parse_front(text: str) -> tuple[dict, list[str]]:
 
 
 def last_updated(path: Path) -> str:
+    """The date of the page's last commit, or today if it has uncommitted changes (or isn't committed yet)."""
     try:
-        out = subprocess.run(["git", "log", "-1", "--format=%cs", "--", str(path)], cwd=REPO,
-                             capture_output=True, text=True, timeout=10).stdout.strip()
-        if out:
-            return out
+        dirty = subprocess.run(["git", "status", "--porcelain", "--", str(path)], cwd=REPO,
+                               capture_output=True, text=True, timeout=10).stdout.strip()
+        if not dirty:
+            out = subprocess.run(["git", "log", "-1", "--format=%cs", "--", str(path)], cwd=REPO,
+                                 capture_output=True, text=True, timeout=10).stdout.strip()
+            if out:
+                return out
     except Exception:
         pass
     return _dt.date.today().isoformat()

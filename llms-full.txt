@@ -82,7 +82,7 @@ Every repository, design file, paper and dataset: [All resources →](https://fl
 
 ## A growing tactile ecosystem
 
-[Full timeline](https://flexitac.github.io/#timeline)
+[Awesome FlexiTac](https://binghao-huang.github.io/Awesome-FlexiTac/)
 
 From early research to open-source tools and real-world adoption.
 
@@ -1198,7 +1198,7 @@ These pages take you from a working sensor to a policy that uses touch. Each top
 
 [Tactile representation](https://flexitac.github.io/doc/robot-learning/tactile-representation/)
 
-[2D tactile maps](https://flexitac.github.io/doc/robot-learning/tactile-representation/#2d) · [3D tactile points](https://flexitac.github.io/doc/robot-learning/tactile-representation/#3d) · [Multimodal features](https://flexitac.github.io/doc/robot-learning/tactile-representation/#2d)
+[2D tactile maps](https://flexitac.github.io/doc/robot-learning/tactile-representation/#2d) · [3D tactile points](https://flexitac.github.io/doc/robot-learning/tactile-representation/#3d) · [Multimodal features](https://flexitac.github.io/doc/robot-learning/imitation-learning/#pretrained)
 
 [**Imitation learning** ACT · Diffusion Policy](https://flexitac.github.io/doc/robot-learning/imitation-learning/) [**VLA** Pi0.5 · SmolVLA](https://flexitac.github.io/doc/robot-learning/vla/) [**Reinforcement learning** VT-Refine](https://flexitac.github.io/doc/simulation/#vt-refine) [**Pretraining** Visuo-tactile MAE](https://flexitac.github.io/doc/robot-learning/pretraining/)
 
@@ -1206,7 +1206,7 @@ These pages take you from a working sensor to a policy that uses touch. Each top
 
 ## Choose a research workflow
 
-- [**Train your first tactile policy** LeFlexiTac · SO-101 · ACT](https://flexitac.github.io/doc/robot-learning/data-collection/#teleoperation)
+- [**Train your first tactile policy** LeFlexiTac · ACT · SO-100/101 arm or public data](https://flexitac.github.io/doc/robot-learning/imitation-learning/train/)
 - [**Work with existing tactile datasets** Touch in the Wild · VT-Refine](https://flexitac.github.io/doc/robot-learning/pretraining/#touch-in-the-wild)
 - [**Learn with simulated touch** Isaac Sim · RL fine-tuning](https://flexitac.github.io/doc/simulation/)
 
@@ -1259,7 +1259,7 @@ The full guide is **steps 01–08** of the [LeFlexiTac docs](https://tna001-ai.g
 4. **Record demonstrations**
    Record with `lerobot-record` and the `so_tactile_follower` robot type.
 
-Then train [ACT or Diffusion Policy](https://flexitac.github.io/doc/robot-learning/imitation-learning/#leflexitac), or [Pi0.5 and SmolVLA](https://flexitac.github.io/doc/robot-learning/vla/#leflexitac), on your dataset.
+Then [train your first tactile policy](https://flexitac.github.io/doc/robot-learning/imitation-learning/train/) with ACT, or [Pi0.5 and SmolVLA](https://flexitac.github.io/doc/robot-learning/vla/#leflexitac), on your dataset.
 
 ## UMI data
 
@@ -1292,7 +1292,7 @@ Workbench
 4. **Turn the recordings into a dataset**
    Run the SLAM pipeline on the session folder. [README: SLAM pipeline](https://github.com/XinyueZhuXY/touch_in_the_wild#creating-a-dataset-with-the-slam-pipeline)
 
-Next, [pretrain the visuo-tactile encoder](https://flexitac.github.io/doc/robot-learning/pretraining/#touch-in-the-wild) or start from the released one, then train a [Diffusion Policy](https://flexitac.github.io/doc/robot-learning/imitation-learning/#touch-in-the-wild).
+Next, [pretrain the visuo-tactile encoder](https://flexitac.github.io/doc/robot-learning/pretraining/#touch-in-the-wild) or start from the released one, then train a [Diffusion Policy](https://flexitac.github.io/doc/robot-learning/imitation-learning/#pretrained).
 
 ## Good data, either way
 
@@ -1301,7 +1301,7 @@ Next, [pretrain the visuo-tactile encoder](https://flexitac.github.io/doc/robot-
 - **Keep the cable still at the connector.** Route the flat cable so it doesn't flex while the gripper moves.
 - **Redo the baseline calibration after mounting.** The mount itself changes the resting baseline.
 - **In your own code, record `raw` and the baseline,** not only `normalized`: it is scaled per frame and hides how hard the contact is ([why](https://flexitac.github.io/doc/get-started/pyflexitac/#normalized)).
-- **Keep touch in sync.** LeFlexiTac records touch into the same dataset frames as the camera and joints, so train and run a policy at the frame rate you recorded at. Touch in the Wild shows a QR code to the camera before each demonstration to line up video and touch. In your own setup, record with PyFlexiTac's `sensor.read()`, which returns every received frame in order, and keep each frame's `timestamp_s` ([Read frames in Python](https://flexitac.github.io/doc/get-started/pyflexitac/#python)). It's host time, so USB delay is part of it.
+- **Keep touch in sync.** LeFlexiTac records touch into the same dataset frames as the camera and joints, so run a policy at the rate it was trained at: the recording's, or a fraction of it ([timing](https://flexitac.github.io/doc/robot-learning/imitation-learning/evaluate/#tips)). Touch in the Wild shows a QR code to the camera before each demonstration to line up video and touch. In your own setup, record with PyFlexiTac's `sensor.read()`, which returns every received frame in order, and keep each frame's `timestamp_s` ([Read frames in Python](https://flexitac.github.io/doc/get-started/pyflexitac/#python)). It's host time, so USB delay is part of it.
 - **Choose the tactile rate once.** The sensor streams around 100 fps, and a dataset usually samples it at the camera's rate: LeFlexiTac records at 30 fps. Either take the newest frame at each step (`read_latest()`) or keep every frame (`read()`) and resample later, but don't mix the two.
 - **Look at a few episodes before you record many.** Play the tactile maps back next to the video: contact should appear when the gripper closes, and no taxel should stay stuck.
 - **Another gripper?** [FlexiTac-Gen](https://flexitac.github.io/flexitac-gen/) designs a sensor that fits it.
@@ -1346,7 +1346,7 @@ The firmware sends each frame as `uint8[12][32]`, row by row ([PyFlexiTac](https
 A policy can take the map in two ways:
 
 - **As a vector.** Flatten the 384 readings into one list and feed it to an MLP. It's the simplest input, but the network has to learn which taxels are neighbours.
-- **As an image.** Keep the grid and use a small CNN, as for a one-channel camera image, so a contact's shape looks the same wherever it falls on the pad. LeFlexiTac does this: three 3 × 3 convolution layers with pooling turn each map into 256 features, which become extra tokens for ACT, or part of Diffusion Policy's conditioning ([encoder](https://github.com/TNA001-AI/lerobot_tactile/blob/6e59779ac4a711155474477e7ab6997d7160ead0/src/lerobot/policies/tactile/encoder.py)). Touch in the Wild treats touch as images too: its pre-training learns to rebuild masked tactile images from the camera image.
+- **As an image.** Keep the grid and use a small CNN, as for a one-channel camera image, so a contact's shape looks the same wherever it falls on the pad. LeFlexiTac does this: three 3 × 3 convolution layers with pooling, then two fully connected layers, turn each map into extra tokens for ACT or part of Diffusion Policy's conditioning ([encoder](https://github.com/TNA001-AI/lerobot_tactile/blob/6e59779ac4a711155474477e7ab6997d7160ead0/src/lerobot/policies/tactile/encoder.py); [how it joins each policy](https://flexitac.github.io/doc/robot-learning/imitation-learning/#separate)). Touch in the Wild treats touch as images too: its pretraining learns to rebuild masked tactile images from the camera image.
 
 Settle two things before you record:
 
@@ -1419,13 +1419,13 @@ The data is about 909 MB, under CC BY-NC 4.0. Download it with `data/fetch_vt-re
 
 ## Next
 
-**[Train with 2D tactile maps](https://flexitac.github.io/doc/robot-learning/imitation-learning/#leflexitac)**
+**[Train with 2D tactile maps](https://flexitac.github.io/doc/robot-learning/imitation-learning/train/)**
 
-LeFlexiTac: ACT and Diffusion Policy, with a small CNN on each map.
+LeFlexiTac and ACT, with a small CNN on each map.
 
 **[Train with 3D tactile points](https://flexitac.github.io/doc/simulation/#vt-refine)**
 
-VT-Refine, and 3D-ViTac's [training code](https://github.com/binghao-huang/3d-vitac-training-code).
+VT-Refine's code, which 3D-ViTac's [repository](https://github.com/binghao-huang/3d-vitac-training-code) points to.
 
 **[Learn tactile features from large datasets](https://flexitac.github.io/doc/robot-learning/pretraining/)**
 
@@ -1434,29 +1434,376 @@ Touch in the Wild's visuo-tactile MAE, pretrained on its released data.
 
 ---
 
-# Imitation learning with touch (in progress)
+# Imitation learning with touch
 
 URL: https://flexitac.github.io/doc/robot-learning/imitation-learning/
 
-> ACT and Diffusion Policy.
+> What touch adds to robot policies, shown on four tasks, and three ways to bring it into one.
 
-> **Coming soon**
->
-> We're writing a full guide to this topic. Until then, both [data-collection setups](https://flexitac.github.io/doc/robot-learning/data-collection/) come with training code you can use today.
+Start here to see why touch helps and how it enters a policy, then [train your first one](https://flexitac.github.io/doc/robot-learning/imitation-learning/train/) and [evaluate it](https://flexitac.github.io/doc/robot-learning/imitation-learning/evaluate/). It builds on [Data collection](https://flexitac.github.io/doc/robot-learning/data-collection/) and [Tactile representation](https://flexitac.github.io/doc/robot-learning/tactile-representation/).
 
-## Available today
+[**Train your first policy** LeFlexiTac and ACT on an SO-100/101 arm](https://flexitac.github.io/doc/robot-learning/imitation-learning/train/#with-robot) [**Start with a dataset** No robot needed: public data and checkpoints](https://flexitac.github.io/doc/robot-learning/imitation-learning/train/#no-robot)
 
-### LeFlexiTac: ACT and Diffusion Policy
+## Why touch matters
 
-LeFlexiTac trains policies on the LeRobot datasets you [record with it](https://flexitac.github.io/doc/robot-learning/data-collection/#teleoperation). Touch is an extra input, switched on with `--policy.use_tactile=true`. On tube insertion, peg-in-hole and pen retrieval from a bag, the tactile policies beat their vision-only versions in every reported comparison ([results](https://tna001-ai.github.io/LeFlexiTac/)).
+A camera sees the scene, but often not the contact: whether the fingers hold the object, where it presses on them, how hard. Touch measures exactly that. Each pair below is one task, run by a policy trained without touch and by one trained with it, from the projects' pages.
 
-Train with and without touch (`--policy.use_tactile=true` / `false`) on a Linux machine with a CUDA GPU, then roll the checkpoint out on the arm. Train and run a policy at the same frame rate you recorded at. Steps 09–10 of the [LeFlexiTac docs](https://tna001-ai.github.io/LeFlexiTac/docs.html#reproduction) have the training and evaluation commands, and the same page ends with practical tips on calibration, camera placement and frame rates.
+Vision only · 2×
 
-### Touch in the Wild: Diffusion Policy
+With touch · 2×
 
-Touch in the Wild trains a Diffusion Policy conditioned on its [pretrained visuo-tactile encoder](https://flexitac.github.io/doc/robot-learning/pretraining/#touch-in-the-wild), then runs it on a uFactory xArm 850 with the same fingers and sensors.
+*Peg-in-hole with [LeFlexiTac](https://tna001-ai.github.io/LeFlexiTac/), with about 0.5–0.6 mm of clearance. Without touch, the slanted peg presses on the rim. With touch, the pad shows where the peg sits in the gripper (the contact line on the monitor), and the peg goes in.*
 
-**To run policies you need:** a uFactory xArm 850 with the xArm Gripper, the printed finger holder and GoPro mount from the [gripper guide](https://docs.google.com/document/d/1Gxd2PzVo-sH_XbvnVw_r3eI5i3I3t0rr7JdhpN1PJMA/edit?tab=t.0#heading=h.dcjpnwh7wh40), an HDMI capture card for the GoPro feed, and an NVIDIA GPU for training. [README: Training](https://github.com/XinyueZhuXY/touch_in_the_wild#training-diffusionpolicies) · [Real-world deployment](https://github.com/XinyueZhuXY/touch_in_the_wild#realworld-deployment)
+Vision only · 2×
+
+With touch · 2×
+
+*Taking an egg from a half-open carton with [3D-ViTac](https://binghao-huang.github.io/3D-ViTac/), where the carton partly hides the egg and the fingers. Without touch, the arm moves on with an empty gripper. With touch, when a person puts the egg back mid-grasp, the contact stops and the policy grasps again.*
+
+Vision only · 2×
+
+With touch · 2×
+
+*Grapes from a bag with [3D-ViTac](https://binghao-huang.github.io/3D-ViTac/). Without touch, the gripper closes on several grapes with too much force and crushes them. With touch, they reach the plate intact.*
+
+Vision only
+
+With touch
+
+*Test-tube collection with [Touch in the Wild](https://binghao-huang.github.io/touch_in_the_wild/), at 4× speed, tactile maps below. The robot picks the tube up at a tilt and must straighten it against the rack before inserting it. Without touch, the policy keeps reorienting the tube, even once it is upright. With touch, the contact line on the maps turns from slanted to straight, and the policy goes on to insert the tube.*
+
+| What touch adds | Vision only | With touch |
+|---|---|---|
+| **Locate the contact** Peg-in-hole · LeFlexiTac, ACT | 14/30 | 23/30 |
+| **Confirm the grasp** Egg steaming · 3D-ViTac | 11/20 | 17/20 |
+| **Control the force** Grapes on a plate · 3D-ViTac | 9/20 | 16/20 |
+| **Feel the object in hand** Test-tube collection · Touch in the Wild | 5/20 | 17/20 |
+
+*Successful trials as each project reports them. Tasks and robots differ, so compare within a row. 3D-ViTac's counts are for the whole task, and its vision-only policy reads the cameras' point cloud. Touch in the Wild's 17 includes its pretraining: 14 without it. On the peg, LeFlexiTac's Diffusion Policy went from 17 to 25.*
+
+LeFlexiTac's largest gain has no clip: taking a pen out of a bag, where the camera can't see the grasp, ACT went from 7 to 23 successes out of 30 ([results](https://tna001-ai.github.io/LeFlexiTac/)). Touch helps where the camera can't settle what happens at contact. [Evaluate your tactile policy](https://flexitac.github.io/doc/robot-learning/imitation-learning/evaluate/) shows how to test that on your task.
+
+## How to learn with touch
+
+Imitation learning trains a policy on demonstrations: at every step, it learns to predict what the operator did from what the robot observed. Policies such as ACT and Diffusion Policy predict a chunk of the next *H* actions at once, from the camera image *V*, the tactile maps *T* and the joint positions *q*:
+
+*â* *t* : *t*+*H*−1 = *π* *θ*(*V* *t*, *T* *t*, *q* *t*)
+
+Adding touch rarely needs a new framework. The tactile maps get an encoder, and its features join the others. The policy, its loss and the training loop stay the same. The open FlexiTac projects do this in three ways. They can be combined: Touch in the Wild gives touch an encoder of its own, as in A, and pretrains it together with the camera's (C).
+
+### A: a separate tactile encoder
+
+Image Touch Joints
+
+↓ one encoder each Fused in the policy
+
+**Best for** adding touch to a policy you already use. The quickest start.
+
+**Open pipeline** LeFlexiTac: ACT, Diffusion Policy, Pi0.5, SmolVLA
+
+[Project](https://tna001-ai.github.io/LeFlexiTac/) · [Code](https://github.com/TNA001-AI/lerobot_tactile) · [Tutorial](https://flexitac.github.io/doc/robot-learning/imitation-learning/train/) · [Data and checkpoints](https://flexitac.github.io/doc/robot-learning/imitation-learning/train/#no-robot)
+
+LeFlexiTac runs each tactile map through one small CNN, shared by all pads: three 3 × 3 convolution blocks (32, 64 and 128 channels), each halving the map, then two fully connected layers ([code](https://github.com/TNA001-AI/lerobot_tactile/blob/6e59779ac4a711155474477e7ab6997d7160ead0/src/lerobot/policies/tactile/encoder.py)). Where its output goes depends on the policy:
+
+*ACT with touch, redrawn from [LeFlexiTac](https://tna001-ai.github.io/LeFlexiTac/docs.html)'s figure (after [Zhao et al., 2023](https://arxiv.org/abs/2304.13705)) to match [its code](https://github.com/TNA001-AI/lerobot_tactile/blob/6e59779ac4a711155474477e7ab6997d7160ead0/src/lerobot/policies/act/modeling_act.py) and commands.*
+
+**The policy.** A ResNet-18 turns the 224 × 224 camera image, the size LeFlexiTac records, into a 7 × 7 feature map, and each cell becomes one *token*, a feature vector the transformer reads like a word. The tactile CNN turns the map into one vector of 512 numbers, and a linear layer expands it into 4 tokens (`--policy.n_tactile_tokens=4`): unlike the camera's tokens, they aren't patches of the map. With one token each for the joint positions and the latent *z*, the encoder reads all 55 together, so every token, touch included, can attend to every other. The decoder turns 100 learned queries into 100 joint targets.
+
+**Training only.** ACT's CVAE encoder compresses the joint positions and the demonstrated actions into *z*. It doesn't see touch, and on the robot *z* is zero.
+
+*Diffusion Policy with touch, redrawn from [LeFlexiTac](https://tna001-ai.github.io/LeFlexiTac/docs.html)'s figure (after [Chi et al., 2023](https://arxiv.org/abs/2303.04137)) to match [its code](https://github.com/TNA001-AI/lerobot_tactile/blob/6e59779ac4a711155474477e7ab6997d7160ead0/src/lerobot/policies/diffusion/modeling_diffusion.py) and commands.*
+
+**Observation (bottom).** For the current step and the one before, a ResNet-18 encodes the camera image into 64 numbers, the tactile CNN encodes the map into 64 (`--policy.tactile_feature_dim=64` in LeFlexiTac's command), and the 6 joint positions go in as they are. In LeFlexiTac's setup the two steps are 0.1 s apart: each training sample takes its frames three apart from the 30 fps recording (`--policy.frame_stride=3`), and the robot runs the policy at 10 fps.
+
+**Denoising (top).** The policy starts from random noise in place of a 16-step action chunk and removes it a part at a time. Training uses 100 noise levels; on the robot, LeFlexiTac's DDIM setting takes 16 passes. In each pass, a U-Net of 1D convolutions over time predicts the noise. The observation and the current noise level *k* condition every block of it through *FiLM*: a linear layer gives a scale *a* and a shift *b* for that block's features *x*, which become *a·x* + *b*. So touch steers every pass. The robot runs 8 of the 16 actions, then the policy looks again.
+
+Pi0.5 and SmolVLA use the same CNN, with tokens of 256 numbers projected to the model's width and placed with its image and language tokens: see [VLA with touch](https://flexitac.github.io/doc/robot-learning/vla/).
+
+Keep an eye on how much the policy leans on touch: in Touch in the Wild, a variant that simply joined a tactile CNN's features to the image's pressed too hard on a whiteboard and set off the robot's safety stops ([paper](https://arxiv.org/abs/2507.15062), Sec. 5.3).
+
+Requirements and limitations One arm, one sensor, real-robot code
+
+- An SO-100 or SO-101 arm with LeFlexiTac's tactile gripper and one sensor, read through PyFlexiTac.
+- Demonstrations by teleoperation, recorded as a LeRobot dataset after a [baseline calibration](https://flexitac.github.io/doc/get-started/stream/#first-signal).
+- Code: [lerobot_tactile](https://github.com/TNA001-AI/lerobot_tactile), a LeRobot fork (Apache-2.0) that runs on the real robot.
+
+### B: one 3D space
+
+Camera points Tactile points
+
+↓ same 3D frame One point cloud
+
+**Best for** tasks where it matters where contact happens in the scene: spatial reasoning and fine two-arm manipulation.
+
+**Open pipeline** 3D-ViTac, with code from VT-Refine
+
+[3D-ViTac](https://binghao-huang.github.io/3D-ViTac/) · [VT-Refine code](https://github.com/NVlabs/vt-refine) · [Build the 3D frame](https://flexitac.github.io/doc/robot-learning/tactile-representation/#build)
+
+[3D-ViTac](https://binghao-huang.github.io/3D-ViTac/) places every taxel by forward kinematics in the same frame as the camera's points and adds it to their cloud, with a flag that tells the two kinds of point apart. One point-cloud encoder reads both, and its features condition a Diffusion Policy. [Tactile representation](https://flexitac.github.io/doc/robot-learning/tactile-representation/#build) shows how such a frame is built, step by step.
+
+On 3D-ViTac's four two-arm tasks, this beat the same point-cloud policy given touch as separate tactile images through a CNN: 16 to 18 of 20 trials against 10 to 14 ([paper](https://arxiv.org/abs/2410.24091), Table 1). The cost is calibration: the camera's points and the pads' poses must share one frame.
+
+Requirements and limitations Two arms, calibration, code tested in simulation only
+
+- Two arms, four sensors and depth cameras, with the cameras and the pads calibrated into one frame.
+- 3D-ViTac's own training code isn't released: [its repository](https://github.com/binghao-huang/3d-vitac-training-code) points to VT-Refine's pre-training, which it calls the same setup. That code trains on VT-Refine's released demonstrations and is tested in simulation. Real-robot code isn't out yet.
+- It also differs from the 3D-ViTac paper: its encoder is a PointNet rather than PointNet++ and takes no joint positions, and its pads are 12 × 32 FlexiTac sensors rather than 16 × 16.
+- Licenses: the training code is MIT, but the VT-Refine repository and its data are for non-commercial use ([details](https://flexitac.github.io/doc/simulation/#vt-refine)).
+
+### C: pretrained visuo-tactile features
+
+Image Touch
+
+↓ pretrained together Visuo-tactile features
+
+**Best for** tasks with few demonstrations, and one encoder reused across tasks.
+
+**Open pipeline** Touch in the Wild
+
+[Project](https://binghao-huang.github.io/touch_in_the_wild/) · [Code](https://github.com/XinyueZhuXY/touch_in_the_wild) · [Pretrained encoder](https://huggingface.co/xinyue-zhu/pretrained_mae) · [Dataset](https://huggingface.co/datasets/binghaohuang-robot/touch_in_the_wild-dataset) · [README: Training](https://github.com/XinyueZhuXY/touch_in_the_wild#training-diffusionpolicies) · [README: Deployment](https://github.com/XinyueZhuXY/touch_in_the_wild#realworld-deployment)
+
+[Touch in the Wild](https://binghao-huang.github.io/touch_in_the_wild/) first pretrains an encoder on more than 2.6 million image and touch pairs from its handheld demonstrations. A CLIP image encoder reads the camera image, a three-layer CNN reads the two tactile maps, and cross-attention lets each attend to the other. Training hides parts of the tactile images and learns to rebuild them: a masked autoencoder (MAE). For a task, the encoder's output and the gripper's pose and width condition a Diffusion Policy, and the encoder keeps training with it at a lower learning rate ([Pretraining with touch](https://flexitac.github.io/doc/robot-learning/pretraining/)).
+
+The pretraining counts most when task demonstrations are few: with 30 or 60 test-tube demonstrations, the same policy without it often stalled after the grasp ([paper](https://arxiv.org/abs/2507.15062), Sec. 5.3).
+
+Requirements and limitations A handheld gripper, SLAM, older firmware
+
+- An xArm 850 runs the policy, with the xArm Gripper, the printed finger holder and GoPro mount from the [gripper guide](https://docs.google.com/document/d/1Gxd2PzVo-sH_XbvnVw_r3eI5i3I3t0rr7JdhpN1PJMA/edit?tab=t.0#heading=h.dcjpnwh7wh40), and the two sensors. An HDMI capture card brings in the GoPro feed, and training needs an NVIDIA GPU. The demonstrations come from a handheld UMI gripper and a SLAM pipeline, which needs a mapping video and a gripper-calibration video each session.
+- Older text-output firmware, which its repositories don't include ([why](https://flexitac.github.io/doc/robot-learning/data-collection/#umi)).
+- Code: [touch_in_the_wild](https://github.com/XinyueZhuXY/touch_in_the_wild) (MIT). The dataset and the pretrained encoder are released; the pretraining set alone is about 88 GB.
+
+### Compare the three
+
+|  | A: separate encoder | B: one 3D space | C: pretrained features |
+|---|---|---|---|
+| **Best for** | A first tactile policy; adding touch to a policy you use | Where contact happens in the scene; two-arm tasks | Few task demonstrations |
+| **Touch input** | A 2D map per pad | 3D points beside the camera's | Maps, pretrained with the camera's images |
+| **Setup** | Easiest: one arm, one sensor | Harder: a two-arm rig and calibration; no real-robot code yet | Harder: older firmware and a SLAM setup |
+| **Open pipeline** | LeFlexiTac | 3D-ViTac · VT-Refine | Touch in the Wild |
+
+*Setup* is our judgment from the hardware and code each one needs. The Isaac Sim recordings from Data collection aren't wired into any of these yet ([their format](https://flexitac.github.io/doc/simulation/#web)).
+
+## Train and evaluate your own policy
+
+Approach A is the quickest to try: LeFlexiTac and ACT, on an SO-100/101 arm or from LeFlexiTac's public dataset and checkpoints.
+
+1. **[Train a policy](https://flexitac.github.io/doc/robot-learning/imitation-learning/train/)**
+   Add touch to ACT with three flags, then train it with and without touch.
+2. **[Evaluate a policy](https://flexitac.github.io/doc/robot-learning/imitation-learning/evaluate/)**
+   Check that touch made the difference and that the policy really uses it, with best practices for touch.
+
+Elsewhere in Learning with FlexiTac: [VLA with touch](https://flexitac.github.io/doc/robot-learning/vla/), [reinforcement learning in simulation](https://flexitac.github.io/doc/simulation/#vt-refine) and [visuo-tactile pretraining](https://flexitac.github.io/doc/robot-learning/pretraining/).
+
+
+---
+
+# Train your first tactile policy
+
+URL: https://flexitac.github.io/doc/robot-learning/imitation-learning/train/
+
+> Add touch to ACT with LeFlexiTac's flags, then train it with and without touch, on an SO-100/101 arm or from public data.
+
+[LeFlexiTac](https://tna001-ai.github.io/LeFlexiTac/) brings FlexiTac to [LeRobot](https://github.com/huggingface/lerobot) on SO-100/101 arms. Its lightest policy, ACT (Action Chunking with Transformers), is the shortest path to a first tactile policy: train it twice on the same demonstrations, once with touch and once without, and compare. The commands come from LeFlexiTac's docs, **steps 08–10** of its [reproduction guide](https://tna001-ai.github.io/LeFlexiTac/docs.html#reproduction), which also has them for Diffusion Policy, Pi0.5 and SmolVLA. If the two ever differ, follow LeFlexiTac's.
+
+Why touch helps: [Imitation learning with touch](https://flexitac.github.io/doc/robot-learning/imitation-learning/#why). How it enters ACT: [a separate tactile encoder](https://flexitac.github.io/doc/robot-learning/imitation-learning/#separate).
+
+[**With a robot** An SO-100/101 arm and one sensor
+
+1. Set up the arm, the sensor and a task
+2. Record demonstrations
+3. Train with and without touch
+4. Run both and compare](https://flexitac.github.io/doc/robot-learning/imitation-learning/train/#with-robot) [**Without a robot** A CUDA GPU and LeFlexiTac's public data
+
+1. Look at the dataset
+2. Train both policies, or download them
+3. Compare their predictions](https://flexitac.github.io/doc/robot-learning/imitation-learning/train/#no-robot)
+
+## Add touch to ACT
+
+With a robot or without, the same three flags add touch to ACT in LeFlexiTac's fork of LeRobot:
+
+*Touch flags*
+
+```bash
+--policy.use_tactile=true
+--policy.tactile_features='["observation.tactile.primary"]'
+--policy.n_tactile_tokens=4
+```
+
+| Flag | What it does |
+|---|---|
+| `use_tactile` | Adds the tactile branch: a small CNN that turns each tactile map into tokens, extra inputs that ACT's transformer reads alongside the image's. With `false`, the same command trains the vision-only twin, which ignores the tactile key. |
+| `tactile_features` | Names the tactile key in the dataset. Without it, the policy looks for `observation.tactile`, but LeFlexiTac's record command and its public dataset store the map as `observation.tactile.primary`. |
+| `n_tactile_tokens` | How many tokens each map becomes (1 by default). LeFlexiTac found 4 works best for ACT and SmolVLA: too few lose detail, too many add noise. |
+
+**Default** Run all 100 actions
+
+**Fewer** Run 25, look again
+
+0 s 3.3 s at 30 fps
+
+*Each blue tick is a new observation: the camera, touch and the joints. 25 is only an example.*
+
+**How often it reads touch.** ACT sees only the current frame, and by default runs all 100 actions it predicts before it looks again: at 30 fps, once every 3.3 seconds. A smaller `--policy.n_action_steps` lets it react to contact sooner, but runs the network more often and isn't sure to raise the success rate, so test it on your task. LeFlexiTac's Diffusion Policy runs 8 of its 16 actions at 10 fps, so it looks every 0.8 s.
+
+## With a robot
+
+1. **Set up the arm, the sensor and a task**
+   Set up the arm, LeFlexiTac's tactile gripper (its Moving Jaw and Wrist Roll), one sensor and LeFlexiTac's LeRobot fork, as in [Data collection](https://flexitac.github.io/doc/robot-learning/data-collection/#teleoperation).
+   Then pick a task where touch settles something the camera can't. LeFlexiTac's three are inserting a tube into a rack, a peg into a hole, and taking a pen out of a bag. Keep the camera's view of the goal clear: LeFlexiTac found that the camera must see the hole.
+2. **Record demonstrations**
+   LeFlexiTac records 100 demonstrations for a task with `lerobot-record`, at 30 frames per second. Two of its lines make the recording tactile:
+   *The tactile lines*
+   ```bash
+   --robot.type=so_tactile_follower
+   --robot.tactile_sensors='{primary: {"port": "/dev/ttyUSB0", "baud_rate": 2000000}}'
+   ```
+   Full record command Camera, arms, sensor and dataset
+   *Record*
+   ```bash
+   lerobot-record \
+     --robot.type=so_tactile_follower \
+     --robot.port=/dev/ttyACM0 \
+     --robot.id=follower_arm \
+     --robot.cameras='{top: {"type": "opencv", "index_or_path": 0, "width":640, "height":480, "target_width":224, "target_height":224, "fps":30}}' \
+     --robot.tactile_sensors='{primary: {"port": "/dev/ttyUSB0", "baud_rate": 2000000}}' \
+     --teleop.type=so100_leader \
+     --teleop.port=/dev/ttyACM1 \
+     --teleop.id=leader_arm \
+     --dataset.repo_id=${HF_USER}/tactile_pen_bag \
+     --dataset.num_episodes=100 \
+     --dataset.episode_time_s=50 \
+     --dataset.reset_time_s=5 \
+     --dataset.single_task="Grab the pen from the bag and place it in the basket next to it" \
+     --dataset.fps=30
+   ```
+   Before the first episode, it waits for the sensor's baseline calibration: keep the pad untouched until it finishes. It saves the sensor's settings and baseline with the dataset. Each frame of the dataset holds:
+   | Key | Shape | What it holds |
+   |---|---|---|
+   | `observation.images.top` | 224 × 224 × 3 | The camera image, stored as video |
+   | `observation.tactile.primary` | 12 × 32 | The tactile map: PyFlexiTac's `normalized`, from 0 to 1 and scaled to each frame's peak ([why](https://flexitac.github.io/doc/get-started/pyflexitac/#normalized)) |
+   | `observation.state` | 6 | The follower's joint positions: 5 joints and the gripper |
+   | `action` | 6 | The target joint positions, from the leader arm |
+   Show the live tactile map to the operator: [3D-ViTac](https://binghao-huang.github.io/3D-ViTac/), another FlexiTac project, found it improved its demonstrations. Vary what touch has to resolve, such as where the object is and how it sits in the gripper, and look at the first episodes before you record the rest ([Good data](https://flexitac.github.io/doc/robot-learning/data-collection/#tips)).
+3. **Train with and without touch**
+   Train twice on the same dataset: once with the three [touch flags](https://flexitac.github.io/doc/robot-learning/imitation-learning/train/#configure), once with `--policy.use_tactile=false`. Only those flags and the names differ. With no `--steps`, each run trains for 100,000 steps on a CUDA GPU.
+   Full training commands With touch and vision only
+   *Train with touch*
+   ```bash
+   lerobot-train \
+     --dataset.repo_id=${HF_USER}/tactile_pen_bag \
+     --policy.type=act \
+     --policy.use_tactile=true \
+     --policy.tactile_features='["observation.tactile.primary"]' \
+     --policy.n_tactile_tokens=4 \
+     --policy.repo_id=${HF_USER}/act_tactile_pen_bag \
+     --output_dir=outputs/train/act_tactile_pen_bag \
+     --batch_size=32 \
+     --num_workers=8 \
+     --policy.device=cuda:0 \
+     --wandb.enable=true
+   ```
+   *Train without touch*
+   ```bash
+   lerobot-train \
+     --dataset.repo_id=${HF_USER}/tactile_pen_bag \
+     --policy.type=act \
+     --policy.use_tactile=false \
+     --policy.repo_id=${HF_USER}/act_baseline_pen_bag \
+     --output_dir=outputs/train/act_baseline_pen_bag \
+     --batch_size=32 \
+     --num_workers=8 \
+     --policy.device=cuda:0 \
+     --wandb.enable=true
+   ```
+4. **Run both and compare**
+   Give both policies the same trials, from the same object placements and starting poses, so touch is the only difference ([Compare fairly](https://flexitac.github.io/doc/robot-learning/imitation-learning/evaluate/#fair) has the full list). Roll each checkpoint out on the arm with the full record command from step 2, with these lines changed or added:
+   *Run with touch*
+   ```bash
+     --dataset.repo_id=${HF_USER}/eval_act_tactile_pen_bag \
+     --dataset.num_episodes=50 \
+     --dataset.episode_time_s=30 \
+     --dataset.reset_time_s=10 \
+     --policy.path=YOUR_CHECKPOINT_PATH
+   ```
+   LeFlexiTac's step 10 has the whole command. For the vision-only policy, also leave out `--robot.tactile_sensors`, and give it its own `--dataset.repo_id` and checkpoint. Run ACT at the 30 fps you recorded at. Then [evaluate](https://flexitac.github.io/doc/robot-learning/imitation-learning/evaluate/) the two side by side.
+
+## Without a robot
+
+LeFlexiTac's public data and checkpoints let you try the learning half on a GPU:
+
+[*Dataset* **tactile_test_tube_pyflexitac** 64 test-tube insertions: 12 × 32 maps from PyFlexiTac at 30 fps, about 280 MB](https://huggingface.co/datasets/Tna001/tactile_test_tube_pyflexitac) [*Checkpoint* **act_tactile_test_tube** ACT trained on it with touch, 4 tactile tokens](https://huggingface.co/WT-MM/act_tactile_test_tube) [*Checkpoint* **act_no_tactile_test_tube** The vision-only twin: only the tactile settings differ](https://huggingface.co/WT-MM/act_no_tactile_test_tube)
+
+No success rates have been published for the two checkpoints. Older LeFlexiTac datasets such as `tactile_tube_100` were recorded before LeFlexiTac moved to PyFlexiTac: their maps are 16 × 32, from 0 to 100, so don't mix them with new recordings.
+
+1. **Look at the dataset**
+   Load frames in Python. LeRobot downloads the dataset the first time:
+   *Read a tactile map*
+   ```python
+   from lerobot.datasets.lerobot_dataset import LeRobotDataset
+   ds = LeRobotDataset("Tna001/tactile_test_tube_pyflexitac")
+   touch = ds[0]["observation.tactile.primary"]   # a 12 × 32 tensor, from 0 to 1
+   ```
+   LeRobot's `lerobot-dataset-viz` plays an episode's camera video, joint positions and actions, but not its touch.
+2. **Train both policies, or download them**
+   Run the two [training commands](https://flexitac.github.io/doc/robot-learning/imitation-learning/train/#train-with-and-without-touch) with `--dataset.repo_id=Tna001/tactile_test_tube_pyflexitac` and names of your own. Or skip training: the two checkpoints above were trained that way, for 100,000 steps with a batch size of 32.
+3. **Compare their predictions**
+   Run both policies on the same recorded frames and compare their actions with the demonstrated ones, then give the tactile one [the wrong touch](https://flexitac.github.io/doc/robot-learning/imitation-learning/evaluate/#uses-touch) and see how much its actions change. There's no ready-made script for this yet. The published checkpoints trained on all 64 episodes, so to test on episodes a policy hasn't seen, train your own on part of them (`--dataset.episodes` takes the list). And predictions on recorded frames show what a policy uses, not whether it succeeds: only trials on a robot show that.
+
+
+---
+
+# Evaluate your tactile policy
+
+URL: https://flexitac.github.io/doc/robot-learning/imitation-learning/evaluate/
+
+> Compare a tactile policy with its vision-only twin, test how much its actions depend on touch, and rule out touch-specific pitfalls.
+
+A tactile policy can beat a vision-only one for reasons other than touch. Two questions settle that: did touch make the difference, and does the policy really use it? The examples come from LeFlexiTac, 3D-ViTac and Touch in the Wild, the open projects in [Imitation learning with touch](https://flexitac.github.io/doc/robot-learning/imitation-learning/#integrate).
+
+Most checks need trials on a robot. If you trained [without one](https://flexitac.github.io/doc/robot-learning/imitation-learning/train/#no-robot), you can still give the tactile policy [the wrong touch](https://flexitac.github.io/doc/robot-learning/imitation-learning/evaluate/#uses-touch) on recorded frames. LeFlexiTac's public checkpoints trained on all 64 episodes, so train your own on part of them to keep some unseen.
+
+## Compare fairly
+
+A higher success rate shows touch helped only if touch is the one thing that changed:
+
+- **The same demonstrations.** Train both policies on one dataset, and switch touch off in the vision-only one with `--policy.use_tactile=false` ([touch flags](https://flexitac.github.io/doc/robot-learning/imitation-learning/train/#configure)). This vision-only twin is the one ablation LeFlexiTac's code supports directly.
+- **The same training.** Keep the steps, batch size, learning rate and seed. Most of LeFlexiTac's published pairs of ACT, Diffusion Policy and SmolVLA policies differ only in their tactile settings.
+- **The same evaluation.** Give both the same number of trials, from the same object placements and starting poses.
+- **More than a success rate.** Note the step at which each one fails and how, and what it does after contact: whether it tries again, adjusts, or presses on. [3D-ViTac](https://binghao-huang.github.io/3D-ViTac/) and [Touch in the Wild](https://binghao-huang.github.io/touch_in_the_wild/) report success for every step of a task, not just the whole.
+
+## Does your policy use touch?
+
+These checks show how the tactile policy uses touch:
+
+- **Give it the wrong touch.** On recorded episodes it didn't train on, replace the tactile input during contact with zeros (no contact), or with frames from other moments, and compare the actions it predicts with those for the real input. If they barely change, the policy may rely only weakly on touch, at least in the states you tested. Touch may matter in just a few moments of contact, and zeros or swapped frames are inputs the policy never saw in training, so read the result with care.
+- **Watch the moments touch should decide.** A missed grasp should lead to another try: in 3D-ViTac's egg task, when a person puts the egg back mid-grasp, the policy with touch grasps again ("Confirm the grasp" in [Why touch matters](https://flexitac.github.io/doc/robot-learning/imitation-learning/#why)). A tilted object should be straightened first: in Touch in the Wild's test-tube task, when a person knocks the tube tilted again, its policy reorients it before inserting.
+- **Check that touch reaches the policy.** LeFlexiTac's Pi0.5 and SmolVLA keep running without their tactile tokens if the robot has no tactile sensor configured, so pass `--robot.tactile_sensors` whenever you run a tactile policy.
+
+## Best practices
+
+Before you conclude that touch doesn't help, check these. They are specific to touch, beyond the usual imitation-learning advice:
+
+| Topic | What to do |
+|---|---|
+| **Signal quality** | Before each session, press the pad and check that every row and column responds. Redo the baseline after mounting ([Good data](https://flexitac.github.io/doc/robot-learning/data-collection/#tips)), and, as the readings drift with temperature, once the sensor has been on for more than 30 minutes, as LeFlexiTac advises: restarting [`lerobot-record`](https://flexitac.github.io/doc/robot-learning/imitation-learning/train/#record-demonstrations), which also runs the rollouts, takes a new one. |
+| **Normalization** | LeFlexiTac's maps keep the contact's shape but not its force ([why](https://flexitac.github.io/doc/get-started/pyflexitac/#normalized)). Its ACT also standardizes them with one mean and spread per column, computed over the whole dataset, so a column rarely pressed in training can give extreme values when it is. Look for `std` near 0 under `observation.tactile.primary` in the dataset's `meta/stats.json`. |
+| **Timing** | Record at 30 fps. ACT runs at that rate; LeFlexiTac trains Diffusion Policy, Pi0.5 and SmolVLA with `--policy.frame_stride=3` and runs them at 10 fps. Run a policy at the rate it was trained at, and process touch exactly as in the dataset: the same firmware, frame shape and normalization. |
+| **Feedback rate** | How often a policy reads touch depends on how many actions it runs per prediction. By default, ACT reads it once per 100 actions: every 3.3 s at 30 fps ([Train a policy](https://flexitac.github.io/doc/robot-learning/imitation-learning/train/#feedback)). |
+
+## Where to go next
+
+**[VLA with touch](https://flexitac.github.io/doc/robot-learning/vla/)**
+
+Language-conditioned policies: Pi0.5 and SmolVLA take the same `use_tactile` switch as ACT.
+
+**[Reinforcement learning](https://flexitac.github.io/doc/simulation/#vt-refine)**
+
+Refine a visuo-tactile policy in simulation, as VT-Refine does.
+
+**[Pretraining](https://flexitac.github.io/doc/robot-learning/pretraining/)**
+
+Learn reusable visuo-tactile features from large datasets, as Touch in the Wild does.
 
 
 ---
@@ -1507,7 +1854,7 @@ URL: https://flexitac.github.io/doc/robot-learning/pretraining/
 
 ### Touch in the Wild: a visuo-tactile encoder
 
-Touch in the Wild pretrains a visuo-tactile encoder on its handheld demonstrations, then uses it to condition a [Diffusion Policy](https://flexitac.github.io/doc/robot-learning/imitation-learning/#touch-in-the-wild). Pretrain it on your own [recordings](https://flexitac.github.io/doc/robot-learning/data-collection/#umi) or on the [released dataset](https://huggingface.co/datasets/binghaohuang-robot/touch_in_the_wild-dataset), or start from the [pretrained checkpoint](https://huggingface.co/xinyue-zhu/pretrained_mae). The pretraining set alone is about 88 GB. [README: Pretraining](https://github.com/XinyueZhuXY/touch_in_the_wild#%E2%80%8Dpretraining-the-visuotactile-mae) · [Evaluate a checkpoint](https://github.com/XinyueZhuXY/touch_in_the_wild#evaluate-a-checkpoint)
+Touch in the Wild pretrains a visuo-tactile encoder on its handheld demonstrations, then uses it to condition a [Diffusion Policy](https://flexitac.github.io/doc/robot-learning/imitation-learning/#pretrained). Pretrain it on your own [recordings](https://flexitac.github.io/doc/robot-learning/data-collection/#umi) or on the [released dataset](https://huggingface.co/datasets/binghaohuang-robot/touch_in_the_wild-dataset), or start from the [pretrained checkpoint](https://huggingface.co/xinyue-zhu/pretrained_mae). The pretraining set alone is about 88 GB. [README: Pretraining](https://github.com/XinyueZhuXY/touch_in_the_wild#%E2%80%8Dpretraining-the-visuotactile-mae) · [Evaluate a checkpoint](https://github.com/XinyueZhuXY/touch_in_the_wild#evaluate-a-checkpoint)
 
 
 ---
@@ -1692,7 +2039,7 @@ The parts to buy (Velostat, laminating sheets, polyimide tape, cables, Arduino N
 | **Touch in the Wild** (NeurIPS 2025): handheld visuo-tactile data collection | [Project](https://binghao-huang.github.io/touch_in_the_wild/) · [Paper](https://arxiv.org/abs/2507.15062) · [Code](https://github.com/XinyueZhuXY/touch_in_the_wild) · [Data collection](https://github.com/XinyueZhuXY/touch_in_the_wild-data-collection) · [Gripper guide](https://docs.google.com/document/d/1Gxd2PzVo-sH_XbvnVw_r3eI5i3I3t0rr7JdhpN1PJMA/edit?tab=t.0#heading=h.dcjpnwh7wh40) · [Dataset](https://huggingface.co/datasets/binghaohuang-robot/touch_in_the_wild-dataset) · [Pretrained encoder](https://huggingface.co/xinyue-zhu/pretrained_mae) · [Video](https://www.youtube.com/watch?v=gMoedqqJ0Rg) |
 | **3D-ViTac** (CoRL 2024): the visuo-tactile point cloud | [Project](https://binghao-huang.github.io/3D-ViTac/) · [Paper](https://arxiv.org/abs/2410.24091) · [Training code](https://github.com/binghao-huang/3d-vitac-training-code) · [Video](https://www.youtube.com/watch?v=ZN3mHMNZC7Q) |
 
-How to use them: [Data collection](https://flexitac.github.io/doc/robot-learning/data-collection/), then the other [Learning with FlexiTac](https://flexitac.github.io/doc/robot-learning/imitation-learning/) pages.
+How to use them: [Data collection](https://flexitac.github.io/doc/robot-learning/data-collection/), then the other [Learning with FlexiTac](https://flexitac.github.io/doc/robot-learning/) pages.
 
 ## Simulation
 

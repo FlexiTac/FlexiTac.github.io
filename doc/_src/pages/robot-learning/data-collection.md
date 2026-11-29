@@ -57,7 +57,7 @@ Calibrate and test teleoperation with [LeRobot's SO-101 walkthrough](https://hug
 Record with `lerobot-record` and the `so_tactile_follower` robot type.
 :::
 
-Then train [ACT or Diffusion Policy](/doc/robot-learning/imitation-learning/#leflexitac), or [Pi0.5 and SmolVLA](/doc/robot-learning/vla/#leflexitac), on your dataset.
+Then [train your first tactile policy](/doc/robot-learning/imitation-learning/train/) with ACT, or [Pi0.5 and SmolVLA](/doc/robot-learning/vla/#leflexitac), on your dataset.
 
 ## UMI data {#umi}
 
@@ -98,7 +98,7 @@ Record the tactile streams with ROS 2 while the GoPro films. [Data collection pr
 Run the SLAM pipeline on the session folder. [README: SLAM pipeline](https://github.com/XinyueZhuXY/touch_in_the_wild#creating-a-dataset-with-the-slam-pipeline)
 :::
 
-Next, [pretrain the visuo-tactile encoder](/doc/robot-learning/pretraining/#touch-in-the-wild) or start from the released one, then train a [Diffusion Policy](/doc/robot-learning/imitation-learning/#touch-in-the-wild).
+Next, [pretrain the visuo-tactile encoder](/doc/robot-learning/pretraining/#touch-in-the-wild) or start from the released one, then train a [Diffusion Policy](/doc/robot-learning/imitation-learning/#pretrained).
 
 ## Good data, either way {#tips}
 
@@ -107,7 +107,7 @@ Next, [pretrain the visuo-tactile encoder](/doc/robot-learning/pretraining/#touc
 - **Keep the cable still at the connector.** Route the flat cable so it doesn't flex while the gripper moves.
 - **Redo the baseline calibration after mounting.** The mount itself changes the resting baseline.
 - **In your own code, record `raw` and the baseline,** not only `normalized`: it is scaled per frame and hides how hard the contact is ([why](/doc/get-started/pyflexitac/#normalized)).
-- **Keep touch in sync.** LeFlexiTac records touch into the same dataset frames as the camera and joints, so train and run a policy at the frame rate you recorded at. Touch in the Wild shows a QR code to the camera before each demonstration to line up video and touch. In your own setup, record with PyFlexiTac's `sensor.read()`, which returns every received frame in order, and keep each frame's `timestamp_s` ([Read frames in Python](/doc/get-started/pyflexitac/#python)). It's host time, so USB delay is part of it.
+- **Keep touch in sync.** LeFlexiTac records touch into the same dataset frames as the camera and joints, so run a policy at the rate it was trained at: the recording's, or a fraction of it ([timing](/doc/robot-learning/imitation-learning/evaluate/#tips)). Touch in the Wild shows a QR code to the camera before each demonstration to line up video and touch. In your own setup, record with PyFlexiTac's `sensor.read()`, which returns every received frame in order, and keep each frame's `timestamp_s` ([Read frames in Python](/doc/get-started/pyflexitac/#python)). It's host time, so USB delay is part of it.
 - **Choose the tactile rate once.** The sensor streams around 100 fps, and a dataset usually samples it at the camera's rate: LeFlexiTac records at 30 fps. Either take the newest frame at each step (`read_latest()`) or keep every frame (`read()`) and resample later, but don't mix the two.
 - **Look at a few episodes before you record many.** Play the tactile maps back next to the video: contact should appear when the gripper closes, and no taxel should stay stuck.
 - **Another gripper?** [FlexiTac-Gen](/flexitac-gen/) designs a sensor that fits it.

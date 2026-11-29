@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Train your first tactile policy | FlexiTac Docs</title>
+<meta name="description" content="Add touch to ACT with LeFlexiTac&#x27;s flags, then train it with and without touch, on an SO-100/101 arm or from public data.">
+<link rel="canonical" href="https://flexitac.github.io/doc/robot-learning/imitation-learning/train/">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta property="og:title" content="Train your first tactile policy | FlexiTac Docs">
+<meta property="og:description" content="Add touch to ACT with LeFlexiTac&#x27;s flags, then train it with and without touch, on an SO-100/101 arm or from public data.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://flexitac.github.io/doc/robot-learning/imitation-learning/train/">
+<meta property="og:image" content="https://flexitac.github.io/static/images/flexitac.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/static/images/favicon.svg">
+<link rel="apple-touch-icon" href="/static/images/apple-touch-icon.png">
+<script>try{var t=localStorage.getItem("ft-docs-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="/doc/assets/docs.css?v=20261128d">
+<script src="/doc/assets/docs.js?v=20261128d" defer></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="header">
+  <button class="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="sidebar" data-menu><span></span></button>
+  <a class="brand" href="/doc/"><svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><rect x="2.5" y="2.5" width="35" height="35" rx="7" class="logo-plate"/><path d="M13 9v22M20 9v22M27 9v22" class="logo-sense"/><path d="M9 15.5h22M9 24.5h22" class="logo-drive"/><circle cx="20" cy="24.5" r="3.4" class="logo-dot"/></svg><span>FlexiTac</span><span class="brand-sub">Docs</span></a>
+  <button class="search-btn" type="button" data-search-open aria-label="Search">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <span>Search</span><kbd data-kbd>Ctrl K</kbd>
+  </button>
+  <nav class="hlinks" aria-label="Site">
+    <a class="txt" href="/">Home</a>
+    <a class="gh-card" href="https://github.com/FlexiTac/FlexiTac" target="_blank" rel="noopener" data-gh-badge aria-label="FlexiTac on GitHub: 159 stars, 17 forks"><svg class="gh-logo" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg><span class="gh-text"><span class="gh-name">FlexiTac</span><span class="gh-stats"><span><svg class="gh-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Zm0 2.445L6.615 5.5a.75.75 0 0 1-.564.41l-3.097.45 2.24 2.184a.75.75 0 0 1 .216.664l-.528 3.084 2.769-1.456a.75.75 0 0 1 .698 0l2.77 1.456-.53-3.084a.75.75 0 0 1 .216-.664l2.24-2.183-3.096-.45a.75.75 0 0 1-.564-.41L8 2.694Z"/></svg><span data-gh-stars>159</span></span><span><svg class="gh-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M5 5.372v.878c0 .414.336.75.75.75h4.5a.75.75 0 0 0 .75-.75v-.878a2.25 2.25 0 1 1 1.5 0v.878a2.25 2.25 0 0 1-2.25 2.25h-1.5v2.128a2.251 2.251 0 1 1-1.5 0V8.5h-1.5A2.25 2.25 0 0 1 3.5 6.25v-.878a2.25 2.25 0 1 1 1.5 0ZM5 3.25a.75.75 0 1 0-1.5 0 .75.75 0 0 0 1.5 0Zm6.75.75a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm-3 8.75a.75.75 0 1 0-1.5 0 .75.75 0 0 0 1.5 0Z"/></svg><span data-gh-forks>17</span></span></span></span></a>
+    <a class="ico" href="https://discord.gg/6gw887Vxms" target="_blank" rel="noopener" aria-label="Discord"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.6 1.3a18.3 18.3 0 0 0-5.5 0L8.6 3a19.7 19.7 0 0 0-4.9 1.5C.6 9.1-.3 13.7.1 18.2a19.9 19.9 0 0 0 6 3l1.3-2a13 13 0 0 1-2-1l.5-.4a14.2 14.2 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2a19.8 19.8 0 0 0 6-3c.5-5.2-.9-9.8-3.6-13.8ZM8 15.4c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Z"/></svg></a>
+    <button class="ico theme" type="button" data-theme-toggle aria-label="Theme: auto" title="Theme: auto">
+      <svg class="t-auto" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16Z" fill="currentColor"/></svg>
+      <svg class="t-light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <svg class="t-dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+    </button>
+  </nav>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Documentation">
+    <div class="sidebar-inner"><details class="group" open><summary>Get Started</summary><ul><li><a href="/doc/">Introduction</a></li><li><a href="/doc/get-started/">Quickstart</a><ul><li><a href="/doc/get-started/order-parts/">Order parts</a></li><li><a href="/doc/get-started/fabricate/">Fabricate a sensor</a></li><li><a href="/doc/get-started/stream/">Stream sensor</a></li></ul></li><li><a href="/doc/get-started/pyflexitac/">PyFlexiTac</a></li><li><a href="/doc/get-started/customize/">Customize a sensor</a></li><li><a href="/doc/get-started/troubleshooting/">Troubleshooting</a></li></ul></details><details class="group" open><summary>Learning with FlexiTac</summary><ul><li><a href="/doc/robot-learning/">Overview</a></li><li><a href="/doc/robot-learning/data-collection/">Data collection</a></li><li><a href="/doc/robot-learning/tactile-representation/">Tactile representation</a></li><li><a href="/doc/robot-learning/imitation-learning/">Imitation learning</a><ul><li><a href="/doc/robot-learning/imitation-learning/train/" aria-current="page">Train a policy</a></li><li><a href="/doc/robot-learning/imitation-learning/evaluate/">Evaluate a policy</a></li></ul></li><li><a href="/doc/robot-learning/vla/">VLA<span class="soon">Soon</span></a></li><li><a href="/doc/robot-learning/reinforcement-learning/">Reinforcement learning<span class="soon">Soon</span></a></li><li><a href="/doc/robot-learning/pretraining/">Pretraining<span class="soon">Soon</span></a></li><li><a href="/doc/robot-learning/world-models/">World models<span class="soon">Soon</span></a></li></ul></details><details class="group" open><summary>FlexiTac in Simulation</summary><ul><li><a href="/doc/simulation/">Isaac Sim &amp; VT-Refine</a></li></ul></details><details class="group" open><summary>Ecosystem</summary><ul><li><a href="/doc/resources/">All resources</a></li><li><a href="/doc/contributing/">Contributing</a></li><li><a href="/">FlexiTac homepage<span class="ext" aria-hidden="true">↗</span></a></li><li><a href="/flexitac-gen/">FlexiTac-Gen<span class="ext" aria-hidden="true">↗</span></a></li><li><a href="https://tna001-ai.github.io/LeFlexiTac/docs.html" target="_blank" rel="noopener">LeFlexiTac<span class="ext" aria-hidden="true">↗</span></a></li><li><a href="https://binghao-huang.github.io/Awesome-FlexiTac/" target="_blank" rel="noopener">Awesome FlexiTac<span class="ext" aria-hidden="true">↗</span></a></li><li><a href="/learn/">Interactive course<span class="ext" aria-hidden="true">↗</span></a></li></ul></details>
+      <div class="sidebar-foot"><a href="/">← FlexiTac home</a></div>
+    </div>
+  </nav>
+  <div class="main">
+    <details class="mtoc"><summary><span>On this page</span><span class="mtoc-cur">Overview</span></summary><ul><li class="l2"><a href="#_top">Overview</a></li><li class="l2"><a href="#configure">Add touch to ACT</a></li><li class="l2"><a href="#with-robot">With a robot</a></li><li class="l2"><a href="#no-robot">Without a robot</a></li></ul></details>
+    <div class="content-row">
+      <main id="content" class="content" tabindex="-1">
+        <div class="hero" id="_top">
+          <h1>Train your first tactile policy</h1>
+          <p class="lead">Add touch to ACT with LeFlexiTac's flags, then train it with and without touch, on an SO-100/101 arm or from public data.</p>
+        </div>
+        <div class="md">
+<p><a href="https://tna001-ai.github.io/LeFlexiTac/" target="_blank" rel="noopener">LeFlexiTac<span class="ext" aria-hidden="true">↗</span></a> brings FlexiTac to <a href="https://github.com/huggingface/lerobot" target="_blank" rel="noopener">LeRobot<span class="ext" aria-hidden="true">↗</span></a> on SO-100/101 arms. Its lightest policy, ACT (Action Chunking with Transformers), is the shortest path to a first tactile policy: train it twice on the same demonstrations, once with touch and once without, and compare. The commands come from LeFlexiTac's docs, <strong>steps 08–10</strong> of its <a href="https://tna001-ai.github.io/LeFlexiTac/docs.html#reproduction" target="_blank" rel="noopener">reproduction guide<span class="ext" aria-hidden="true">↗</span></a>, which also has them for Diffusion Policy, Pi0.5 and SmolVLA. If the two ever differ, follow LeFlexiTac's.</p>
+<p>Why touch helps: <a href="/doc/robot-learning/imitation-learning/#why">Imitation learning with touch</a>. How it enters ACT: <a href="/doc/robot-learning/imitation-learning/#separate">a separate tactile encoder</a>.</p>
+<div class="routes">
+<a class="route" href="#with-robot"><b>With a robot</b><span>An SO-100/101 arm and one sensor</span><ol><li>Set up the arm, the sensor and a task</li><li>Record demonstrations</li><li>Train with and without touch</li><li>Run both and compare</li></ol></a>
+<a class="route" href="#no-robot"><b>Without a robot</b><span>A CUDA GPU and LeFlexiTac's public data</span><ol><li>Look at the dataset</li><li>Train both policies, or download them</li><li>Compare their predictions</li></ol></a>
+</div>
+<h2 id="configure"><a class="anchor" href="#configure" aria-hidden="true" tabindex="-1">#</a>Add touch to ACT</h2>
+<p>With a robot or without, the same three flags add touch to ACT in LeFlexiTac's fork of LeRobot:</p>
+<figure class="code terminal has-title"><figcaption><span class="dots" aria-hidden="true"></span><span class="title">Touch flags</span></figcaption><pre data-lang="bash"><code><span class="tk-f">--policy</span>.use_tactile=true
+<span class="tk-f">--policy</span>.tactile_features=<span class="tk-s">'["observation.tactile.primary"]'</span>
+<span class="tk-f">--policy</span>.n_tactile_tokens=4</code></pre><button class="copy" type="button" aria-label="Copy code" data-copy><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button></figure>
+<div class="table-wrap"><table><thead><tr><th>Flag</th><th>What it does</th></tr></thead><tbody><tr><td><code>use_tactile</code></td><td>Adds the tactile branch: a small CNN that turns each tactile map into tokens, extra inputs that ACT's transformer reads alongside the image's. With <code>false</code>, the same command trains the vision-only twin, which ignores the tactile key.</td></tr><tr><td><code>tactile_features</code></td><td>Names the tactile key in the dataset. Without it, the policy looks for <code>observation.tactile</code>, but LeFlexiTac's record command and its public dataset store the map as <code>observation.tactile.primary</code>.</td></tr><tr><td><code>n_tactile_tokens</code></td><td>How many tokens each map becomes (1 by default). LeFlexiTac found 4 works best for ACT and SmolVLA: too few lose detail, too many add noise.</td></tr></tbody></table></div>
+<figure class="fbk" id="feedback">
+<div class="fbk-row"><span class="fbk-l"><b>Default</b> Run all 100 actions</span><div class="fbk-bar"><i></i></div></div>
+<div class="fbk-row"><span class="fbk-l"><b>Fewer</b> Run 25, look again</span><div class="fbk-bar"><i></i><i></i><i></i><i></i></div></div>
+<div class="fbk-axis"><span>0 s</span><span>3.3 s at 30 fps</span></div>
+<figcaption>Each blue tick is a new observation: the camera, touch and the joints. 25 is only an example.</figcaption>
+</figure>
+<p><strong>How often it reads touch.</strong> ACT sees only the current frame, and by default runs all 100 actions it predicts before it looks again: at 30 fps, once every 3.3 seconds. A smaller <code>--policy.n_action_steps</code> lets it react to contact sooner, but runs the network more often and isn't sure to raise the success rate, so test it on your task. LeFlexiTac's Diffusion Policy runs 8 of its 16 actions at 10 fps, so it looks every 0.8 s.</p>
+<h2 id="with-robot"><a class="anchor" href="#with-robot" aria-hidden="true" tabindex="-1">#</a>With a robot</h2>
+<ol class="steps"><li id="set-up-the-arm-the-sensor-and-a-task"><p class="step-title">Set up the arm, the sensor and a task</p><p>Set up the arm, LeFlexiTac's tactile gripper (its Moving Jaw and Wrist Roll), one sensor and LeFlexiTac's LeRobot fork, as in <a href="/doc/robot-learning/data-collection/#teleoperation">Data collection</a>.</p>
+<p>Then pick a task where touch settles something the camera can't. LeFlexiTac's three are inserting a tube into a rack, a peg into a hole, and taking a pen out of a bag. Keep the camera's view of the goal clear: LeFlexiTac found that the camera must see the hole.</p></li><li id="record-demonstrations"><p class="step-title">Record demonstrations</p><p>LeFlexiTac records 100 demonstrations for a task with <code>lerobot-record</code>, at 30 frames per second. Two of its lines make the recording tactile:</p>
+<figure class="code terminal has-title"><figcaption><span class="dots" aria-hidden="true"></span><span class="title">The tactile lines</span></figcaption><pre data-lang="bash"><code><span class="tk-f">--robot</span>.type=so_tactile_follower
+<span class="tk-f">--robot</span>.tactile_sensors=<span class="tk-s">'{primary: {"port": "/dev/ttyUSB0", "baud_rate": 2000000}}'</span></code></pre><button class="copy" type="button" aria-label="Copy code" data-copy><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button></figure>
+<details class="more">
+<summary>Full record command <span>Camera, arms, sensor and dataset</span></summary>
+<figure class="code terminal has-title"><figcaption><span class="dots" aria-hidden="true"></span><span class="title">Record</span></figcaption><pre data-lang="bash"><code>lerobot-record \
+  <span class="tk-f">--robot</span>.type=so_tactile_follower \
+  <span class="tk-f">--robot</span>.port=/dev/ttyACM0 \
+  <span class="tk-f">--robot</span>.id=follower_arm \
+  <span class="tk-f">--robot</span>.cameras=<span class="tk-s">'{top: {"type": "opencv", "index_or_path": 0, "width":640, "height":480, "target_width":224, "target_height":224, "fps":30}}'</span> \
+  <span class="tk-f">--robot</span>.tactile_sensors=<span class="tk-s">'{primary: {"port": "/dev/ttyUSB0", "baud_rate": 2000000}}'</span> \
+  <span class="tk-f">--teleop</span>.type=so100_leader \
+  <span class="tk-f">--teleop</span>.port=/dev/ttyACM1 \
+  <span class="tk-f">--teleop</span>.id=leader_arm \
+  <span class="tk-f">--dataset</span>.repo_id=<span class="tk-v">${HF_USER}</span>/tactile_pen_bag \
+  <span class="tk-f">--dataset</span>.num_episodes=100 \
+  <span class="tk-f">--dataset</span>.episode_time_s=50 \
+  <span class="tk-f">--dataset</span>.reset_time_s=5 \
+  <span class="tk-f">--dataset</span>.single_task=<span class="tk-s">"Grab the pen from the bag and place it in the basket next to it"</span> \
+  <span class="tk-f">--dataset</span>.fps=30</code></pre><button class="copy" type="button" aria-label="Copy code" data-copy><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button></figure>
+</details>
+<p>Before the first episode, it waits for the sensor's baseline calibration: keep the pad untouched until it finishes. It saves the sensor's settings and baseline with the dataset. Each frame of the dataset holds:</p>
+<div class="table-wrap"><table><thead><tr><th>Key</th><th>Shape</th><th>What it holds</th></tr></thead><tbody><tr><td><code>observation.images.top</code></td><td>224 × 224 × 3</td><td>The camera image, stored as video</td></tr><tr><td><code>observation.tactile.primary</code></td><td>12 × 32</td><td>The tactile map: PyFlexiTac's <code>normalized</code>, from 0 to 1 and scaled to each frame's peak (<a href="/doc/get-started/pyflexitac/#normalized">why</a>)</td></tr><tr><td><code>observation.state</code></td><td>6</td><td>The follower's joint positions: 5 joints and the gripper</td></tr><tr><td><code>action</code></td><td>6</td><td>The target joint positions, from the leader arm</td></tr></tbody></table></div>
+<p>Show the live tactile map to the operator: <a href="https://binghao-huang.github.io/3D-ViTac/" target="_blank" rel="noopener">3D-ViTac<span class="ext" aria-hidden="true">↗</span></a>, another FlexiTac project, found it improved its demonstrations. Vary what touch has to resolve, such as where the object is and how it sits in the gripper, and look at the first episodes before you record the rest (<a href="/doc/robot-learning/data-collection/#tips">Good data</a>).</p></li><li id="train-with-and-without-touch"><p class="step-title">Train with and without touch</p><p>Train twice on the same dataset: once with the three <a href="#configure">touch flags</a>, once with <code>--policy.use_tactile=false</code>. Only those flags and the names differ. With no <code>--steps</code>, each run trains for 100,000 steps on a CUDA GPU.</p>
+<details class="more">
+<summary>Full training commands <span>With touch and vision only</span></summary>
+<div class="tabs" data-sync="train"><div role="tablist"><button role="tab" id="tab-1-0" aria-controls="panel-1-0" aria-selected="true" tabindex="0" data-label="With touch">With touch</button><button role="tab" id="tab-1-1" aria-controls="panel-1-1" aria-selected="false" tabindex="-1" data-label="Vision only">Vision only</button></div><div role="tabpanel" id="panel-1-0" aria-labelledby="tab-1-0"><figure class="code terminal has-title"><figcaption><span class="dots" aria-hidden="true"></span><span class="title">Train with touch</span></figcaption><pre data-lang="bash"><code>lerobot-train \
+  <span class="tk-f">--dataset</span>.repo_id=<span class="tk-v">${HF_USER}</span>/tactile_pen_bag \
+  <span class="tk-f">--policy</span>.type=act \
+  <span class="tk-f">--policy</span>.use_tactile=true \
+  <span class="tk-f">--policy</span>.tactile_features=<span class="tk-s">'["observation.tactile.primary"]'</span> \
+  <span class="tk-f">--policy</span>.n_tactile_tokens=4 \
+  <span class="tk-f">--policy</span>.repo_id=<span class="tk-v">${HF_USER}</span>/act_tactile_pen_bag \
+  <span class="tk-f">--output_dir</span>=outputs/train/act_tactile_pen_bag \
+  <span class="tk-f">--batch_size</span>=32 \
+  <span class="tk-f">--num_workers</span>=8 \
+  <span class="tk-f">--policy</span>.device=cuda:0 \
+  <span class="tk-f">--wandb</span>.enable=true</code></pre><button class="copy" type="button" aria-label="Copy code" data-copy><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button></figure></div><div role="tabpanel" id="panel-1-1" aria-labelledby="tab-1-1" hidden><figure class="code terminal has-title"><figcaption><span class="dots" aria-hidden="true"></span><span class="title">Train without touch</span></figcaption><pre data-lang="bash"><code>lerobot-train \
+  <span class="tk-f">--dataset</span>.repo_id=<span class="tk-v">${HF_USER}</span>/tactile_pen_bag \
+  <span class="tk-f">--policy</span>.type=act \
+  <span class="tk-f">--policy</span>.use_tactile=false \
+  <span class="tk-f">--policy</span>.repo_id=<span class="tk-v">${HF_USER}</span>/act_baseline_pen_bag \
+  <span class="tk-f">--output_dir</span>=outputs/train/act_baseline_pen_bag \
+  <span class="tk-f">--batch_size</span>=32 \
+  <span class="tk-f">--num_workers</span>=8 \
+  <span class="tk-f">--policy</span>.device=cuda:0 \
+  <span class="tk-f">--wandb</span>.enable=true</code></pre><button class="copy" type="button" aria-label="Copy code" data-copy><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button></figure></div></div>
+</details></li><li id="run-both-and-compare"><p class="step-title">Run both and compare</p><p>Give both policies the same trials, from the same object placements and starting poses, so touch is the only difference (<a href="/doc/robot-learning/imitation-learning/evaluate/#fair">Compare fairly</a> has the full list). Roll each checkpoint out on the arm with the full record command from step 2, with these lines changed or added:</p>
+<figure class="code terminal has-title"><figcaption><span class="dots" aria-hidden="true"></span><span class="title">Run with touch</span></figcaption><pre data-lang="bash"><code>  <span class="tk-f">--dataset</span>.repo_id=<span class="tk-v">${HF_USER}</span>/eval_act_tactile_pen_bag \
+  <span class="tk-f">--dataset</span>.num_episodes=50 \
+  <span class="tk-f">--dataset</span>.episode_time_s=30 \
+  <span class="tk-f">--dataset</span>.reset_time_s=10 \
+  <span class="tk-f">--policy</span>.path=YOUR_CHECKPOINT_PATH</code></pre><button class="copy" type="button" aria-label="Copy code" data-copy><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button></figure>
+<p>LeFlexiTac's step 10 has the whole command. For the vision-only policy, also leave out <code>--robot.tactile_sensors</code>, and give it its own <code>--dataset.repo_id</code> and checkpoint. Run ACT at the 30 fps you recorded at. Then <a href="/doc/robot-learning/imitation-learning/evaluate/">evaluate</a> the two side by side.</p></li></ol>
+<h2 id="no-robot"><a class="anchor" href="#no-robot" aria-hidden="true" tabindex="-1">#</a>Without a robot</h2>
+<p>LeFlexiTac's public data and checkpoints let you try the learning half on a GPU:</p>
+<div class="ilres">
+<a href="https://huggingface.co/datasets/Tna001/tactile_test_tube_pyflexitac" target="_blank" rel="noopener"><em>Dataset</em><b>tactile_test_tube_<wbr>pyflexitac</b><span>64 test-tube insertions: 12 × 32 maps from PyFlexiTac at 30 fps, about 280 MB</span></a>
+<a href="https://huggingface.co/WT-MM/act_tactile_test_tube" target="_blank" rel="noopener"><em>Checkpoint</em><b>act_tactile_test_tube</b><span>ACT trained on it with touch, 4 tactile tokens</span></a>
+<a href="https://huggingface.co/WT-MM/act_no_tactile_test_tube" target="_blank" rel="noopener"><em>Checkpoint</em><b>act_no_tactile_<wbr>test_tube</b><span>The vision-only twin: only the tactile settings differ</span></a>
+</div>
+<p>No success rates have been published for the two checkpoints. Older LeFlexiTac datasets such as <code>tactile_tube_100</code> were recorded before LeFlexiTac moved to PyFlexiTac: their maps are 16 × 32, from 0 to 100, so don't mix them with new recordings.</p>
+<ol class="steps"><li id="look-at-the-dataset"><p class="step-title">Look at the dataset</p><p>Load frames in Python. LeRobot downloads the dataset the first time:</p>
+<figure class="code editor has-title"><figcaption><span class="dots" aria-hidden="true"></span><span class="title">Read a tactile map</span></figcaption><pre data-lang="python"><code><span class="tk-k">from</span> lerobot.datasets.lerobot_dataset <span class="tk-k">import</span> LeRobotDataset
+
+ds = LeRobotDataset(<span class="tk-s">"Tna001/tactile_test_tube_pyflexitac"</span>)
+touch = ds[<span class="tk-n">0</span>][<span class="tk-s">"observation.tactile.primary"</span>]   <span class="tk-c"># a 12 × 32 tensor, from 0 to 1</span></code></pre><button class="copy" type="button" aria-label="Copy code" data-copy><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button></figure>
+<p>LeRobot's <code>lerobot-dataset-viz</code> plays an episode's camera video, joint positions and actions, but not its touch.</p></li><li id="train-both-policies-or-download-them"><p class="step-title">Train both policies, or download them</p><p>Run the two <a href="#train-with-and-without-touch">training commands</a> with <code>--dataset.repo_id=Tna001/tactile_test_tube_pyflexitac</code> and names of your own. Or skip training: the two checkpoints above were trained that way, for 100,000 steps with a batch size of 32.</p></li><li id="compare-their-predictions"><p class="step-title">Compare their predictions</p><p>Run both policies on the same recorded frames and compare their actions with the demonstrated ones, then give the tactile one <a href="/doc/robot-learning/imitation-learning/evaluate/#uses-touch">the wrong touch</a> and see how much its actions change. There's no ready-made script for this yet. The published checkpoints trained on all 64 episodes, so to test on episodes a policy hasn't seen, train your own on part of them (<code>--dataset.episodes</code> takes the list). And predictions on recorded frames show what a policy uses, not whether it succeeds: only trials on a robot show that.</p></li></ol>
+        </div>
+        <footer class="page-foot">
+          <div class="meta">
+            <a href="https://github.com/FlexiTac/FlexiTac.github.io/edit/main/doc/_src/pages/robot-learning/imitation-learning/train.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4Zm9-13 4 4"/></svg>Edit page</a>
+            <a href="https://github.com/FlexiTac/FlexiTac.github.io/issues/new?title=Docs:+Train+your+first+tactile+policy&amp;labels=documentation" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>Report a problem</a>
+            <span class="updated">Last updated: <time datetime="2026-11-29">Nov 29, 2026</time></span>
+          </div>
+          <nav class="pager" aria-label="Pagination"><a class="prev" href="/doc/robot-learning/imitation-learning/" rel="prev"><span>Previous</span><strong>Imitation learning</strong></a><a class="next" href="/doc/robot-learning/imitation-learning/evaluate/" rel="next"><span>Next</span><strong>Evaluate a policy</strong></a></nav>
+        </footer>
+      </main>
+      <aside class="toc" aria-label="On this page"><div class="toc-inner"><h2>On this page</h2><ul><li class="l2"><a href="#_top">Overview</a></li><li class="l2"><a href="#configure">Add touch to ACT</a></li><li class="l2"><a href="#with-robot">With a robot</a></li><li class="l2"><a href="#no-robot">Without a robot</a></li></ul></div></aside>
+    </div>
+    <footer class="site-foot">
+      <p>FlexiTac © 2026 Columbia University · Hardware licensed <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a> · <a href="https://github.com/FlexiTac/FlexiTac.github.io/tree/main/doc/_src" target="_blank" rel="noopener">Docs source on GitHub</a></p>
+    </footer>
+  </div>
+</div>
+<div class="scrim" data-scrim hidden></div>
+<dialog class="search" aria-label="Search the docs" data-search>
+  <div class="search-box">
+    <div class="search-field">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off" spellcheck="false" data-search-input>
+      <button type="button" class="search-close" data-search-close>Cancel</button>
+    </div>
+    <ul class="search-results" role="listbox" data-search-results></ul>
+    <p class="search-hint"><kbd>↑</kbd><kbd>↓</kbd> to navigate · <kbd>Enter</kbd> to open · <kbd>Esc</kbd> to close</p>
+  </div>
+</dialog>
+</body>
+</html>

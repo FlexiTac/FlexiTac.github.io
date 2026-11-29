@@ -75,7 +75,7 @@ Model tactile contact in simulation.
 
 <hr>
 
-<div class="section-head"><h2 id="ecosystem">A growing tactile ecosystem</h2><a href="/#timeline">Full timeline <span aria-hidden="true">↗</span></a></div>
+<div class="section-head"><h2 id="ecosystem">A growing tactile ecosystem</h2><a href="https://binghao-huang.github.io/Awesome-FlexiTac/" target="_blank" rel="noopener" title="Papers and projects built with flexible tactile arrays">Awesome FlexiTac <span aria-hidden="true">↗</span></a></div>
 <p class="section-sub">From early research to open-source tools and real-world adoption.</p>
 
 :::timeline

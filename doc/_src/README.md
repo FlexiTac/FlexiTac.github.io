@@ -151,6 +151,11 @@ To decline, close the issue with a short, kind note. Papers and projects that do
 - *Quickstart*'s "What you'll build" figure (the whole setup and the pad, with numbered markers) is rendered in
   Blender like the exploded view: `~/website/blender/flexitac-umi` (`system.py`, `pad.py`, then `build_web.py`,
   which rewrites the `<div class="build" id="build-figure">` block in `get-started/index.md`).
+- *Imitation learning*'s ACT and Diffusion Policy figures are inline SVG, so they follow the theme through the
+  `.arch` classes in `docs.css`. `python3 doc/_src/tools/il_arch_svg.py` redraws them into the hub page,
+  `robot-learning/imitation-learning.md` (not *Train a policy* or *Evaluate a policy* in `imitation-learning/`), between the
+  `<!-- arch:act -->` and `<!-- arch:dp -->` markers. They are redrawn from LeFlexiTac's figures, and every label
+  is checked against `lerobot_tactile` at 6e59779 and LeFlexiTac's commands, so check the code before changing one.
 - *Tactile representation*'s 3D card picture, `img/rep-3d-points.webp`, is drawn from the viewer's sample data by
   `tools/rep3d_thumb.py` (transparent, so it works in both themes).
 - *Tactile representation* has a point cloud viewer, `doc/assets/pcv.js`. The page loads the script itself, and
