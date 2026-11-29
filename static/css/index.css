@@ -302,6 +302,355 @@ p,
   box-shadow: var(--ft-shadow);
 }
 
+/* Calls to action: one solid main button, one outlined secondary, then quiet text links.
+   Dark backgrounds (hero): .ft-cta-light + .ft-cta-ghost. Light backgrounds: .ft-cta-dark + .ft-cta-outline,
+   with .ft-cta-links.is-on-light. */
+.ft-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.9rem;
+  margin-top: 1.8rem;
+}
+
+.ft-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-width: 12.5rem;
+  padding: 0.85rem 1.8rem;
+  border-radius: 12px;
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.2;
+  transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.ft-cta-btn:hover {
+  transform: translateY(-1px);
+}
+
+.ft-cta-btn i {
+  font-size: 0.85em;
+  transition: transform 0.18s ease;
+}
+
+.ft-cta-btn:hover .fa-arrow-right {
+  transform: translateX(3px);
+}
+
+.ft-cta-light {
+  background: #fff;
+  color: var(--ft-text);
+  border: 1px solid #fff;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+.ft-cta-light:hover {
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.32);
+}
+
+/* Bulma's .hero.is-link a {color: inherit} turns the link white; colour the children instead */
+.ft-cta-light > * {
+  color: var(--ft-text);
+}
+
+.ft-cta-ghost {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(4px);
+}
+
+.ft-cta-ghost:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.16);
+  border-color: #fff;
+}
+
+.ft-cta-dark {
+  background: var(--ft-text);
+  color: #fff;
+  border: 1px solid var(--ft-text);
+  box-shadow: var(--ft-shadow-soft);
+}
+
+.ft-cta-dark:hover {
+  color: #fff;
+  background: #1f3353;
+  box-shadow: var(--ft-shadow);
+}
+
+.ft-cta-outline {
+  background: #fff;
+  color: var(--ft-text);
+  border: 1px solid rgba(18, 32, 51, 0.18);
+}
+
+.ft-cta-outline:hover {
+  color: var(--ft-text);
+  background: var(--ft-surface-soft);
+  border-color: rgba(18, 32, 51, 0.4);
+}
+
+.ft-cta-btn:focus-visible,
+.ft-cta-links a:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+.ft-cta-dark:focus-visible,
+.ft-cta-outline:focus-visible,
+.ft-cta-links.is-on-light a:focus-visible {
+  outline-color: var(--ft-blue);
+}
+
+.ft-cta-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem 1.8rem;
+  margin: 1.1rem 0 1.8rem;
+}
+
+.ft-cta-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 1.02rem;
+  transition: color 0.18s ease;
+}
+
+.ft-cta-links a:hover {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.ft-cta-links.is-on-light a {
+  color: var(--ft-muted);
+}
+
+.ft-cta-links.is-on-light a:hover {
+  color: var(--ft-text);
+}
+
+@media (max-width: 480px) {
+  .ft-cta-btn {
+    flex: 1 1 100%;
+  }
+
+  /* Keep the four small links on one row on phones */
+  .ft-cta-links {
+    gap: 0.4rem 0.75rem;
+  }
+
+  .ft-cta-links a {
+    gap: 0.3rem;
+    font-size: 0.88rem;
+  }
+}
+
+/* =========================
+   Hardware: V2 card (figure beside two stacked demo videos) and a slim legacy V1 card
+   ========================= */
+.ft-hw-v2 {
+  padding: 2.4rem 2rem 2rem;
+}
+
+.ft-hw-v2 .ft-hw-title {
+  margin-bottom: 0.6rem;
+  letter-spacing: -0.03em;
+}
+
+.ft-hw-specs,
+.ft-hw-v1-specs,
+.ft-hw-v1-note {
+  color: var(--ft-muted);
+  margin: 0;
+  line-height: 1.6;
+}
+
+.ft-hw-specs {
+  font-size: 1.05rem;
+}
+
+.ft-hw-specs strong,
+.ft-hw-v1-specs strong {
+  color: #2b3545;
+}
+
+.ft-hw-v2 .ft-cta-row {
+  margin-top: 1.4rem;
+}
+
+.ft-hw-v2 .ft-cta-links {
+  margin: 1rem 0 0;
+}
+
+/* Columns sized so the 4:3 figure and the two stacked 16:9 videos end up about the same height */
+.ft-hw-media {
+  display: grid;
+  grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: center;
+  margin-top: 2rem;
+}
+
+.ft-hw-figure {
+  margin: 0;
+  padding: 0.75rem;
+  border: 1px solid var(--ft-line);
+  border-radius: 14px;
+  background: #fff;
+}
+
+.ft-hw-figure img {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+}
+
+.ft-hw-demos {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.ft-hw-demos figure {
+  margin: 0;
+}
+
+.ft-hw-demos video {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  background: #0b1220;
+}
+
+.ft-hw-demos figcaption {
+  margin-top: 0.4rem;
+  font-size: 0.9rem;
+  color: var(--ft-muted);
+  text-align: center;
+}
+
+.ft-hw-v1 {
+  margin-top: 1.5rem;
+  padding: 1.4rem 1.75rem;
+}
+
+.ft-hw-v1-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.ft-hw-v1-title {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.3rem;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--ft-text);
+}
+
+.ft-hw-chip {
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  background: rgba(18, 32, 51, 0.06);
+  color: #5f6f86;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.ft-hw-v1-specs {
+  font-size: 0.98rem;
+}
+
+/* The original V1 red note, kept as it was; 3D-ViTac links to the paper */
+.ft-hw-v1-note {
+  margin-top: 0.35rem;
+  color: #8f4a4a;
+  font-size: 1.02rem;
+}
+
+.ft-hw-v1-note a,
+.ft-hw-v1-note a:hover {
+  color: #a13f3f;
+}
+
+.ft-hw-v1-note a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.ft-hw-toggle {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.1rem;
+  border: 1px solid rgba(18, 32, 51, 0.15);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--ft-text);
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.18s ease, border-color 0.18s ease;
+}
+
+.ft-hw-toggle:hover {
+  background: var(--ft-surface-soft);
+  border-color: rgba(18, 32, 51, 0.35);
+}
+
+.ft-hw-toggle:focus-visible {
+  outline: 2px solid var(--ft-blue);
+  outline-offset: 3px;
+}
+
+.ft-hw-toggle i {
+  font-size: 0.8em;
+  transition: transform 0.2s ease;
+}
+
+.ft-hw-toggle[aria-expanded="true"] i {
+  transform: rotate(180deg);
+}
+
+.ft-hw-v1-links {
+  margin: 1.4rem 0 0;
+}
+
+@media (max-width: 768px) {
+  .ft-hw-v2 {
+    padding: 1.6rem 1rem;
+  }
+
+  .ft-hw-media {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ft-hw-v1 {
+    padding: 1.25rem 1.1rem;
+  }
+
+  .ft-hw-v1-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+}
+
 /* Hero footer tabs */
 .hero-foot .tabs ul {
   border-bottom: none;
@@ -1073,6 +1422,7 @@ h2[style*="color: rgb(189, 189, 189);"] {
 }
 
 .ft-nav-links a {
+  white-space: nowrap;
   font-size: 0.78rem;
   font-weight: 600;
   letter-spacing: 0.04em;
@@ -1323,6 +1673,14 @@ h2[style*="color: rgb(189, 189, 189);"] {
   color: var(--ft-blue);
   background: var(--ft-surface-soft);
   opacity: 1;
+}
+
+/* Narrow desktops: tighten the bar so five links, the GitHub card and Discord fit on one line */
+@media screen and (min-width: 1024px) and (max-width: 1199px) {
+  .ft-navbar-inner { padding: 0 24px; }
+  .ft-navbar-left { gap: 1.25rem; }
+  .ft-nav-links { gap: 0.15rem; }
+  .ft-nav-links a { padding: 0.5rem 0.5rem; }
 }
 
 @media screen and (max-width: 1023px) {

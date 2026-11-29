@@ -21,7 +21,7 @@
 
   <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./static/css/bulma.min.css">
-  <link rel="stylesheet" href="./static/css/index.css?v=20261106e">
+  <link rel="stylesheet" href="./static/css/index.css?v=20261129d">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <!-- Academicons is only used below the fold — load it without blocking render -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css"
@@ -80,11 +80,11 @@
         <span>FlexiTac</span>
       </a>
       <nav class="ft-nav-links">
+        <a href="doc/">Documentation</a>
+        <a href="flexitac-gen/">FlexiTac-Gen</a>
         <a href="#hardware">Hardware</a>
-        <a href="#simulation">Simulation</a>
-        <a href="#datacollection">System Designs</a>
+        <a href="#simulation">Research</a>
         <a href="#community">Community</a>
-        <a href="#qa">Q &amp; A</a>
       </nav>
     </div>
     <div class="ft-navbar-actions">
@@ -109,11 +109,11 @@
     </button>
   </div>
   <nav class="ft-nav-mobile" id="ft-nav-mobile">
+    <a href="doc/">Documentation</a>
+    <a href="flexitac-gen/">FlexiTac-Gen</a>
     <a href="#hardware">Hardware</a>
-    <a href="#simulation">Simulation</a>
-    <a href="#datacollection">System Designs</a>
+    <a href="#simulation">Research</a>
     <a href="#community">Community</a>
-    <a href="#qa">Q &amp; A</a>
     <a href="https://github.com/FlexiTac/FlexiTac" target="_blank" rel="noopener">GitHub · ★ <span data-gh-stars>159</span> · <span data-gh-forks>17</span> forks</a>
     <a href="https://discord.gg/6gw887Vxms" target="_blank" rel="noopener">Join Discord</a>
   </nav>
@@ -175,59 +175,32 @@
       </div>
 
 
-      <div class="buttons is-centered" style="margin-top:1.5rem;">
-
-        <a href="https://arxiv.org/abs/2604.28156"
-          class="external-link button is-normal is-rounded is-light">
-          <span class="icon">
-            <i class="fas fa-file-pdf"></i>
-          </span>
-          <span>Arxiv</span>
+      <!-- Hero calls to action: one main entry (docs Quickstart), one secondary (FlexiTac-Gen), then quiet links -->
+      <div class="ft-cta-row">
+        <a href="doc/get-started/" class="ft-cta-btn ft-cta-light">
+          <span>Get Started</span>
+          <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
         </a>
-        <a href="https://www.youtube.com/watch?v=HYmMbsrwWFA" class="external-link button is-normal is-rounded is-light">
-          <span class="icon">
-            <i class="fab fa-youtube"></i>
-          </span>
-          <span>Youtube</span>
-        </a>
-        <a href="doc/"
-          class="button is-normal is-rounded is-light">
-          <span class="icon"><i class="fa-solid fa-book"></i></span>
-          <span>Developer Handbook</span>
-        </a>
-        <a href="https://github.com/FlexiTac/FlexiTac"
-          class="button is-normal is-rounded is-light">
-          <span class="icon"><i class="fa-brands fa-github"></i></span>
-          <span>Code</span>
-        </a>
-
-        <a href="https://docs.google.com/document/d/1bvz6AL7BUkhj4Dj7n9DFXTjnGIX4-ziN8-smiCKpVZU/edit?tab=t.0#heading=h.kk7d14qme9db"
-          class="button is-normal is-rounded is-light">
-          <span class="icon"><i class="fa-brands fa-google-drive"></i></span>
-          <span>Hardware Tutorial</span>
-        </a>
-        <a href="flexitac-gen/"
-          class="button is-normal is-rounded is-light">
-          <span class="icon"><i class="fa-solid fa-pen-ruler"></i></span>
-          <span>Customize Your Own</span>
-        </a>
-        <a href="https://discord.gg/6gw887Vxms"
-          target="_blank"
-          rel="noopener"
-          class="button is-rounded is-light">
-          <span class="icon">
-            <i class="fa-brands fa-discord"></i>
-          </span>
-          <span>Discord</span>
-        </a>
-
-        <a href="#overview" class="button is-normal is-rounded is-light">
-          <span class="icon"><i class="fa-solid fa-arrow-down"></i></span>
-          <span>Explore</span>
+        <a href="flexitac-gen/" class="ft-cta-btn ft-cta-ghost">
+          <span>Design a Sensor</span>
         </a>
       </div>
+      <nav class="ft-cta-links" aria-label="Paper, video, code and community">
+        <a href="https://arxiv.org/abs/2604.28156">
+          <i class="fa-regular fa-file-lines" aria-hidden="true"></i><span>Paper</span>
+        </a>
+        <a href="https://www.youtube.com/watch?v=HYmMbsrwWFA">
+          <i class="fa-brands fa-youtube" aria-hidden="true"></i><span>YouTube</span>
+        </a>
+        <a href="https://github.com/FlexiTac/FlexiTac">
+          <i class="fa-brands fa-github" aria-hidden="true"></i><span>GitHub</span>
+        </a>
+        <a href="https://discord.gg/6gw887Vxms" target="_blank" rel="noopener">
+          <i class="fa-brands fa-discord" aria-hidden="true"></i><span>Discord</span>
+        </a>
+      </nav>
       <p style="font-size: clamp(1.3rem, 2.6vw, 1.9rem); font-weight: 600; color: rgba(255,255,255,0.96); opacity: 1; max-width: 900px; margin: 0 auto 1.5rem auto; line-height: 1.45; text-shadow: 0 2px 14px rgba(0,0,0,0.25);">
-        Simple to build. Scalable to deploy.
+        From flexible tactile sensors to robot learning.
       </p>
   <div class="columns is-centered is-variable is-4" style="margin-top:2.2rem;">
     <div class="column is-3-desktop is-8-tablet">
@@ -429,321 +402,123 @@
     </div>
   </div>
 
-<div class="box" id="hardware-v2" style="padding:2.4rem 2rem;">
-  <div class="columns is-centered">
-    <div class="column is-10 has-text-centered">
+<!-- FlexiTac-V2: specs and calls to action, then the hardware figure beside two stacked demo videos -->
+<div class="box ft-hw-v2" id="hardware-v2">
+  <div class="has-text-centered">
+    <h3 class="title is-2 is-size-3-mobile ft-hw-title">FlexiTac-V2</h3>
+    <p class="ft-hw-specs">
+      <strong>~3 min</strong> to fabricate &middot; <strong>FPC-based</strong> &middot; <strong>2 mm</strong> grid &middot;
+      <strong>32&times;12</strong> resolution &middot; <strong>$2.5</strong> per sensor piece
+    </p>
+    <div class="ft-cta-row">
+      <a href="doc/get-started/" class="ft-cta-btn ft-cta-dark">
+        <span>Build One</span>
+        <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+      </a>
+      <a href="flexitac-gen/" class="ft-cta-btn ft-cta-outline">
+        <span>Customize Your Own</span>
+      </a>
+    </div>
+    <nav class="ft-cta-links is-on-light" aria-label="FlexiTac-V2 code and tutorial">
+      <a href="https://github.com/FlexiTac/FlexiTac">
+        <i class="fa-brands fa-github" aria-hidden="true"></i><span>Code</span>
+      </a>
+      <a href="https://docs.google.com/document/d/1bvz6AL7BUkhj4Dj7n9DFXTjnGIX4-ziN8-smiCKpVZU/edit?tab=t.0#heading=h.kk7d14qme9db">
+        <i class="fa-brands fa-google-drive" aria-hidden="true"></i><span>Hardware Tutorial</span>
+      </a>
+    </nav>
+  </div>
 
-      <div style="display:inline-block; padding:0.42rem 0.9rem; border-radius:999px; background:rgba(47,111,237,0.08); color:#2f6fed; font-weight:700; font-size:0.9rem; margin-bottom:1rem;">
-        Featured Hardware
-      </div>
+  <div class="ft-hw-media">
+    <figure class="ft-hw-figure">
+      <img loading="lazy" decoding="async" src="static/images/flexitac-v2-setup.webp?v=f6b4e821"
+          alt="A FlexiTac sensor on an orange soft gripper finger, its two tails ending in FFC extenders; two flat flexible cables run to the tactile reading board with an Arduino Nano. Numbered: 1 FlexiTac sensor, 2 soft gripper finger, 3 flat flexible cables, 4 tactile reading board, 5 Arduino Nano."
+          width="1500" height="1125">
+    </figure>
+    <div class="ft-hw-demos">
+      <figure>
+        <video preload="none" id="teaser_video_1" muted autoplay controls playsinline>
+          <source src="static/videos/sensor_v2_test_1_compressed.mp4" type="video/mp4" />
+        </video>
+        <figcaption>Teleoperation &middot; Force feedback</figcaption>
+      </figure>
+      <figure>
+        <video preload="none" id="teaser_video_2" muted autoplay controls playsinline>
+          <source src="static/videos/sensor_v2_test_2_compressed.mp4" type="video/mp4" />
+        </video>
+        <figcaption>Teleoperation &middot; Cable routing</figcaption>
+      </figure>
+    </div>
+  </div>
+</div>
 
-      <h3 class="title is-2 is-size-3-mobile" style="margin-bottom:0.65rem; letter-spacing:-0.03em;">
-        FlexiTac-V2
-      </h3>
-
-      <p style="font-size:1.2rem; color:#8a94a6; font-weight:600; margin-bottom:0.85rem;">
-        Fabrication time: ~3 mins
+<!-- FlexiTac-V1 (legacy): one slim card; its guides and videos stay behind the toggle -->
+<div class="box ft-hw-v1" id="hardware-v1">
+  <div class="ft-hw-v1-row">
+    <div>
+      <h3 class="ft-hw-v1-title">FlexiTac-V1 <span class="ft-hw-chip">Legacy</span></h3>
+      <p class="ft-hw-v1-specs">
+        <strong>~30 min</strong> to fabricate &middot; <strong>3 mm</strong> grid &middot;
+        <strong>16&times;16</strong> resolution &middot; <strong>$5</strong> per sensor piece
       </p>
-
-      <div style="width:72px; height:3px; background:linear-gradient(90deg, #2f6fed, #8bb2ff); border-radius:999px; margin:0 auto 1rem auto;"></div>
-
-      <p style="color:#617086; font-size:1.08rem; line-height:1.75; margin:0 auto; max-width:760px;">
-        <strong style="color:#2b3545;">FPC-based</strong> ·
-        <strong style="color:#2b3545;">2 mm grid</strong> ·
-        <strong style="color:#2b3545;">32×12 resolution</strong> ·
-        <strong style="color:#2b3545;">$2.5 per sensor piece</strong>
+      <p class="ft-hw-v1-note">
+        Featured in <a href="https://arxiv.org/abs/2410.24091"><strong>3D-ViTac</strong></a> (CoRL 2024) for fine-grained visuo-tactile manipulation.
       </p>
-
     </div>
-  </div>
-    <div class="columns is-variable is-5 is-centered is-vcentered">
-      <div class="buttons is-centered" style="margin-top:0.5rem;">
-        <a href="flexitac-gen/"
-          class="button is-normal is-rounded is-light">
-          <span class="icon"><i class="fa-solid fa-pen-ruler"></i></span>
-          <span>Customize Your Own</span>
-        </a>
-        <a href="doc/get-started/"
-          class="button is-normal is-rounded is-light">
-          <span class="icon"><i class="fa-solid fa-book"></i></span>
-          <span>Developer Handbook</span>
-        </a>
-        <a href="https://github.com/FlexiTac/FlexiTac"
-          class="button is-normal is-rounded is-light">
-          <span class="icon"><i class="fa-brands fa-github"></i></span>
-          <span>Code</span>
-        </a>
-
-        <a href="https://docs.google.com/document/d/1bvz6AL7BUkhj4Dj7n9DFXTjnGIX4-ziN8-smiCKpVZU/edit?tab=t.0#heading=h.kk7d14qme9db"
-          class="button is-normal is-rounded is-light">
-          <span class="icon"><i class="fa-brands fa-google-drive"></i></span>
-          <span>Hardware Tutorial</span>
-        </a>
-
-      </div>
-    </div>
-
-  <div class="container" style="margin-top:1.75rem;">
-    <!-- Row 2: image + embedded doc -->
-    <div class="columns is-variable is-5 is-centered is-vcentered" style="margin-top:1rem;">
-
-      <div class="column is-6">
-        <div class="box alt"
-            style="height:100%; min-height:460px; margin-bottom:0; padding:1rem; display:flex; flex-direction:column;">
-          <h4 class="title is-5 has-text-centered" style="margin-bottom:1rem;">
-            FlexiTac-V2 Hardware
-          </h4>
-          <div style="flex:1; display:flex; align-items:center; justify-content:center;">
-            <img loading="lazy" decoding="async" src="static/images/flexitac-v2-setup.webp?v=f6b4e821"
-                alt="A FlexiTac sensor on an orange soft gripper finger, its two tails ending in FFC extenders; two flat flexible cables run to the tactile reading board with an Arduino Nano. Numbered: 1 FlexiTac sensor, 2 soft gripper finger, 3 flat flexible cables, 4 tactile reading board, 5 Arduino Nano."
-                width="1500" height="1125"
-                style="width:100%; height:auto; max-height:380px; object-fit:contain; border-radius:14px;">
-          </div>
-        </div>
-      </div>
-
-      <div class="column is-6">
-        <div class="box alt"
-            style="height:100%; min-height:460px; margin-bottom:0; padding:1rem; display:flex; flex-direction:column;">
-          <h4 class="title is-5 has-text-centered" style="margin-bottom:1rem;">
-            Hardware Tutorial Preview
-          </h4>
-          <div style="flex:1; border-radius:14px; overflow:hidden; border:1px solid rgba(18,32,51,0.08); background:#fff;">
-            <iframe
-              src="https://docs.google.com/document/d/1bvz6AL7BUkhj4Dj7n9DFXTjnGIX4-ziN8-smiCKpVZU/preview"
-              width="100%"
-              height="380"
-              style="border:0;"
-              loading="lazy">
-            </iframe>
-          </div>
-        </div>
-      </div>
-
-    </div>
+    <button type="button" class="ft-hw-toggle" id="toggleButtonTactile" onclick="toggleTactileVideos()"
+        aria-expanded="false" aria-controls="moreVideosTactile">
+      <span>V1 guides and videos</span>
+      <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+    </button>
   </div>
 
-      <div class="container" style="margin-top:1rem;">
-        <div class="columns is-centered has-text-centered">
-          <div class="column">
-            <h4 class="title is-5">
-              <span>Teleoperation Demo 1</span> </br>
-              <span style="font-size:0.9em; font-weight:500; color:#7c8086; margin-left:0.45em;">Force Feedback with FlexiTac</span>
+  <div id="moreVideosTactile" style="display: none;">
+    <nav class="ft-cta-links is-on-light ft-hw-v1-links" aria-label="FlexiTac-V1 resources">
+      <a href="https://github.com/binghao-huang/3D-ViTac_Tactile_Hardware?tab=readme-ov-file">
+        <i class="fa-brands fa-github" aria-hidden="true"></i><span>Hardware Codebase</span>
+      </a>
+      <a href="https://docs.google.com/document/d/1XGyn-iV_wzRmcMIsyS3kwcrjxbnvblZAyigwbzDsX-E/edit?tab=t.0#heading=h.ny8zu0pq9mxy">
+        <i class="fa-brands fa-google-drive" aria-hidden="true"></i><span>Hardware Guide</span>
+      </a>
+      <a href="https://docs.google.com/document/d/1auxwAbAnt88nG7HDqanr4JJreuAVkrhs1nK16VQaLpk/edit?usp=sharing">
+        <i class="fa-solid fa-list-ul" aria-hidden="true"></i><span>Bill of Materials</span>
+      </a>
+    </nav>
+    <div class="container" style="margin-top:1.5rem;">
+      <div class="columns is-variable is-5 is-centered is-vcentered">
+
+        <div class="column is-6">
+          <div class="box alt"
+              style="height:100%; margin-bottom:0; padding:1rem;">
+            <h4 class="title is-5 has-text-centered" style="margin-bottom:1rem;">
+              <a href="https://www.youtube.com/watch?v=8eTpFYgae64">
+                Sensor Fabrication and PCB Tutorial
+              </a>
             </h4>
-            <div class="columns is-centered">
-              <div class="column content">
-                <video preload="none" id="teaser_video_1" width="99%" muted autoplay controls playsinline style="border-radius:14px;">
-                  <source src="static/videos/sensor_v2_test_1_compressed.mp4" type="video/mp4" />
-                </video>
-              </div>
-            </div>
+            <a href="https://www.youtube.com/watch?v=8eTpFYgae64" target="_blank">
+              <img loading="lazy" decoding="async" src="static/images/COVER.jpg"
+                  alt="Sensor Fabrication and PCB"
+                  style="width:100%; border-radius:14px;">
+            </a>
           </div>
+        </div>
 
-          <div class="column">
-            <h4 class="title is-5">
-              <span>Teleoperation Demo 2</span> </br>
-              <span style="font-size:0.9em; font-weight:500; color:#7c8086; margin-left:0.45em;">Cable Routing with FlexiTac</span>
+        <div class="column is-6">
+          <div class="box alt"
+              style="height:100%; margin-bottom:0; padding:1rem;">
+            <h4 class="title is-5 has-text-centered" style="margin-bottom:1rem;">
+              Tactile Hardware Introduction
             </h4>
-            <div class="columns is-centered">
-              <div class="column content">
-                <video preload="none" id="teaser_video_2" width="99%" muted autoplay controls playsinline style="border-radius:14px;">
-                  <source src="static/videos/sensor_v2_test_2_compressed.mp4" type="video/mp4" />
-                </video>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-  </div>
-
-    <!-- FlexiTac V1 -->
-    <div class="box" id="hardware-v1" style="padding:2rem; margin-top:2rem;">
-      <div class="columns is-centered">
-        <div class="column is-10 has-text-centered">
-
-          <div style="display:inline-block; padding:0.42rem 0.9rem; border-radius:999px; background:rgba(18,32,51,0.05); color:#5f6f86; font-weight:700; font-size:0.9rem; margin-bottom:1rem;">
-            Legacy Hardware
-          </div>
-
-          <h3 class="title is-2 is-size-3-mobile" style="margin-bottom:0.65rem; letter-spacing:-0.03em;">
-            FlexiTac-V1
-          </h3>
-
-          <p style="font-size:1.2rem; color:#8a94a6; font-weight:600; margin-bottom:0.85rem;">
-            Fabrication time: ~30 mins
-          </p>
-
-          <div style="width:72px; height:3px; background:linear-gradient(90deg, #7f8ea3, #c4ccd8); border-radius:999px; margin:0 auto 1rem auto;"></div>
-
-          <p style="color:#617086; font-size:1.08rem; line-height:1.75; margin:0 auto; max-width:760px;">
-            <strong style="color:#2b3545;">3 mm grid</strong> ·
-            <strong style="color:#2b3545;">16×16 resolution</strong> ·
-            <strong style="color:#2b3545;">$5 per sensor piece</strong>
-          </p>
-          <p style="color:#8f4a4a; font-size:1.02rem; line-height:1.7; margin:0.9rem auto 0 auto; max-width:760px;">
-            Featured in <strong style="color:#a13f3f;">3D-ViTac</strong> (CoRL 2024) for fine-grained visuo-tactile manipulation.
-          </p>
-          <br>
-          <div class="columns is-centered has-text-centered">
-            <div class="publication-links">
-              <span class="link-block">
-                <a href="https://arxiv.org/abs/2410.24091" class="external-link button is-normal is-rounded is-light">
-                  <span class="icon">
-                    <i class="ai ai-arxiv"></i>
-                  </span>
-                  <span>arXiv</span>
-                </a>
-              </span>
-              <span class="link-block">
-                <a href="https://binghao-huang.github.io/3D-ViTac/" class="external-link button is-normal is-rounded is-light">
-                  <span class="icon">
-                    <i class="fas fa-globe"></i>
-                  </span>
-                  <span>Project Website</span>
-                </a>
-              </span>
-              <span class="link-block">
-                <a href="https://www.youtube.com/watch?v=ZN3mHMNZC7Q" class="external-link button is-normal is-rounded is-light">
-                  <span class="icon">
-                    <i class="fab fa-youtube"></i>
-                  </span>
-                  <span>Video</span>
-                </a>
-              </span>
-              <span class="link-block">
-                <a href="https://x.com/binghao_huang/status/1852375693188833344" class="external-link button is-normal is-rounded is-light">
-                  <span class="icon">
-                    <i class="fab fa-twitter"></i>
-                  </span>
-                  <span>Twitter</span>
-                </a>
-              </span>
-              <!-- Code Link. -->
-              <span class="link-block">
-                <a href="https://github.com/binghao-huang/3d-vitac-training-code" class="external-link button is-normal is-rounded is-light">
-                  <span class="icon">
-                    <i class="fab fa-github"></i>
-                  </span>
-                  <span>Method Code</span>
-                </a>
-              </span>
-            </div>
-          </div>
-        <div class="12u$"><a href="https://arxiv.org/abs/2410.24091"><span class="image fit"
-              style="border: 1px solid; border-color: #888888;"><img loading="lazy" decoding="async"
-                src="static/images/3d-vitac-paper-overview.jpg" alt="" /></span></a>
-        </div>
-        </div>
-
-      </div>
-
-      <div class="container">
-        <div class="columns is-centered has-text-centered">
-          <div class="column is-full-width">
-            <button class="button is-primary is-rounded" onclick="toggleTactileVideos()" id="toggleButtonTactile">
-              Show FlexiTac-V1 Guides and Videos
-            </button>
+            <video preload="none" width="100%" muted autoplay controls playsinline style="border-radius:14px;">
+              <source src="static/videos/sensor_test_1_compressed.mp4" type="video/mp4" />
+            </video>
           </div>
         </div>
 
-      <div id="moreVideosTactile" style="display: none; margin-top:1.5rem;">
-
-        <div class="container" style="margin-top:1.75rem;">
-          <div class="columns is-variable is-5 is-centered is-vcentered">
-
-            <div class="column is-4">
-              <a href="https://github.com/binghao-huang/3D-ViTac_Tactile_Hardware?tab=readme-ov-file"
-                class="resource-tile" style="display:block; height:100%;">
-                <div class="box alt"
-                    style="height:100%; min-height:220px; margin-bottom:0; display:flex; align-items:center; justify-content:center; padding:2rem 1.5rem;">
-                  <div style="font-size:1em; line-height:1.5em; text-align:center;">
-                    <span class="image fit" style="margin-bottom:0.9em; display:block;">
-                      <img loading="lazy" decoding="async" src="static/images/github_logo.svg"
-                          alt="GitHub Hardware Codebase"
-                          style="width:52px; height:52px; margin:0 auto;">
-                    </span>
-                    <strong style="display:block; font-size:1.2rem; margin-bottom:0.45rem;">Hardware Codebase</strong>
-                    <!-- <span style="color:#617086;">Open-source files and implementation assets</span> -->
-                  </div>
-                </div>
-              </a>
-            </div>
-
-            <div class="column is-4">
-              <a href="https://docs.google.com/document/d/1XGyn-iV_wzRmcMIsyS3kwcrjxbnvblZAyigwbzDsX-E/edit?tab=t.0#heading=h.ny8zu0pq9mxy"
-                class="resource-tile" style="display:block; height:100%;">
-                <div class="box alt"
-                    style="height:100%; min-height:220px; margin-bottom:0; display:flex; align-items:center; justify-content:center; padding:2rem 1.5rem;">
-                  <div style="font-size:1em; line-height:1.5em; text-align:center;">
-                    <span class="image fit" style="margin-bottom:0.9em; display:block;">
-                      <img loading="lazy" decoding="async" src="static/images/build.svg"
-                          alt="Hardware Guide"
-                          style="width:52px; height:52px; margin:0 auto;">
-                    </span>
-                    <strong style="display:block; font-size:1.2rem; margin-bottom:0.45rem;">Hardware Guide</strong>
-                    <!-- <span style="color:#617086;">Fabrication and assembly instructions</span> -->
-                  </div>
-                </div>
-              </a>
-            </div>
-
-            <div class="column is-4">
-              <a href="https://docs.google.com/document/d/1auxwAbAnt88nG7HDqanr4JJreuAVkrhs1nK16VQaLpk/edit?usp=sharing"
-                class="resource-tile" style="display:block; height:100%;">
-                <div class="box alt"
-                    style="height:100%; min-height:220px; margin-bottom:0; display:flex; align-items:center; justify-content:center; padding:2rem 1.5rem;">
-                  <div style="font-size:1em; line-height:1.5em; text-align:center;">
-                    <span class="image fit" style="margin-bottom:0.9em; display:block;">
-                      <img loading="lazy" decoding="async" src="static/images/documentation.svg"
-                          alt="Bill of Materials"
-                          style="width:52px; height:52px; margin:0 auto;">
-                    </span>
-                    <strong style="display:block; font-size:1.2rem; margin-bottom:0.45rem;">Bill of Materials</strong>
-                    <!-- <span style="color:#617086;">Components and sourcing information</span> -->
-                  </div>
-                </div>
-              </a>
-            </div>
-
-          </div>
-        </div>
-
-        <div class="container" style="margin-top:1.5rem;">
-          <div class="columns is-variable is-5 is-centered is-vcentered">
-
-            <div class="column is-6">
-              <div class="box alt"
-                  style="height:100%; margin-bottom:0; padding:1rem;">
-                <h4 class="title is-5 has-text-centered" style="margin-bottom:1rem;">
-                  <a href="https://www.youtube.com/watch?v=8eTpFYgae64">
-                    Sensor Fabrication and PCB Tutorial
-                  </a>
-                </h4>
-                <a href="https://www.youtube.com/watch?v=8eTpFYgae64" target="_blank">
-                  <img loading="lazy" decoding="async" src="static/images/COVER.jpg"
-                      alt="Sensor Fabrication and PCB"
-                      style="width:100%; border-radius:14px;">
-                </a>
-              </div>
-            </div>
-
-            <div class="column is-6">
-              <div class="box alt"
-                  style="height:100%; margin-bottom:0; padding:1rem;">
-                <h4 class="title is-5 has-text-centered" style="margin-bottom:1rem;">
-                  Tactile Hardware Introduction
-                </h4>
-                <video preload="none" width="100%" muted autoplay controls playsinline style="border-radius:14px;">
-                  <source src="static/videos/sensor_test_1_compressed.mp4" type="video/mp4" />
-                </video>
-              </div>
-            </div>
-
-          </div>
-        </div>
-      </div>
       </div>
     </div>
+  </div>
+</div>
   </div>
 </section>
 
@@ -1931,14 +1706,9 @@
   function toggleTactileVideos() {
     const moreVideos = document.getElementById("moreVideosTactile");
     const toggleButton = document.getElementById("toggleButtonTactile");
-
-    if (moreVideos.style.display === "none" || moreVideos.style.display === "") {
-      moreVideos.style.display = "block";
-      toggleButton.innerText = "Hide FlexiTac-V1 Guides and Videos";
-    } else {
-      moreVideos.style.display = "none";
-      toggleButton.innerText = "Show FlexiTac-V1 Guides and Videos";
-    }
+    const open = moreVideos.style.display === "none" || moreVideos.style.display === "";
+    moreVideos.style.display = open ? "block" : "none";
+    toggleButton.setAttribute("aria-expanded", open ? "true" : "false");
   }
 </script>
 
