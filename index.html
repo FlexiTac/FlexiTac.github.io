@@ -21,7 +21,7 @@
 
   <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./static/css/bulma.min.css">
-  <link rel="stylesheet" href="./static/css/index.css?v=20261129h">
+  <link rel="stylesheet" href="./static/css/index.css?v=20261129j">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <!-- Academicons is only used below the fold — load it without blocking render -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css"
@@ -300,10 +300,21 @@
       <strong>~3 min</strong> to fabricate &middot; <strong>2 mm</strong> grid &middot;
       <strong>32&times;12</strong> &middot; <strong>$2.5</strong> per sensor
     </p>
-    <a href="doc/get-started/" class="ft-cta-btn ft-cta-dark">
-      <span>Build One</span>
-      <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-    </a>
+    <div class="ft-hw-actions">
+      <a href="doc/get-started/" class="ft-cta-btn ft-cta-dark">
+        <span>Build One</span>
+        <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+      </a>
+      <!-- Kept for returning visitors who are used to these two; stacked beside Build One -->
+      <nav class="ft-cta-links is-on-light" aria-label="FlexiTac-V2 code and tutorial">
+        <a href="https://github.com/FlexiTac/FlexiTac">
+          <i class="fa-brands fa-github" aria-hidden="true"></i><span>Code</span>
+        </a>
+        <a href="https://docs.google.com/document/d/1bvz6AL7BUkhj4Dj7n9DFXTjnGIX4-ziN8-smiCKpVZU/edit?tab=t.0#heading=h.kk7d14qme9db">
+          <i class="fa-brands fa-google-drive" aria-hidden="true"></i><span>Hardware Tutorial</span>
+        </a>
+      </nav>
+    </div>
   </article>
 
   <article class="box ft-hw-card" id="hardware-gen">
@@ -361,10 +372,12 @@
     <p class="ft-hw-specs">
       Pick a surface on your gripper and generate a sensor design, with files ready to manufacture.
     </p>
-    <a href="flexitac-gen/" class="ft-cta-btn ft-cta-dark">
-      <span>Open FlexiTac-Gen</span>
-      <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-    </a>
+    <div class="ft-hw-actions">
+      <a href="flexitac-gen/" class="ft-cta-btn ft-cta-dark">
+        <span>Open FlexiTac-Gen</span>
+        <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+      </a>
+    </div>
   </article>
 </div>
 

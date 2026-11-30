@@ -670,6 +670,40 @@ p,
   height: auto;
 }
 
+/* Card footers: in the V2 card, Code and Hardware Tutorial stack beside Build One.
+   The shared min-height keeps Build One level with Open FlexiTac-Gen. Below 940 px the
+   cards are too narrow for that, so the two links sit in one row under the button. */
+.ft-hw-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem 1.5rem;
+  min-height: 3.4rem;
+}
+
+.ft-hw-actions .ft-cta-links {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.3rem;
+  margin: 0;
+}
+
+@media (max-width: 940px) {
+  .ft-hw-actions {
+    flex-direction: column;
+  }
+
+  .ft-hw-actions .ft-cta-btn {
+    flex: none;
+  }
+
+  .ft-hw-actions .ft-cta-links {
+    flex-direction: row;
+    gap: 0.4rem 1.4rem;
+  }
+}
+
 /* Two V2 teleoperation demos side by side under the cards */
 .ft-hw-demos {
   display: grid;
