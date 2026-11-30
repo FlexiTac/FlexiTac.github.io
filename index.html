@@ -21,7 +21,7 @@
 
   <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./static/css/bulma.min.css">
-  <link rel="stylesheet" href="./static/css/index.css?v=20261129d">
+  <link rel="stylesheet" href="./static/css/index.css?v=20261129h">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <!-- Academicons is only used below the fold — load it without blocking render -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css"
@@ -50,6 +50,7 @@
     <a class="ft-toc-link" href="#hardware">Hardware</a>
     <div class="ft-toc-subgroup" aria-label="Hardware subsections">
       <a class="ft-toc-link ft-toc-link-sub" href="#hardware-v2">FlexiTac-V2</a>
+      <a class="ft-toc-link ft-toc-link-sub" href="#hardware-gen">FlexiTac-Gen</a>
       <a class="ft-toc-link ft-toc-link-sub" href="#hardware-v1">FlexiTac-V1</a>
     </div>
     <a class="ft-toc-link" href="#simulation">Simulation</a>
@@ -142,7 +143,7 @@
       <div style="margin-bottom:1rem;">
       </div>
 
-      <h1 class="title is-1 publication-title is-size-1-mobile" style="font-size: clamp(4.8rem, 12vw, 10rem);">
+      <h1 class="title is-1 publication-title is-size-1-mobile" style="font-size: clamp(4.1rem, 10.2vw, 8.5rem);">
         FlexiTac
       </h1>
 
@@ -152,22 +153,17 @@
         <span style="display:inline-block; margin-top:0.2rem;">for Robotic Systems</span>
       </h2>
 
-      <h3 class="is-3 is"
-          style="font-size: clamp(1.0rem, 2.2vw, 1.35rem); opacity: 1; line-height:1.6; margin-bottom: 1rem;">
-        <a href="https://binghao-huang.github.io/"
-          style="color:#5484d1; text-decoration: underline; text-underline-offset: 0.15em; text-decoration-thickness: 1.5px;">
-          <b>Binghao Huang</b>
-        </a>,
-        <a href="https://yunzhuli.github.io/"
-          style="color:#5484d1; text-decoration: underline; text-underline-offset: 0.15em; text-decoration-thickness: 1.5px;">
-          <b>Yunzhu Li</b>
-        </a><br>
-      </h3>
-
-      <div style="flex:1; display:flex; align-items:center; justify-content:center;">
-        <img src="static/images/columbia.png"
-            alt="columbia logo"
-            style="width:100%; max-height:80px; object-fit:contain; border-radius:14px;">
+      <!-- Byline: authors, then the Columbia crown and name on the same row (the two stack on phones) -->
+      <div class="ft-cover-byline">
+        <p class="ft-cover-authors">
+          <a href="https://binghao-huang.github.io/">Binghao Huang</a>,
+          <a href="https://yunzhuli.github.io/">Yunzhu Li</a>
+        </p>
+        <span class="ft-cover-sep" aria-hidden="true"></span>
+        <p class="ft-cover-affil">
+          <img src="static/images/columbia-crown.png" alt="" width="110" height="137">
+          <span>Columbia University</span>
+        </p>
       </div>
 
       <div style="margin-top:1rem;">
@@ -190,39 +186,15 @@
           <i class="fa-regular fa-file-lines" aria-hidden="true"></i><span>Paper</span>
         </a>
         <a href="https://www.youtube.com/watch?v=HYmMbsrwWFA">
-          <i class="fa-brands fa-youtube" aria-hidden="true"></i><span>YouTube</span>
+          <i class="fa-brands fa-youtube" aria-hidden="true"></i><span>Video</span>
         </a>
         <a href="https://github.com/FlexiTac/FlexiTac">
-          <i class="fa-brands fa-github" aria-hidden="true"></i><span>GitHub</span>
+          <i class="fa-brands fa-github" aria-hidden="true"></i><span>Code</span>
         </a>
         <a href="https://discord.gg/6gw887Vxms" target="_blank" rel="noopener">
           <i class="fa-brands fa-discord" aria-hidden="true"></i><span>Discord</span>
         </a>
       </nav>
-      <p style="font-size: clamp(1.3rem, 2.6vw, 1.9rem); font-weight: 600; color: rgba(255,255,255,0.96); opacity: 1; max-width: 900px; margin: 0 auto 1.5rem auto; line-height: 1.45; text-shadow: 0 2px 14px rgba(0,0,0,0.25);">
-        From flexible tactile sensors to robot learning.
-      </p>
-  <div class="columns is-centered is-variable is-4" style="margin-top:2.2rem;">
-    <div class="column is-3-desktop is-8-tablet">
-      <div class="box" style="background: rgba(255,255,255,0.12); border:1px solid rgba(255,255,255,0.18);">
-        <p style="color:white; font-weight:700; margin-bottom:0.35rem;">Open-Source Hardware</p>
-        <p style="color:rgba(255,255,255,0.82); margin:0;">Hardware tutorials, BOMs, and build resources.</p>
-      </div>
-    </div>
-    <div class="column is-3-desktop is-8-tablet">
-      <div class="box" style="background: rgba(255,255,255,0.12); border:1px solid rgba(255,255,255,0.18);">
-        <p style="color:white; font-weight:700; margin-bottom:0.35rem;">Simulation Support</p>
-        <p style="color:rgba(255,255,255,0.82); margin:0;">Tactile simulation for robot learning workflows.</p>
-      </div>
-    </div>
-    <div class="column is-3-desktop is-8-tablet">
-      <div class="box" style="background: rgba(255,255,255,0.12); border:1px solid rgba(255,255,255,0.18);">
-        <p style="color:white; font-weight:700; margin-bottom:0.35rem;">Robot Learning Pipelines</p>
-        <p style="color:rgba(255,255,255,0.82); margin:0;">From sensor integration to machine learning.</p>
-      </div>
-    </div>
-  </div>
-
     </div>
   </div>
 
@@ -247,120 +219,33 @@
      Overview
 ========================= -->
 <section class="section is-medium" id="overview">
-  <div class="container is-max-desktop">
-    <div class="columns is-centered">
-      <div class="column is-four-fifths">
-        <span class="tag is-link is-light is-rounded" style="margin-bottom:1rem;">Overview</span>
+  <div class="container is-max-desktop has-text-centered">
+    <span class="tag is-link is-light is-rounded" style="margin-bottom:1rem;">Overview</span>
+    <h2 class="title is-2 is-size-3-mobile ft-ov-title">Bringing touch to every robot lab</h2>
+    <p class="ft-ov-sub">From flexible tactile sensors to robot learning.</p>
+    <p class="ft-ov-intro">
+      FlexiTac is a scalable, flexible tactile sensor designed to make touch sensing accessible for robotics.
+      It integrates easily into diverse platforms and manipulation tasks.
+      <strong>Our goal is to make tactile sensing simpler to build, easier to customize, and more practical to deploy.</strong>
+    </p>
 
-        <div class="has-text-justified is-hidden-mobile">
-          <h2 class="title is-2" style="margin-bottom:1rem;">Bringing touch to every robot lab</h2>
-          </br>
-          <p class="subtitle" style="line-height:1.75;">
-            FlexiTac is a scalable, flexible tactile sensor designed to make touch sensing accessible for robotics.
-            It integrates easily into diverse platforms and manipulation tasks.
-            <strong style="color:#c84f3a;">Our goal is to make tactile sensing simpler to build, easier to customize, and more practical to deploy.</strong>          <!-- <br><br>
-            We provide:
-            <br>
-            • Open-source hardware tutorials<br>
-            • Simulation support<br>
-            • System design examples -->
-          </p>
-        </div>
-
-        <div class="is-hidden-tablet has-text-justified-mobile">
-          <p>
-            FlexiTac is a flexible tactile sensing solution designed to make tactile sensing accessible to the robotics community.
-            Built with scalability and adaptability in mind, FlexiTac can be integrated into a wide range of robotic platforms and manipulation tasks.
-            <!-- <br><br>
-            We provide:
-            <br>
-            • <b>Open-source hardware tutorials</b><br>
-            • <b>Simulation support across multiple platforms</b><br>
-            • <b>System design guidance</b> -->
-          </p>
-        </div>
-
-        <!-- Customization app (FlexiTac-Gen): live badge, steps, demo reel, then a launch call-to-action -->
-        <div class="ft-app">
-          <div class="ft-app-head">
-            <div>
-              <p class="ft-app-eyebrow">Customization App · FlexiTac-Gen</p>
-              <h3 class="ft-app-title">Design a FlexiTac sensor for your own robot</h3>
-            </div>
-            <a class="ft-app-soon ft-app-live" href="https://flexitac.github.io/flexitac-gen/" target="_blank" rel="noopener"><span class="ft-app-soon-dot" aria-hidden="true"></span>Now live</a>
-          </div>
-          <ol class="ft-app-steps">
-            <li><span class="ft-app-step-num">1</span>Select your gripper</li>
-            <li><span class="ft-app-step-num">2</span>Find best resolution</li>
-            <li><span class="ft-app-step-num">3</span>Click to generate</li>
-            <li><span class="ft-app-step-num">4</span>Send to manufacture</li>
-          </ol>
-
-          <!-- FlexiTac-Gen demo reel: 13 designs, from UMI fingertips to a Unitree G1, each with its generated sensor -->
-          <div class="ft-app-demos">
-            <figure class="ft-app-window" style="--ar: 1.2251;">
-              <div class="ft-app-bar">
-                <span class="ft-app-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-                <span class="ft-app-label">FlexiTac-Gen · 13 generated sensor designs, from fingertips to humanoids</span>
-                <button type="button" class="ft-app-expand" aria-label="Play the FlexiTac-Gen demo full screen">
-                  <i class="fa-solid fa-expand" aria-hidden="true"></i>
-                </button>
-              </div>
-              <video preload="none" muted autoplay loop playsinline width="1600" height="1306"
-                     poster="static/posters/app_flexitac_gen.jpg?v=2">
-                <source src="static/videos/app_flexitac_gen.mp4?v=2" type="video/mp4">
-              </video>
-            </figure>
-          </div>
-
-          <!-- Earlier demo clips, still hidden: <template> content is not rendered or downloaded.
-               To show them again, remove the <template> wrapper (keep the inner div). -->
-          <template id="ft-app-demos-hidden">
-          <div class="ft-app-demos">
-            <!-- --ar is the clip's aspect ratio: it sizes each window so both clips render at the same height -->
-            <figure class="ft-app-window" style="--ar: 2.025;">
-              <div class="ft-app-bar">
-                <span class="ft-app-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-                <span class="ft-app-label">Custom fingertip shapes</span>
-                <button type="button" class="ft-app-expand" aria-label="Play the fingertip customization demo full screen">
-                  <i class="fa-solid fa-expand" aria-hidden="true"></i>
-                </button>
-              </div>
-              <video preload="none" muted autoplay loop playsinline width="1600" height="790"
-                     poster="static/posters/app_fingertip.jpg?v=2">
-                <source src="static/videos/app_fingertip.mp4?v=2" type="video/mp4">
-              </video>
-            </figure>
-
-            <figure class="ft-app-window" style="--ar: 2.477;">
-              <div class="ft-app-bar">
-                <span class="ft-app-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-                <span class="ft-app-label">Gripper presets</span>
-                <button type="button" class="ft-app-expand" aria-label="Play the gripper presets demo full screen">
-                  <i class="fa-solid fa-expand" aria-hidden="true"></i>
-                </button>
-              </div>
-              <video preload="none" muted autoplay loop playsinline width="1600" height="646"
-                     poster="static/posters/app_gripper.jpg?v=2">
-                <source src="static/videos/app_gripper.mp4?v=2" type="video/mp4">
-              </video>
-            </figure>
-          </div>
-          </template>
-
-          <div class="ft-app-cta ft-app-cta-live">
-            <span class="ft-app-cta-icon" aria-hidden="true"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
-            <p class="ft-app-cta-text">
-              <strong>FlexiTac-Gen is live.</strong>
-              Pick your gripper, generate the sensor, and get files ready to manufacture.
-              Questions? <a href="https://discord.gg/6gw887Vxms" target="_blank" rel="noopener">Join our Discord</a>.
-            </p>
-            <a class="ft-app-cta-btn" href="https://flexitac.github.io/flexitac-gen/" target="_blank" rel="noopener">
-              Open FlexiTac-Gen <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-            </a>
-          </div>
-        </div>
-      </div>
+    <!-- Three ways in: each whole card is one link, opened in this tab -->
+    <div class="ft-ov-cards">
+      <a class="ft-ov-card" href="#hardware">
+        <h3 class="ft-ov-card-title">Hardware</h3>
+        <p class="ft-ov-card-text">Build a standard FlexiTac sensor or design one for your own robot.</p>
+        <span class="ft-ov-card-link">Explore hardware <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></span>
+      </a>
+      <a class="ft-ov-card" href="#simulation">
+        <h3 class="ft-ov-card-title">Simulation</h3>
+        <p class="ft-ov-card-text">Explore tactile simulation in Isaac Sim and see how it transfers to real robots.</p>
+        <span class="ft-ov-card-link">View simulations <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></span>
+      </a>
+      <a class="ft-ov-card" href="doc/robot-learning/">
+        <h3 class="ft-ov-card-title">Robot Learning</h3>
+        <p class="ft-ov-card-text">Collect tactile data and train robot policies with touch.</p>
+        <span class="ft-ov-card-link">Open learning guide <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+      </a>
     </div>
   </div>
 </section>
@@ -402,54 +287,101 @@
     </div>
   </div>
 
-<!-- FlexiTac-V2: specs and calls to action, then the hardware figure beside two stacked demo videos -->
-<div class="box ft-hw-v2" id="hardware-v2">
-  <div class="has-text-centered">
-    <h3 class="title is-2 is-size-3-mobile ft-hw-title">FlexiTac-V2</h3>
-    <p class="ft-hw-specs">
-      <strong>~3 min</strong> to fabricate &middot; <strong>FPC-based</strong> &middot; <strong>2 mm</strong> grid &middot;
-      <strong>32&times;12</strong> resolution &middot; <strong>$2.5</strong> per sensor piece
-    </p>
-    <div class="ft-cta-row">
-      <a href="doc/get-started/" class="ft-cta-btn ft-cta-dark">
-        <span>Build One</span>
-        <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-      </a>
-      <a href="flexitac-gen/" class="ft-cta-btn ft-cta-outline">
-        <span>Customize Your Own</span>
-      </a>
-    </div>
-    <nav class="ft-cta-links is-on-light" aria-label="FlexiTac-V2 code and tutorial">
-      <a href="https://github.com/FlexiTac/FlexiTac">
-        <i class="fa-brands fa-github" aria-hidden="true"></i><span>Code</span>
-      </a>
-      <a href="https://docs.google.com/document/d/1bvz6AL7BUkhj4Dj7n9DFXTjnGIX4-ziN8-smiCKpVZU/edit?tab=t.0#heading=h.kk7d14qme9db">
-        <i class="fa-brands fa-google-drive" aria-hidden="true"></i><span>Hardware Tutorial</span>
-      </a>
-    </nav>
-  </div>
-
-  <div class="ft-hw-media">
+<!-- Two ways to get a sensor: build the standard V2, or generate one for your gripper with FlexiTac-Gen -->
+<div class="ft-hw-grid">
+  <article class="box ft-hw-card" id="hardware-v2">
+    <h3 class="ft-hw-card-title">Build FlexiTac V2</h3>
     <figure class="ft-hw-figure">
-      <img loading="lazy" decoding="async" src="static/images/flexitac-v2-setup.webp?v=f6b4e821"
+      <img loading="lazy" decoding="async" src="static/images/flexitac-v2-setup.webp"
           alt="A FlexiTac sensor on an orange soft gripper finger, its two tails ending in FFC extenders; two flat flexible cables run to the tactile reading board with an Arduino Nano. Numbered: 1 FlexiTac sensor, 2 soft gripper finger, 3 flat flexible cables, 4 tactile reading board, 5 Arduino Nano."
           width="1500" height="1125">
     </figure>
-    <div class="ft-hw-demos">
-      <figure>
-        <video preload="none" id="teaser_video_1" muted autoplay controls playsinline>
-          <source src="static/videos/sensor_v2_test_1_compressed.mp4" type="video/mp4" />
+    <p class="ft-hw-specs">
+      <strong>~3 min</strong> to fabricate &middot; <strong>2 mm</strong> grid &middot;
+      <strong>32&times;12</strong> &middot; <strong>$2.5</strong> per sensor
+    </p>
+    <a href="doc/get-started/" class="ft-cta-btn ft-cta-dark">
+      <span>Build One</span>
+      <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+    </a>
+  </article>
+
+  <article class="box ft-hw-card" id="hardware-gen">
+    <h3 class="ft-hw-card-title">Customize with FlexiTac-Gen</h3>
+    <!-- FlexiTac-Gen demo reel: 13 designs, from UMI fingertips to a Unitree G1, each with its generated sensor -->
+    <div class="ft-app-demos">
+      <figure class="ft-app-window" style="--ar: 1.2251;">
+        <div class="ft-app-bar">
+          <span class="ft-app-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="ft-app-label">13 generated designs, from fingertips to humanoids</span>
+          <button type="button" class="ft-app-expand" aria-label="Play the FlexiTac-Gen demo full screen">
+            <i class="fa-solid fa-expand" aria-hidden="true"></i>
+          </button>
+        </div>
+        <video preload="none" muted autoplay loop playsinline width="1600" height="1306"
+               poster="static/posters/app_flexitac_gen.jpg?v=2">
+          <source src="static/videos/app_flexitac_gen.mp4?v=2" type="video/mp4">
         </video>
-        <figcaption>Teleoperation &middot; Force feedback</figcaption>
-      </figure>
-      <figure>
-        <video preload="none" id="teaser_video_2" muted autoplay controls playsinline>
-          <source src="static/videos/sensor_v2_test_2_compressed.mp4" type="video/mp4" />
-        </video>
-        <figcaption>Teleoperation &middot; Cable routing</figcaption>
       </figure>
     </div>
-  </div>
+    <!-- Earlier demo clips, still hidden: <template> content is not rendered or downloaded.
+         To show them again, remove the <template> wrapper (keep the inner div). -->
+    <template id="ft-app-demos-hidden">
+    <div class="ft-app-demos">
+      <!-- --ar is the clip's aspect ratio: it sizes each window so both clips render at the same height -->
+      <figure class="ft-app-window" style="--ar: 2.025;">
+        <div class="ft-app-bar">
+          <span class="ft-app-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="ft-app-label">Custom fingertip shapes</span>
+          <button type="button" class="ft-app-expand" aria-label="Play the fingertip customization demo full screen">
+            <i class="fa-solid fa-expand" aria-hidden="true"></i>
+          </button>
+        </div>
+        <video preload="none" muted autoplay loop playsinline width="1600" height="790"
+               poster="static/posters/app_fingertip.jpg?v=2">
+          <source src="static/videos/app_fingertip.mp4?v=2" type="video/mp4">
+        </video>
+      </figure>
+
+      <figure class="ft-app-window" style="--ar: 2.477;">
+        <div class="ft-app-bar">
+          <span class="ft-app-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="ft-app-label">Gripper presets</span>
+          <button type="button" class="ft-app-expand" aria-label="Play the gripper presets demo full screen">
+            <i class="fa-solid fa-expand" aria-hidden="true"></i>
+          </button>
+        </div>
+        <video preload="none" muted autoplay loop playsinline width="1600" height="646"
+               poster="static/posters/app_gripper.jpg?v=2">
+          <source src="static/videos/app_gripper.mp4?v=2" type="video/mp4">
+        </video>
+      </figure>
+    </div>
+    </template>
+    <p class="ft-hw-specs">
+      Pick a surface on your gripper and generate a sensor design, with files ready to manufacture.
+    </p>
+    <a href="flexitac-gen/" class="ft-cta-btn ft-cta-dark">
+      <span>Open FlexiTac-Gen</span>
+      <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+    </a>
+  </article>
+</div>
+
+<!-- FlexiTac V2 in use: two teleoperation demos side by side, under the two cards -->
+<div class="box ft-hw-demos">
+  <figure>
+    <video preload="none" id="teaser_video_1" muted autoplay controls playsinline>
+      <source src="static/videos/sensor_v2_test_1_compressed.mp4" type="video/mp4" />
+    </video>
+    <figcaption>Teleoperation &middot; Force feedback</figcaption>
+  </figure>
+  <figure>
+    <video preload="none" id="teaser_video_2" muted autoplay controls playsinline>
+      <source src="static/videos/sensor_v2_test_2_compressed.mp4" type="video/mp4" />
+    </video>
+    <figcaption>Teleoperation &middot; Cable routing</figcaption>
+  </figure>
 </div>
 
 <!-- FlexiTac-V1 (legacy): one slim card; its guides and videos stay behind the toggle -->
