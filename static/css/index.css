@@ -653,6 +653,36 @@ p,
   align-self: stretch;
 }
 
+/* Two columns: both cards share four row tracks (title / media / text / actions) through
+   subgrid, so the V2 figure frame takes the same width and height as the FlexiTac-Gen
+   window, and the text lines and buttons line up across the two cards */
+@media (min-width: 769px) {
+  .ft-hw-grid {
+    grid-template-rows: repeat(4, auto);
+    row-gap: 0;
+  }
+
+  .ft-hw-card {
+    display: grid;
+    grid-row: span 4;
+    grid-template-rows: subgrid;
+    /* minmax(0, 1fr): the Gen window's no-wrap label must not widen the card */
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 1.1rem;
+    justify-items: center;
+  }
+
+  .ft-hw-card .ft-hw-figure,
+  .ft-hw-card .ft-app-demos {
+    justify-self: stretch;
+  }
+
+  .ft-hw-card .ft-app-demos,
+  .ft-hw-card .ft-hw-actions {
+    align-self: start;
+  }
+}
+
 .ft-hw-figure {
   flex: 1;
   display: flex;
@@ -671,15 +701,14 @@ p,
 }
 
 /* Card footers: in the V2 card, Code and Hardware Tutorial stack beside Build One.
-   The shared min-height keeps Build One level with Open FlexiTac-Gen. Below 940 px the
-   cards are too narrow for that, so the two links sit in one row under the button. */
+   Below 940 px the cards are too narrow for that, so the two links sit in one row
+   under the button. */
 .ft-hw-actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
   gap: 0.75rem 1.5rem;
-  min-height: 3.4rem;
 }
 
 .ft-hw-actions .ft-cta-links {
@@ -702,6 +731,19 @@ p,
     flex-direction: row;
     gap: 0.4rem 1.4rem;
   }
+}
+
+/* FlexiTac-Gen in one line: three steps joined by muted arrows; an arrow never
+   ends a line on its own, it wraps together with the step after it */
+.ft-hw-step {
+  white-space: nowrap;
+}
+
+.ft-hw-arrow {
+  margin: 0 0.45rem 0 0.25rem;
+  color: #9aa6b8;
+  font-size: 0.78em;
+  vertical-align: 0.06em;
 }
 
 /* Two V2 teleoperation demos side by side under the cards */
