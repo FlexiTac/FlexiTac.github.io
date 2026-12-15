@@ -4,1532 +4,1532 @@
  "variants": {
   "agilex-piper-1mm": {
    "bottom-gerber": {
-    "bytes": 39997,
+    "bytes": 40145,
     "name": "surface-32x30-4870109e5f29-bottom-columns-direct-gerber.zip",
     "path": "files/agilex-piper-1mm/surface-32x30-4870109e5f29-bottom-columns-direct-gerber.zip",
-    "sha256": "95dd7274053dc43c3ac414e954691f1f3e8538d073f40899f9dd8556113bd1b9"
+    "sha256": "1c9781d990efd9ed9a7bd487533b06af21f08dc1ff6a5a5e7ebf412e260199fc"
    },
    "build_id": "surface-32x30-4870109e5f29",
    "top-gerber": {
-    "bytes": 44147,
+    "bytes": 44295,
     "name": "surface-32x30-4870109e5f29-top-rows-direct-gerber.zip",
     "path": "files/agilex-piper-1mm/surface-32x30-4870109e5f29-top-rows-direct-gerber.zip",
-    "sha256": "450368ac2e9d5b735e360b5209112cb525792f3aa44910b7f6a506f9553963cd"
+    "sha256": "68b21296318dcae6a66e07d6e82ef66a033359a8e06d895070cd612905f8b427"
    }
   },
   "agilex-piper-2mm": {
    "bottom-gerber": {
-    "bytes": 39029,
+    "bytes": 39177,
     "name": "surface-32x24-cdd0d9c72f7f-bottom-columns-direct-gerber.zip",
     "path": "files/agilex-piper-2mm/surface-32x24-cdd0d9c72f7f-bottom-columns-direct-gerber.zip",
-    "sha256": "880e80b1dc881f5aea0801dfdee267454b00c7e5fc02a04af8911b3f4fa67b8c"
+    "sha256": "82d879d0596d8bfb0c753962432cf4d28a6c36ef57f3218db375d3862efa342e"
    },
    "build_id": "surface-32x24-cdd0d9c72f7f",
    "top-gerber": {
-    "bytes": 46670,
+    "bytes": 46818,
     "name": "surface-32x24-cdd0d9c72f7f-top-rows-direct-gerber.zip",
     "path": "files/agilex-piper-2mm/surface-32x24-cdd0d9c72f7f-top-rows-direct-gerber.zip",
-    "sha256": "f9e79b79b465fb4a928d555c4714cea0dcbdb189e7d682dd2cbc3d0c956006ba"
+    "sha256": "eadc85eb4a392666acfb3a315d9e5fc49c1e1af9a29b9867b2ecef6a6729831b"
    }
   },
   "agilex-piper-3mm": {
    "bottom-gerber": {
-    "bytes": 34309,
+    "bytes": 34457,
     "name": "surface-23x17-26cd111d1462-bottom-columns-direct-gerber.zip",
     "path": "files/agilex-piper-3mm/surface-23x17-26cd111d1462-bottom-columns-direct-gerber.zip",
-    "sha256": "0a6c0dc82b40b0b2097d0e56092da5d1093714529cbe36892ea4940694b82815"
+    "sha256": "8544f1d83a2ebde9d5b9639c6a6d0a6d7021e7a12668a90bd709d023be8eecb5"
    },
    "build_id": "surface-23x17-26cd111d1462",
    "top-gerber": {
-    "bytes": 39681,
+    "bytes": 39829,
     "name": "surface-23x17-26cd111d1462-top-rows-direct-gerber.zip",
     "path": "files/agilex-piper-3mm/surface-23x17-26cd111d1462-top-rows-direct-gerber.zip",
-    "sha256": "75423422430e13fa3de1e8a35e5951855cd2eb695407cff1bf55bbc7cfafd0de"
+    "sha256": "904a59eb2d9ae783824e9c646eed1fbbe4b7fa78050e076472940b76c4fbde10"
    }
   },
   "agilex-piper-4mm": {
    "bottom-gerber": {
-    "bytes": 32490,
+    "bytes": 32620,
     "name": "surface-17x14-df15367723e4-bottom-columns-direct-gerber.zip",
     "path": "files/agilex-piper-4mm/surface-17x14-df15367723e4-bottom-columns-direct-gerber.zip",
-    "sha256": "fd4157ffb7ed0b5ab375d5ab9ba0c84c544ee9c5df1a35ff480e9d52508b6f26"
+    "sha256": "5f70ff67ebc6917246cbfdd2f502cad120ca80a606b19ad12177144d2caafae3"
    },
    "build_id": "surface-17x14-df15367723e4",
    "top-gerber": {
-    "bytes": 35196,
+    "bytes": 35326,
     "name": "surface-17x14-df15367723e4-top-rows-direct-gerber.zip",
     "path": "files/agilex-piper-4mm/surface-17x14-df15367723e4-top-rows-direct-gerber.zip",
-    "sha256": "4417cc26fdef2a60283ab3fa912d69bbe1c04b9e138f3639622b8e7d7e1c8658"
+    "sha256": "473da936169f865425407a9b9ee07daebd87a4876a4f8d414e68e41caf270803"
    }
   },
   "arx-x5-1mm": {
    "bottom-gerber": {
-    "bytes": 38003,
+    "bytes": 38151,
     "name": "surface-32x26-e32a3d71cbce-bottom-columns-direct-gerber.zip",
     "path": "files/arx-x5-1mm/surface-32x26-e32a3d71cbce-bottom-columns-direct-gerber.zip",
-    "sha256": "60589e909b2353b280939c1b1ae8bf31440539d9dd5ec31746f5a28df9498421"
+    "sha256": "a8ad3d198d9b663aabefc8e7ec78fe52c8e83456f377b12a02f105718e21a4c1"
    },
    "build_id": "surface-32x26-e32a3d71cbce",
    "top-gerber": {
-    "bytes": 44062,
+    "bytes": 44210,
     "name": "surface-32x26-e32a3d71cbce-top-rows-direct-gerber.zip",
     "path": "files/arx-x5-1mm/surface-32x26-e32a3d71cbce-top-rows-direct-gerber.zip",
-    "sha256": "ad43c031b1ee7e4336c3f950837ddebddb4887aa95b0aba033db05afa2a5cfca"
+    "sha256": "3c3404428fade425a28a90b55431899c5c66bfc7eea4cdab4409d93a50f8c7fc"
    }
   },
   "arx-x5-2mm": {
    "bottom-gerber": {
-    "bytes": 39659,
+    "bytes": 39807,
     "name": "surface-32x25-b2efd64d84ca-bottom-columns-direct-gerber.zip",
     "path": "files/arx-x5-2mm/surface-32x25-b2efd64d84ca-bottom-columns-direct-gerber.zip",
-    "sha256": "3858197b44eb66ccd3fa7a76f7ef908f8aaf66fcf1b1f2ec8df340fa48606454"
+    "sha256": "e6f3b0851ac6aa744f250d519df5165538ad9b021fdfc2251a90c62bbaf297d9"
    },
    "build_id": "surface-32x25-b2efd64d84ca",
    "top-gerber": {
-    "bytes": 46964,
+    "bytes": 47112,
     "name": "surface-32x25-b2efd64d84ca-top-rows-direct-gerber.zip",
     "path": "files/arx-x5-2mm/surface-32x25-b2efd64d84ca-top-rows-direct-gerber.zip",
-    "sha256": "a1e341a5abb994cb17e2a055e90deb10bbd36618a6cee0c7413cc705176cb810"
+    "sha256": "5264a000c037eb4f9f1420d8d2ffc4c15ff6b76dfafc20092ffd99fae5d7b53c"
    }
   },
   "arx-x5-3mm": {
    "bottom-gerber": {
-    "bytes": 35707,
+    "bytes": 35855,
     "name": "surface-23x19-15cb0acc221c-bottom-columns-direct-gerber.zip",
     "path": "files/arx-x5-3mm/surface-23x19-15cb0acc221c-bottom-columns-direct-gerber.zip",
-    "sha256": "f2bfd1fe10bf1a7af2b271e983fc671f6778c8700d0be91cb15b244ddbc8012d"
+    "sha256": "90cd4a62e881d825a55fbe5eb92897da13066d2c931d7bf12cd20d1d3894c808"
    },
    "build_id": "surface-23x19-15cb0acc221c",
    "top-gerber": {
-    "bytes": 39821,
+    "bytes": 39969,
     "name": "surface-23x19-15cb0acc221c-top-rows-direct-gerber.zip",
     "path": "files/arx-x5-3mm/surface-23x19-15cb0acc221c-top-rows-direct-gerber.zip",
-    "sha256": "1955ef9dc29c5c4e47e0691b9faf77d06dc080f24a4ce49ea0d07a0bedbbd474"
+    "sha256": "567dbfa93a73e1684940f159f0359e698900c86b7af1932d8215dc206d149652"
    }
   },
   "arx-x5-4mm": {
    "bottom-gerber": {
-    "bytes": 31722,
+    "bytes": 31852,
     "name": "surface-17x13-a03eb604d85b-bottom-columns-direct-gerber.zip",
     "path": "files/arx-x5-4mm/surface-17x13-a03eb604d85b-bottom-columns-direct-gerber.zip",
-    "sha256": "0c3c362ade1f5d5dbd0dad5921e2e7d3c7f9da2b89ec202f7158ecf2b351ea1a"
+    "sha256": "6d36218b2cd50de0d7ecf0267b998ba647fa70a242bd098513002c546d456a53"
    },
    "build_id": "surface-17x13-a03eb604d85b",
    "top-gerber": {
-    "bytes": 35400,
+    "bytes": 35530,
     "name": "surface-17x13-a03eb604d85b-top-rows-direct-gerber.zip",
     "path": "files/arx-x5-4mm/surface-17x13-a03eb604d85b-top-rows-direct-gerber.zip",
-    "sha256": "e49505a1609ebb0b6bb4989b425618eb476cfd92fae3a0ca07de6c99243c85f4"
+    "sha256": "792f50bf61064b8b15fc9227181153f40d169d6480e0e77e4614637f653b8200"
    }
   },
   "enactic-openarm-1.5mm": {
    "bottom-gerber": {
-    "bytes": 31345,
+    "bytes": 31474,
     "name": "surface-7x13-41c268c40e82-bottom-columns-direct-gerber.zip",
     "path": "files/enactic-openarm-1.5mm/surface-7x13-41c268c40e82-bottom-columns-direct-gerber.zip",
-    "sha256": "fd6c2651252e5b26d539bcd1d01a5f71bddd6c1333e4c4f654efd95ed5663110"
+    "sha256": "6dfe606ea81fdc6a40a708e4520804b8c714dfc9e22ea322a0049706b33b757a"
    },
    "build_id": "surface-7x13-41c268c40e82",
    "top-gerber": {
-    "bytes": 28555,
+    "bytes": 28683,
     "name": "surface-7x13-41c268c40e82-top-rows-direct-gerber.zip",
     "path": "files/enactic-openarm-1.5mm/surface-7x13-41c268c40e82-top-rows-direct-gerber.zip",
-    "sha256": "ca09c7ca7958f84f4e751bd9981f49e52873d373ea73c33db17388731b0b19d0"
+    "sha256": "1bff27872af503e60cbe8dd61ef033684351f45a9995313b32c36c1370307860"
    }
   },
   "enactic-openarm-1mm": {
    "bottom-gerber": {
-    "bytes": 34341,
+    "bytes": 34471,
     "name": "surface-10x20-f91bdea60002-bottom-columns-direct-gerber.zip",
     "path": "files/enactic-openarm-1mm/surface-10x20-f91bdea60002-bottom-columns-direct-gerber.zip",
-    "sha256": "43a1b29036c33d142a734e20d91b425d2bce1d89023a1337b82150474c986b70"
+    "sha256": "5f58f44f8df0cf05aedef63d3b2e865443424fe66bd4ac0db7effebe10e94bda"
    },
    "build_id": "surface-10x20-f91bdea60002",
    "top-gerber": {
-    "bytes": 30413,
+    "bytes": 30543,
     "name": "surface-10x20-f91bdea60002-top-rows-direct-gerber.zip",
     "path": "files/enactic-openarm-1mm/surface-10x20-f91bdea60002-top-rows-direct-gerber.zip",
-    "sha256": "357e4925652a40733d45f7f3da34c7b8f1d5b5e0bf3b8a101cfedae5f3755cf1"
+    "sha256": "2089f46c03438993ef706a303f9ca9f156b2e75f3f989f39c7acf7ea3f2ddaab"
    }
   },
   "enactic-openarm-2.5mm": {
    "bottom-gerber": {
-    "bytes": 27446,
+    "bytes": 27573,
     "name": "surface-4x7-26531b41a24f-bottom-columns-direct-gerber.zip",
     "path": "files/enactic-openarm-2.5mm/surface-4x7-26531b41a24f-bottom-columns-direct-gerber.zip",
-    "sha256": "ecae10d1ccfb7ec704d628d8e02be67eb3819091946186940dfc5eb37ac47806"
+    "sha256": "6eb1ed86b018a2578e9249109f70bfca5d450e035681e5db75bfb6251fe14792"
    },
    "build_id": "surface-4x7-26531b41a24f",
    "top-gerber": {
-    "bytes": 26275,
+    "bytes": 26402,
     "name": "surface-4x7-26531b41a24f-top-rows-direct-gerber.zip",
     "path": "files/enactic-openarm-2.5mm/surface-4x7-26531b41a24f-top-rows-direct-gerber.zip",
-    "sha256": "bcf3f48a841c93bfcd668acdb348047ed2f304832a3c8d5f84d55c4ba6ba707c"
+    "sha256": "a7724c05ac50b97613783b69ea681c0ca3dbfc828d6e615eef922a6d9a2de6dc"
    }
   },
   "enactic-openarm-2mm": {
    "bottom-gerber": {
-    "bytes": 28619,
+    "bytes": 28746,
     "name": "surface-5x9-e06f96efd96e-bottom-columns-direct-gerber.zip",
     "path": "files/enactic-openarm-2mm/surface-5x9-e06f96efd96e-bottom-columns-direct-gerber.zip",
-    "sha256": "39e66a806bcef569212b78a90c3d8126d0da87e0197402d2cfc308ac6b7b617c"
+    "sha256": "052700eaf86a123c8b3bcf1e9e21c477bf9df7b1fa89eb2d216cf021ba71efd6"
    },
    "build_id": "surface-5x9-e06f96efd96e",
    "top-gerber": {
-    "bytes": 26968,
+    "bytes": 27095,
     "name": "surface-5x9-e06f96efd96e-top-rows-direct-gerber.zip",
     "path": "files/enactic-openarm-2mm/surface-5x9-e06f96efd96e-top-rows-direct-gerber.zip",
-    "sha256": "3c4f65b68f5406da9556c278f3059ca9b6905def103750a32a74d18e37e300aa"
+    "sha256": "d4a7a966b56a73ad076f835e1b97b0588921dd4eb32a50f4a070d51fd95009b5"
    }
   },
   "franka-hand-1.5mm": {
    "bottom-gerber": {
-    "bytes": 29751,
+    "bytes": 29881,
     "name": "surface-11x11-7bf517dd2c9d-bottom-columns-direct-gerber.zip",
     "path": "files/franka-hand-1.5mm/surface-11x11-7bf517dd2c9d-bottom-columns-direct-gerber.zip",
-    "sha256": "aeb76014040c0993c3f48b26d976ddbf3fe8dfc9ccfcf793ab28e43f7a462daa"
+    "sha256": "9c80f27b401e2877a9f9a971d118a4d65261d49c90c15486ae8ca61fc54c7b6a"
    },
    "build_id": "surface-11x11-7bf517dd2c9d",
    "top-gerber": {
-    "bytes": 30582,
+    "bytes": 30712,
     "name": "surface-11x11-7bf517dd2c9d-top-rows-direct-gerber.zip",
     "path": "files/franka-hand-1.5mm/surface-11x11-7bf517dd2c9d-top-rows-direct-gerber.zip",
-    "sha256": "da57fe75109484f896b38721e24fc8d62150923d1722543a3552674616e647cd"
+    "sha256": "b667f47214e19869d7d4a790cfa843f5fa2893c896eca73f34882f2607b50282"
    }
   },
   "franka-hand-1mm": {
    "bottom-gerber": {
-    "bytes": 32008,
+    "bytes": 32138,
     "name": "surface-16x17-798e1ad9ba88-bottom-columns-direct-gerber.zip",
     "path": "files/franka-hand-1mm/surface-16x17-798e1ad9ba88-bottom-columns-direct-gerber.zip",
-    "sha256": "9e3eb2f95e01e5b87e293e0347a4732d7c4062bb6cb5d3a71d02af55b587c0c4"
+    "sha256": "6eeeee4e9b4c605c8dab5b0d0e9a1578ab773c90df97061d8bff8ccdc3ae3a46"
    },
    "build_id": "surface-16x17-798e1ad9ba88",
    "top-gerber": {
-    "bytes": 32921,
+    "bytes": 33051,
     "name": "surface-16x17-798e1ad9ba88-top-rows-direct-gerber.zip",
     "path": "files/franka-hand-1mm/surface-16x17-798e1ad9ba88-top-rows-direct-gerber.zip",
-    "sha256": "d12a7bb30e8cd1fa1c01f17496da8c2da50d88f5a8cabd44aaf130167920678a"
+    "sha256": "cb819dec4f62b5ac1f9b3d86fc813d38b53a5dc57a40574508a67e9e718c58b5"
    }
   },
   "franka-hand-2.5mm": {
    "bottom-gerber": {
-    "bytes": 27217,
+    "bytes": 27344,
     "name": "surface-7x7-52a0c3422b28-bottom-columns-direct-gerber.zip",
     "path": "files/franka-hand-2.5mm/surface-7x7-52a0c3422b28-bottom-columns-direct-gerber.zip",
-    "sha256": "ecf81f322f4fc85a519443b11aa69387c55c71bbb47f6bc3444b3b9baac10715"
+    "sha256": "924f23a9df587601995056904fc6ba922536ddf0ea59bb4111a501cce71ae56d"
    },
    "build_id": "surface-7x7-52a0c3422b28",
    "top-gerber": {
-    "bytes": 27783,
+    "bytes": 27910,
     "name": "surface-7x7-52a0c3422b28-top-rows-direct-gerber.zip",
     "path": "files/franka-hand-2.5mm/surface-7x7-52a0c3422b28-top-rows-direct-gerber.zip",
-    "sha256": "0a24a109f1f92ea1203655aab3ed3936e29b1206a5571e23488fe74a783db202"
+    "sha256": "95899e0fb1b798907d6fc62e5770d44743383a7c75ffc405096395acd8542941"
    }
   },
   "franka-hand-2mm": {
    "bottom-gerber": {
-    "bytes": 27837,
+    "bytes": 27964,
     "name": "surface-8x8-5ddb84b3191b-bottom-columns-direct-gerber.zip",
     "path": "files/franka-hand-2mm/surface-8x8-5ddb84b3191b-bottom-columns-direct-gerber.zip",
-    "sha256": "d9975802b2b2601dba80ac71130967bbece6afe0a121c674fc67846bade02212"
+    "sha256": "1fe818be4879f3293313f66bf6dec7f995d773f60b77e1df96e21bd5dd00fa63"
    },
    "build_id": "surface-8x8-5ddb84b3191b",
    "top-gerber": {
-    "bytes": 28384,
+    "bytes": 28511,
     "name": "surface-8x8-5ddb84b3191b-top-rows-direct-gerber.zip",
     "path": "files/franka-hand-2mm/surface-8x8-5ddb84b3191b-top-rows-direct-gerber.zip",
-    "sha256": "15d2e2efed740538a23faafdec70eee48f11c3fada4e96e477d27d0789d2cccb"
+    "sha256": "89de774cb4cbebbfce24f6d8d49cc46c68c5ba58a3d99488b86190316e6a5f60"
    }
   },
   "galaxea-r1-lite-1.5mm": {
    "bottom-gerber": {
-    "bytes": 31102,
+    "bytes": 31232,
     "name": "surface-32x12-dd03906dd638-bottom-columns-direct-gerber.zip",
     "path": "files/galaxea-r1-lite-1.5mm/surface-32x12-dd03906dd638-bottom-columns-direct-gerber.zip",
-    "sha256": "27df9eefccd387cd0712ee2a2115b2310129ad437633d7f028ba3002cc310f02"
+    "sha256": "fdcf4cbe36a903acade02985249f8fc0eeeb47e95a9d975306bffce2cf5a20e9"
    },
    "build_id": "surface-32x12-dd03906dd638",
    "top-gerber": {
-    "bytes": 46904,
+    "bytes": 47034,
     "name": "surface-32x12-dd03906dd638-top-rows-direct-gerber.zip",
     "path": "files/galaxea-r1-lite-1.5mm/surface-32x12-dd03906dd638-top-rows-direct-gerber.zip",
-    "sha256": "b75ef6b7e8ae10e8ee5723364d88607d5514aff3f62808eaa17014da023a90c1"
+    "sha256": "e870c5fc02ec69f7bc968af920364bc84737cc4dfe1e290661400ab5a3db24cf"
    }
   },
   "galaxea-r1-lite-1mm": {
    "bottom-gerber": {
-    "bytes": 32369,
+    "bytes": 32499,
     "name": "surface-32x16-3ed91ae4aa10-bottom-columns-direct-gerber.zip",
     "path": "files/galaxea-r1-lite-1mm/surface-32x16-3ed91ae4aa10-bottom-columns-direct-gerber.zip",
-    "sha256": "76513953fd19d560b03edece419ae3ca8a944abfb86642dac0ffd096b3880ac3"
+    "sha256": "eaf07c69f2d62df9cb9a9bf8e8630536007c8cb2b3d69f596d89d9eb8a5fb226"
    },
    "build_id": "surface-32x16-3ed91ae4aa10",
    "top-gerber": {
-    "bytes": 43315,
+    "bytes": 43445,
     "name": "surface-32x16-3ed91ae4aa10-top-rows-direct-gerber.zip",
     "path": "files/galaxea-r1-lite-1mm/surface-32x16-3ed91ae4aa10-top-rows-direct-gerber.zip",
-    "sha256": "64c413bc9ca4508af10512e880d8510d851b15404bc82c0c8ca874a6f5cc358f"
+    "sha256": "a8fe0100cb7741aeb2dabfdc3bd0451b29e7045abba11bef29789bf0c3d8ef4d"
    }
   },
   "galaxea-r1-lite-2mm": {
    "bottom-gerber": {
-    "bytes": 30460,
+    "bytes": 30590,
     "name": "surface-27x11-6683927e8a29-bottom-columns-direct-gerber.zip",
     "path": "files/galaxea-r1-lite-2mm/surface-27x11-6683927e8a29-bottom-columns-direct-gerber.zip",
-    "sha256": "9834f0c193431e5c85a4d4b72204e0c859aa25831cbe48dbeec27b73860ec62a"
+    "sha256": "59bb48b121538a1d2004892dd79c2f939f01abc19bd3f3ed2055b2c5794bfd4b"
    },
    "build_id": "surface-27x11-6683927e8a29",
    "top-gerber": {
-    "bytes": 42684,
+    "bytes": 42814,
     "name": "surface-27x11-6683927e8a29-top-rows-direct-gerber.zip",
     "path": "files/galaxea-r1-lite-2mm/surface-27x11-6683927e8a29-top-rows-direct-gerber.zip",
-    "sha256": "6242c5536c56ceb6513c844f56fb5855bb124fd2d1838821866ecc86fb55026c"
+    "sha256": "21572e05eac4253544d548f39e2e85de1e7a7d1a24b40b2f8cef32f275e614a2"
    }
   },
   "galaxea-r1-lite-3mm": {
    "bottom-gerber": {
-    "bytes": 27588,
+    "bytes": 27716,
     "name": "surface-18x7-e15f5655008d-bottom-columns-direct-gerber.zip",
     "path": "files/galaxea-r1-lite-3mm/surface-18x7-e15f5655008d-bottom-columns-direct-gerber.zip",
-    "sha256": "4f976a448e7be7ab0321efcb09e53a4f3a896954501b26f50f17f607ab31f3dc"
+    "sha256": "af32f0d7ae5d709eb2137708fe1d9dd23b7719ab155a7d73fdee7565e8419e0e"
    },
    "build_id": "surface-18x7-e15f5655008d",
    "top-gerber": {
-    "bytes": 35932,
+    "bytes": 36061,
     "name": "surface-18x7-e15f5655008d-top-rows-direct-gerber.zip",
     "path": "files/galaxea-r1-lite-3mm/surface-18x7-e15f5655008d-top-rows-direct-gerber.zip",
-    "sha256": "a532aa0c144ba2458f60489ebda640d2e437f86d66cec4adb2a33be678b8dec0"
+    "sha256": "d4a9caba746456816712f8c1e3d4716cb724df6ba39b8a56dc1ecd58e2fb7d8d"
    }
   },
   "i2rt-yam-1mm": {
    "bottom-gerber": {
-    "bytes": 41144,
+    "bytes": 41292,
     "name": "surface-32x32-9f9f07663e9f-bottom-columns-direct-gerber.zip",
     "path": "files/i2rt-yam-1mm/surface-32x32-9f9f07663e9f-bottom-columns-direct-gerber.zip",
-    "sha256": "eaa4c7a67b3a9cf07c6ebef3289746bec0579739b5a368b158bc6f1deae0fe91"
+    "sha256": "de027fca51ffc0682404df93f82c20e93deb48b27fb34d8a8db9494a5e8e4f4a"
    },
    "build_id": "surface-32x32-9f9f07663e9f",
    "top-gerber": {
-    "bytes": 43896,
+    "bytes": 44044,
     "name": "surface-32x32-9f9f07663e9f-top-rows-direct-gerber.zip",
     "path": "files/i2rt-yam-1mm/surface-32x32-9f9f07663e9f-top-rows-direct-gerber.zip",
-    "sha256": "87e02496d89d9144cfc8a570a2ca8e10e6b58b71e240e3a8c2541a9b2edf9383"
+    "sha256": "5c536e5162ca8c8dae1317bafcf8bb3235afb874f79e4d4fff4fc26ed34420d8"
    }
   },
   "i2rt-yam-2mm": {
    "bottom-gerber": {
-    "bytes": 43866,
+    "bytes": 44014,
     "name": "surface-32x32-1f9ce2e33e3a-bottom-columns-direct-gerber.zip",
     "path": "files/i2rt-yam-2mm/surface-32x32-1f9ce2e33e3a-bottom-columns-direct-gerber.zip",
-    "sha256": "e4f7c0cf3131edb33ca96d2581af147bf06d41433f1a286997723cc250fc9295"
+    "sha256": "e1404666b57f5ec47a8e38788acec74af665ccbe04e8241fd7f48d54540d1863"
    },
    "build_id": "surface-32x32-1f9ce2e33e3a",
    "top-gerber": {
-    "bytes": 46894,
+    "bytes": 47042,
     "name": "surface-32x32-1f9ce2e33e3a-top-rows-direct-gerber.zip",
     "path": "files/i2rt-yam-2mm/surface-32x32-1f9ce2e33e3a-top-rows-direct-gerber.zip",
-    "sha256": "87dfb2b9527b4c40c246e6fb624958f7372bdfa145ff9fbe8ff4cacbae56cdcc"
+    "sha256": "03e96977b60872350c3610d4f58e4ea340cc78afd86af99ff8811c95c57f7083"
    }
   },
   "i2rt-yam-3mm": {
    "bottom-gerber": {
-    "bytes": 37860,
+    "bytes": 38008,
     "name": "surface-23x23-f9259fe9fda6-bottom-columns-direct-gerber.zip",
     "path": "files/i2rt-yam-3mm/surface-23x23-f9259fe9fda6-bottom-columns-direct-gerber.zip",
-    "sha256": "31ad066f67a814a810056241819a4b1eb7507135f0891a73fc187e4c4ce2bb29"
+    "sha256": "1f4a8726e25687c15a61fb56bd517fc1f03cc7bd01c5d578bc563aae5fff0d3a"
    },
    "build_id": "surface-23x23-f9259fe9fda6",
    "top-gerber": {
-    "bytes": 39649,
+    "bytes": 39797,
     "name": "surface-23x23-f9259fe9fda6-top-rows-direct-gerber.zip",
     "path": "files/i2rt-yam-3mm/surface-23x23-f9259fe9fda6-top-rows-direct-gerber.zip",
-    "sha256": "931e2a6867ee0df535209705edc6792fb47cae912ac9c165ccd773cc3c389b4e"
+    "sha256": "cdd622f02b4e1c0071163cc431a36f08e47c5e1725ebcef9a3b436ad9ee8f52a"
    }
   },
   "i2rt-yam-4mm": {
    "bottom-gerber": {
-    "bytes": 33881,
+    "bytes": 34029,
     "name": "surface-17x17-2af8d7fde405-bottom-columns-direct-gerber.zip",
     "path": "files/i2rt-yam-4mm/surface-17x17-2af8d7fde405-bottom-columns-direct-gerber.zip",
-    "sha256": "54b46d11bc7c1c5dba6d814455dddc79d2dfee8aaf56fef2c449c5e8ff93e0a7"
+    "sha256": "cbadb441527f86dba7ec336870547a9b2788d4eb596b4b16040c4628020e8663"
    },
    "build_id": "surface-17x17-2af8d7fde405",
    "top-gerber": {
-    "bytes": 35239,
+    "bytes": 35387,
     "name": "surface-17x17-2af8d7fde405-top-rows-direct-gerber.zip",
     "path": "files/i2rt-yam-4mm/surface-17x17-2af8d7fde405-top-rows-direct-gerber.zip",
-    "sha256": "e1e9471b82ae5dd3f69333cc3677516be7099711998270fca2172f896fade1c6"
+    "sha256": "eb925c0243b3576d4c27d146d541c8e154839c030874d97241c6e72d5f51efc1"
    }
   },
   "leap-hand-1.5mm": {
    "bottom-gerber": {
-    "bytes": 28973,
+    "bytes": 29101,
     "name": "surface-17x9-91ad61bbbda6-bottom-columns-direct-gerber.zip",
     "path": "files/leap-hand-1.5mm/surface-17x9-91ad61bbbda6-bottom-columns-direct-gerber.zip",
-    "sha256": "5dc696a77518be7c21819eacade607e4e66906736004af4a1995dde469d2a1eb"
+    "sha256": "75ad653eb804dfc37902378a21d16d86cf9c6a186ede2ab91c8d902df634ecbe"
    },
    "build_id": "surface-17x9-91ad61bbbda6",
    "top-gerber": {
-    "bytes": 34795,
+    "bytes": 34924,
     "name": "surface-17x9-91ad61bbbda6-top-rows-direct-gerber.zip",
     "path": "files/leap-hand-1.5mm/surface-17x9-91ad61bbbda6-top-rows-direct-gerber.zip",
-    "sha256": "c600dc1b453dfbf6612ca80ad9d938fd616a282f6e92129833fac3341eade681"
+    "sha256": "9f703e93abfe14c4cfaeecc470ba9f5b2a1bfc410393d747072cf0bb797b3ecb"
    }
   },
   "leap-hand-1mm": {
    "bottom-gerber": {
-    "bytes": 30482,
+    "bytes": 30612,
     "name": "surface-25x13-ecaed6b15fc8-bottom-columns-direct-gerber.zip",
     "path": "files/leap-hand-1mm/surface-25x13-ecaed6b15fc8-bottom-columns-direct-gerber.zip",
-    "sha256": "548f243e499b072fbb1c293dd48ecd9b5e6583040c938f2c920d8cc74aaf19cb"
+    "sha256": "57a913b24f53f4e54b2a6b0749f3002e63f7527c9fc871e37b212c75548c71e6"
    },
    "build_id": "surface-25x13-ecaed6b15fc8",
    "top-gerber": {
-    "bytes": 38001,
+    "bytes": 38131,
     "name": "surface-25x13-ecaed6b15fc8-top-rows-direct-gerber.zip",
     "path": "files/leap-hand-1mm/surface-25x13-ecaed6b15fc8-top-rows-direct-gerber.zip",
-    "sha256": "8421e8c1686b7cd24aee99c6fd30052d873b38197592f354e887bb2ab1d11fc0"
+    "sha256": "ce8cb0dc1f6d1eb7b30c70cc7a84a942bcfb673ca2647b6100de2ab951d85eb3"
    }
   },
   "leap-hand-2mm": {
    "bottom-gerber": {
-    "bytes": 27024,
+    "bytes": 27152,
     "name": "surface-13x6-caf1305f5b6b-bottom-columns-direct-gerber.zip",
     "path": "files/leap-hand-2mm/surface-13x6-caf1305f5b6b-bottom-columns-direct-gerber.zip",
-    "sha256": "d3a94ede348803344eed25e3d6f216cf911f66b6316b99ee395c8ca9e22118ec"
+    "sha256": "bb7cb9e520ec80f6e7ef9d82b3c37e5db23296bdc1c8d4326b886cf2b9233cf7"
    },
    "build_id": "surface-13x6-caf1305f5b6b",
    "top-gerber": {
-    "bytes": 31932,
+    "bytes": 32061,
     "name": "surface-13x6-caf1305f5b6b-top-rows-direct-gerber.zip",
     "path": "files/leap-hand-2mm/surface-13x6-caf1305f5b6b-top-rows-direct-gerber.zip",
-    "sha256": "83b9bb39277e5c950308b958f797bfa44b06ff6ae6b79eef011f09d8b1c21a5d"
+    "sha256": "77ef8a1d7488bd51c1bce3f3bf686f89c2d168a5617e4ee5f0fa0924b351f1ab"
    }
   },
   "leap-hand-3mm": {
    "bottom-gerber": {
-    "bytes": 25282,
+    "bytes": 25409,
     "name": "surface-8x4-54c99c82e57f-bottom-columns-direct-gerber.zip",
     "path": "files/leap-hand-3mm/surface-8x4-54c99c82e57f-bottom-columns-direct-gerber.zip",
-    "sha256": "d01778d4ead28000c93dd62cc1ae49b3325683ef7f86ef2cfd2946c8619f19d8"
+    "sha256": "2b36521e1c940d5ba71def8680e790eec6c5060b432236be9ea89eb42f71236c"
    },
    "build_id": "surface-8x4-54c99c82e57f",
    "top-gerber": {
-    "bytes": 27874,
+    "bytes": 28001,
     "name": "surface-8x4-54c99c82e57f-top-rows-direct-gerber.zip",
     "path": "files/leap-hand-3mm/surface-8x4-54c99c82e57f-top-rows-direct-gerber.zip",
-    "sha256": "fe641de044631267268b88f620654a504e46ed5c83d23ca175156da50bc33c49"
+    "sha256": "01200b84485a7ce2e34c7810b19677e7b9d9f6b19753b9a1dd7cd6866990502e"
    }
   },
   "leflexitac-1.5mm": {
    "bottom-gerber": {
-    "bytes": 35248,
+    "bytes": 35396,
     "name": "surface-32x18-096cb05ed1ce-bottom-columns-direct-gerber.zip",
     "path": "files/leflexitac-1.5mm/surface-32x18-096cb05ed1ce-bottom-columns-direct-gerber.zip",
-    "sha256": "1cc40c8cd05ef46c5f2ed3d3a98451dbae6f96b1fd7b128d339e57342c56e835"
+    "sha256": "46fba279a79634e538b80839f3cf9c8b4d5eae8a6e71ff90489d843b46e45b20"
    },
    "build_id": "surface-32x18-096cb05ed1ce",
    "top-gerber": {
-    "bytes": 46225,
+    "bytes": 46373,
     "name": "surface-32x18-096cb05ed1ce-top-rows-direct-gerber.zip",
     "path": "files/leflexitac-1.5mm/surface-32x18-096cb05ed1ce-top-rows-direct-gerber.zip",
-    "sha256": "d9cdce87939d1df2bf73d7498a4a86140954cdaee1ab319a853ffec2085390eb"
+    "sha256": "355ff9285b48bbfee6d391a0c0baa1033ee4f79b47b482324a69c51937ff8e06"
    }
   },
   "leflexitac-1mm": {
    "bottom-gerber": {
-    "bytes": 38672,
+    "bytes": 38820,
     "name": "surface-32x27-c4fdd1e36c93-bottom-columns-direct-gerber.zip",
     "path": "files/leflexitac-1mm/surface-32x27-c4fdd1e36c93-bottom-columns-direct-gerber.zip",
-    "sha256": "79de6e2013f2aaa9f35b36ae2b4daf2a974628bacc2e27e1949839c435bcf1b5"
+    "sha256": "af43164ce724b1e520a0d4dbd911b2175136c6f3e7866e278c4c10df23963455"
    },
    "build_id": "surface-32x27-c4fdd1e36c93",
    "top-gerber": {
-    "bytes": 43299,
+    "bytes": 43447,
     "name": "surface-32x27-c4fdd1e36c93-top-rows-direct-gerber.zip",
     "path": "files/leflexitac-1mm/surface-32x27-c4fdd1e36c93-top-rows-direct-gerber.zip",
-    "sha256": "58c51590a396f9e4aa2a43fc0e8386793c0ba29bca4be069ebfddf5b3358c1d6"
+    "sha256": "1d0921f606d70a684106f63fb39e4aac05e2c2dd38cabe07625024e91a2a6313"
    }
   },
   "leflexitac-2mm": {
    "bottom-gerber": {
-    "bytes": 32621,
+    "bytes": 32751,
     "name": "surface-32x14-c25c9c5857fa-bottom-columns-direct-gerber.zip",
     "path": "files/leflexitac-2mm/surface-32x14-c25c9c5857fa-bottom-columns-direct-gerber.zip",
-    "sha256": "f2ac20f597507ddd1b3d9aba3ba9f574c6d668161c1573ce06b8f06e380454cf"
+    "sha256": "dbf0e70ef4754cb9d07dd0df344b40e9baa8cabf75625abfebf0fb8c19a74867"
    },
    "build_id": "surface-32x14-c25c9c5857fa",
    "top-gerber": {
-    "bytes": 46169,
+    "bytes": 46299,
     "name": "surface-32x14-c25c9c5857fa-top-rows-direct-gerber.zip",
     "path": "files/leflexitac-2mm/surface-32x14-c25c9c5857fa-top-rows-direct-gerber.zip",
-    "sha256": "c390188e019d2f9d1543bf8e4d4a797ba9d65e8b95e3b77ef005107d3fab7ef8"
+    "sha256": "5dc4277bc30278bd5a4eef2a324cb42abee2beb8b22465f6a9dca453683c8943"
    }
   },
   "leflexitac-3mm": {
    "bottom-gerber": {
-    "bytes": 29117,
+    "bytes": 29245,
     "name": "surface-22x9-46f14897dbe8-bottom-columns-direct-gerber.zip",
     "path": "files/leflexitac-3mm/surface-22x9-46f14897dbe8-bottom-columns-direct-gerber.zip",
-    "sha256": "05b42601b715c380d985b4bd95ba1163b1d5a3ce1c0922137f5b8af37db5607b"
+    "sha256": "1a5c22d6e72ced333a6bb8d6ea8a6e9b625b503f44316f38de4cb447f5db684a"
    },
    "build_id": "surface-22x9-46f14897dbe8",
    "top-gerber": {
-    "bytes": 38670,
+    "bytes": 38799,
     "name": "surface-22x9-46f14897dbe8-top-rows-direct-gerber.zip",
     "path": "files/leflexitac-3mm/surface-22x9-46f14897dbe8-top-rows-direct-gerber.zip",
-    "sha256": "b27df55b894c1577550a5a6dc557ca5b088965693e0c7c1abda689c94b6c677a"
+    "sha256": "e642c2b8c269210675ff53451afc1dccc98a63cfb4563c44af01c9ba89018a21"
    }
   },
   "makermods-metal-1.5mm": {
    "bottom-gerber": {
-    "bytes": 32933,
+    "bytes": 33063,
     "name": "surface-32x15-b8d412160ea2-bottom-columns-direct-gerber.zip",
     "path": "files/makermods-metal-1.5mm/surface-32x15-b8d412160ea2-bottom-columns-direct-gerber.zip",
-    "sha256": "73cc71a65f3e1b9fa8b926bc7b30a43068e9c1ebf5510c72cfa7575ebc847028"
+    "sha256": "4196ac489f696648abf825618c2de9643f4af3d3c60db3fef38d92a4bb808b41"
    },
    "build_id": "surface-32x15-b8d412160ea2",
    "top-gerber": {
-    "bytes": 47385,
+    "bytes": 47515,
     "name": "surface-32x15-b8d412160ea2-top-rows-direct-gerber.zip",
     "path": "files/makermods-metal-1.5mm/surface-32x15-b8d412160ea2-top-rows-direct-gerber.zip",
-    "sha256": "3d78fdb7ac9f8429a33e722ac49d740e6d1ec9f8c5f03adc959ee6f08f28040b"
+    "sha256": "90504b0e06b5431d99ef4e0f7ae9cc9223dee797bd7f5d3b10cb8fa8c31828cf"
    }
   },
   "makermods-metal-1mm": {
    "bottom-gerber": {
-    "bytes": 33833,
+    "bytes": 33981,
     "name": "surface-32x19-1f1818ea5463-bottom-columns-direct-gerber.zip",
     "path": "files/makermods-metal-1mm/surface-32x19-1f1818ea5463-bottom-columns-direct-gerber.zip",
-    "sha256": "b4495ff34f01d240d433e9a5e3f1e32862a095dfea5693126fde8c7bee337277"
+    "sha256": "a178eb271a585dc120281b4b49540f5f0f11a430c2dcc252dcc8444f4419eb6e"
    },
    "build_id": "surface-32x19-1f1818ea5463",
    "top-gerber": {
-    "bytes": 43071,
+    "bytes": 43219,
     "name": "surface-32x19-1f1818ea5463-top-rows-direct-gerber.zip",
     "path": "files/makermods-metal-1mm/surface-32x19-1f1818ea5463-top-rows-direct-gerber.zip",
-    "sha256": "5b9c28bf050a7490b3d6678d7a05192ee0d5721eff062b4f988659142732f6ac"
+    "sha256": "a3cccedeef7cb89f4c55bf628e7ed113baebf959cf80159a93b8dd7f9c7d3ae5"
    }
   },
   "makermods-metal-2mm": {
    "bottom-gerber": {
-    "bytes": 30330,
+    "bytes": 30460,
     "name": "surface-32x11-d65dee71ac18-bottom-columns-direct-gerber.zip",
     "path": "files/makermods-metal-2mm/surface-32x11-d65dee71ac18-bottom-columns-direct-gerber.zip",
-    "sha256": "b834ecacf7fa8571f35d5120d013b220980f5c69e02944fca08f5f5dd9aa134d"
+    "sha256": "8cf38eeb709a90e6293b50be4bb57014d8f278ecd9f379a4d00abe902712c6c8"
    },
    "build_id": "surface-32x11-d65dee71ac18",
    "top-gerber": {
-    "bytes": 46578,
+    "bytes": 46708,
     "name": "surface-32x11-d65dee71ac18-top-rows-direct-gerber.zip",
     "path": "files/makermods-metal-2mm/surface-32x11-d65dee71ac18-top-rows-direct-gerber.zip",
-    "sha256": "3505e68a685d050ee00241b58ddbce834d0cd32c09a70bb7cac32552f574870a"
+    "sha256": "3ad5f665c9ab3b7cba0dbf5ed98262084c1195288f0219ad959e2b2298b18e3d"
    }
   },
   "makermods-metal-3mm": {
    "bottom-gerber": {
-    "bytes": 28373,
+    "bytes": 28501,
     "name": "surface-22x8-dbe5c6b7f941-bottom-columns-direct-gerber.zip",
     "path": "files/makermods-metal-3mm/surface-22x8-dbe5c6b7f941-bottom-columns-direct-gerber.zip",
-    "sha256": "ac9235b121c5eac2337f706d7953e540f395b39e5b50dbdebf4b716f63a7a684"
+    "sha256": "a64318c5756a521f441bc29979786b50d9cf122b3ad2533880ec292cdd6d3678"
    },
    "build_id": "surface-22x8-dbe5c6b7f941",
    "top-gerber": {
-    "bytes": 39025,
+    "bytes": 39154,
     "name": "surface-22x8-dbe5c6b7f941-top-rows-direct-gerber.zip",
     "path": "files/makermods-metal-3mm/surface-22x8-dbe5c6b7f941-top-rows-direct-gerber.zip",
-    "sha256": "9f03a31e4df31a6e2a5e4ea2303918268a3bba049c8420939af2325dc893a750"
+    "sha256": "9cde7aa4ff406da90e59154abf6d4087a4d67972e8129e9557e6fc0ddd417215"
    }
   },
   "rainbow-rby1-1.5mm": {
    "bottom-gerber": {
-    "bytes": 36345,
+    "bytes": 36493,
     "name": "surface-32x20-a66db1934e22-bottom-columns-direct-gerber.zip",
     "path": "files/rainbow-rby1-1.5mm/surface-32x20-a66db1934e22-bottom-columns-direct-gerber.zip",
-    "sha256": "ba582dd6c9997414142a38b3165bf09af9eee516340c59b7d0f0bb88fe4e5525"
+    "sha256": "f8e02ea98adb29b6eaa727da59bdbe8da9a1945f3b98a04dbccd95ab27a8a1f3"
    },
    "build_id": "surface-32x20-a66db1934e22",
    "top-gerber": {
-    "bytes": 47134,
+    "bytes": 47282,
     "name": "surface-32x20-a66db1934e22-top-rows-direct-gerber.zip",
     "path": "files/rainbow-rby1-1.5mm/surface-32x20-a66db1934e22-top-rows-direct-gerber.zip",
-    "sha256": "90bec66f139fcfc3ca88bc53b832735eb269bf6903420046357ca2663d93265c"
+    "sha256": "7c5b2f720b694abd03663427e218321d8fe190710bc6a5f80136e56a7fe60066"
    }
   },
   "rainbow-rby1-1mm": {
    "bottom-gerber": {
-    "bytes": 37612,
+    "bytes": 37760,
     "name": "surface-32x26-f484d938aaf3-bottom-columns-direct-gerber.zip",
     "path": "files/rainbow-rby1-1mm/surface-32x26-f484d938aaf3-bottom-columns-direct-gerber.zip",
-    "sha256": "4b267751b2606e3bed8e30d40c9ca9b84e11558e35c1f844faca6594b512cec7"
+    "sha256": "cd4e471e662aaa0d3b6805901fac953df518070d28f1b89b0c1b550bd08408d3"
    },
    "build_id": "surface-32x26-f484d938aaf3",
    "top-gerber": {
-    "bytes": 43256,
+    "bytes": 43404,
     "name": "surface-32x26-f484d938aaf3-top-rows-direct-gerber.zip",
     "path": "files/rainbow-rby1-1mm/surface-32x26-f484d938aaf3-top-rows-direct-gerber.zip",
-    "sha256": "f353f6667d41792a4e5e266c895f08b63de9c379bcdb14e85ccc9daa70e61fca"
+    "sha256": "e0f341d80a79edae9eea40e291d9374157dbcc8bdfda688f4b5b84a91a528dd1"
    }
   },
   "rainbow-rby1-2mm": {
    "bottom-gerber": {
-    "bytes": 32956,
+    "bytes": 33086,
     "name": "surface-25x15-09f7dc7dd5eb-bottom-columns-direct-gerber.zip",
     "path": "files/rainbow-rby1-2mm/surface-25x15-09f7dc7dd5eb-bottom-columns-direct-gerber.zip",
-    "sha256": "cf682240ccaad64365125997ce2e77869eeae872f7df268c4d4de40ceb22a7b6"
+    "sha256": "2179cc3e7b67a363b2590f3e5eb50177b0184c5a88f389044f0ec1f96083611b"
    },
    "build_id": "surface-25x15-09f7dc7dd5eb",
    "top-gerber": {
-    "bytes": 41721,
+    "bytes": 41851,
     "name": "surface-25x15-09f7dc7dd5eb-top-rows-direct-gerber.zip",
     "path": "files/rainbow-rby1-2mm/surface-25x15-09f7dc7dd5eb-top-rows-direct-gerber.zip",
-    "sha256": "861300b15e6ed5e1229d16dc19a9ddf63b9e1c0ff3db22354faad234025c854d"
+    "sha256": "a743208dc8b8f0f1d6a9b4be635a4daf9cf3cde9fb20f48222f2c6eece9de28d"
    }
   },
   "rainbow-rby1-3mm": {
    "bottom-gerber": {
-    "bytes": 28932,
+    "bytes": 29060,
     "name": "surface-16x9-8fbcce3bd65c-bottom-columns-direct-gerber.zip",
     "path": "files/rainbow-rby1-3mm/surface-16x9-8fbcce3bd65c-bottom-columns-direct-gerber.zip",
-    "sha256": "5b8ca00b82be971fa2b2d3c3e9211a56d7adcfb49fe3bf0ddfd3091bfba4f242"
+    "sha256": "ca9165ee9d46bf2388b707c16733b8e80de6fd6c5c0cb7095656e175e16b9b60"
    },
    "build_id": "surface-16x9-8fbcce3bd65c",
    "top-gerber": {
-    "bytes": 34368,
+    "bytes": 34497,
     "name": "surface-16x9-8fbcce3bd65c-top-rows-direct-gerber.zip",
     "path": "files/rainbow-rby1-3mm/surface-16x9-8fbcce3bd65c-top-rows-direct-gerber.zip",
-    "sha256": "0f8264dbbd5c998719895ad0600bc2fc1dbb0a757958872ebbaba93617d83f1d"
+    "sha256": "ffc9b47972a4f53c68c6e359064fe9c4e9b6337fc3a08377a8d42930d7953b0e"
    }
   },
   "robotiq-2f-85-1.5mm": {
    "bottom-gerber": {
-    "bytes": 32462,
+    "bytes": 32592,
     "name": "surface-24x14-09aacacc6af6-bottom-columns-direct-gerber.zip",
     "path": "files/robotiq-2f-85-1.5mm/surface-24x14-09aacacc6af6-bottom-columns-direct-gerber.zip",
-    "sha256": "1a474d6247d731ad03a75115075f4a7f70fc54d72926bf1bd3458cd6430d703b"
+    "sha256": "69b7613dc53f2a265bb318f5b96ee36eb059fa2d81ba961118a71ed228f71bcb"
    },
    "build_id": "surface-24x14-09aacacc6af6",
    "top-gerber": {
-    "bytes": 39998,
+    "bytes": 40128,
     "name": "surface-24x14-09aacacc6af6-top-rows-direct-gerber.zip",
     "path": "files/robotiq-2f-85-1.5mm/surface-24x14-09aacacc6af6-top-rows-direct-gerber.zip",
-    "sha256": "5dd8aaaa5eb3a2f5b91ffad721fb46a64325a137e9a1d20f6cb7d83144a06f3e"
+    "sha256": "111c3c3cb58e69faced2cfd816b582faa85c0d8322a073e0cb43bec02f14eb49"
    }
   },
   "robotiq-2f-85-1mm": {
    "bottom-gerber": {
-    "bytes": 34786,
+    "bytes": 34934,
     "name": "surface-32x21-33db45dfe7b5-bottom-columns-direct-gerber.zip",
     "path": "files/robotiq-2f-85-1mm/surface-32x21-33db45dfe7b5-bottom-columns-direct-gerber.zip",
-    "sha256": "ef4307faff9dc876f70698ff2cdf658d7c67c9ef22ab9f4f229faddffcacbe2e"
+    "sha256": "229766e6163afc6526b57de689659ed2402f16ffd189f32f48f695c5e885b0eb"
    },
    "build_id": "surface-32x21-33db45dfe7b5",
    "top-gerber": {
-    "bytes": 42184,
+    "bytes": 42332,
     "name": "surface-32x21-33db45dfe7b5-top-rows-direct-gerber.zip",
     "path": "files/robotiq-2f-85-1mm/surface-32x21-33db45dfe7b5-top-rows-direct-gerber.zip",
-    "sha256": "933e9612ac6a0f4dec0b8cc051068b84274f827a4ca448db9b0093a2f18418e7"
+    "sha256": "a9eca8f022e9bbcecdbaeffe7f4453dae9a3de1ef9cfa79fb96712e17f3173ef"
    }
   },
   "robotiq-2f-85-2mm": {
    "bottom-gerber": {
-    "bytes": 29749,
+    "bytes": 29879,
     "name": "surface-18x10-afdfaad369ad-bottom-columns-direct-gerber.zip",
     "path": "files/robotiq-2f-85-2mm/surface-18x10-afdfaad369ad-bottom-columns-direct-gerber.zip",
-    "sha256": "2a15309765332c5c87998aa419e8419a4628aa4e0d7e5ec2c0c8c6e834e79b4d"
+    "sha256": "c071556f559dd30b5764d5d08b42f5b8d856271f7b1ab6dde30e813ca62016de"
    },
    "build_id": "surface-18x10-afdfaad369ad",
    "top-gerber": {
-    "bytes": 35557,
+    "bytes": 35687,
     "name": "surface-18x10-afdfaad369ad-top-rows-direct-gerber.zip",
     "path": "files/robotiq-2f-85-2mm/surface-18x10-afdfaad369ad-top-rows-direct-gerber.zip",
-    "sha256": "f7d857df57834e7be599c4b5c28f7e3f74a3d6d045ef4b0f3095619b20786c71"
+    "sha256": "54509f62a95e508f27de739017c4c0319855b973f29f1f1db80168a5cccf7d95"
    }
   },
   "robotiq-2f-85-3mm": {
    "bottom-gerber": {
-    "bytes": 27682,
+    "bytes": 27810,
     "name": "surface-12x7-bdd4196e6d44-bottom-columns-direct-gerber.zip",
     "path": "files/robotiq-2f-85-3mm/surface-12x7-bdd4196e6d44-bottom-columns-direct-gerber.zip",
-    "sha256": "3032b24a515fa0570d737ce39d222711ee0268b525b4983bc6e76a435904f75e"
+    "sha256": "055fb245db227770cc80564c717548c499fee8d7cb9b8ec63945a911c48e4121"
    },
    "build_id": "surface-12x7-bdd4196e6d44",
    "top-gerber": {
-    "bytes": 31274,
+    "bytes": 31403,
     "name": "surface-12x7-bdd4196e6d44-top-rows-direct-gerber.zip",
     "path": "files/robotiq-2f-85-3mm/surface-12x7-bdd4196e6d44-top-rows-direct-gerber.zip",
-    "sha256": "813e02712abbf16f7882c8ed5233aa5c2a9e140a01cbac425af9b987ac728651"
+    "sha256": "e346758c715765d65509ef4a0f5f78f7711dcb8a9c5f9f3e0507d9977b306bc6"
    }
   },
   "seeed-rebot-1.5mm": {
    "bottom-gerber": {
-    "bytes": 36347,
+    "bytes": 36495,
     "name": "surface-32x20-4453d7d4a0af-bottom-columns-direct-gerber.zip",
     "path": "files/seeed-rebot-1.5mm/surface-32x20-4453d7d4a0af-bottom-columns-direct-gerber.zip",
-    "sha256": "0131ea5f821443f34769e243cfa479b3d2dbb19c78523f3ee98d721c73e5540f"
+    "sha256": "6ab8e07e7e89acce2dc91dd5b38d281d384234bd32172f59be09318dcefcbb56"
    },
    "build_id": "surface-32x20-4453d7d4a0af",
    "top-gerber": {
-    "bytes": 47641,
+    "bytes": 47789,
     "name": "surface-32x20-4453d7d4a0af-top-rows-direct-gerber.zip",
     "path": "files/seeed-rebot-1.5mm/surface-32x20-4453d7d4a0af-top-rows-direct-gerber.zip",
-    "sha256": "1733d0654f5cb969599fd9d438cc1fc1ebae51f79d44d17d781d1673f30629a1"
+    "sha256": "69f5ba13676f600774d64f729817a49a9b2a1a363323c7f1385c66a855a923a0"
    }
   },
   "seeed-rebot-1mm": {
    "bottom-gerber": {
-    "bytes": 35926,
+    "bytes": 36074,
     "name": "surface-32x22-32a24cea3b5a-bottom-columns-direct-gerber.zip",
     "path": "files/seeed-rebot-1mm/surface-32x22-32a24cea3b5a-bottom-columns-direct-gerber.zip",
-    "sha256": "b5c50af699510449aed55babe9d3d46a3d6167d8dcf056798b8e90c0c4cdbbc2"
+    "sha256": "019334872f12087d11f728b0715a90508d793d1d0be1b9918ea89f5fbc6eab7c"
    },
    "build_id": "surface-32x22-32a24cea3b5a",
    "top-gerber": {
-    "bytes": 43792,
+    "bytes": 43940,
     "name": "surface-32x22-32a24cea3b5a-top-rows-direct-gerber.zip",
     "path": "files/seeed-rebot-1mm/surface-32x22-32a24cea3b5a-top-rows-direct-gerber.zip",
-    "sha256": "cf1d410e9befbf55be72b5c3f833db4c593265a0506f2f6347716a0949eb08d0"
+    "sha256": "decac78bd19d6f89862ed0fc7430eb2dff66b687f17030202b70048dba227888"
    }
   },
   "seeed-rebot-2mm": {
    "bottom-gerber": {
-    "bytes": 35638,
+    "bytes": 35786,
     "name": "surface-32x19-2e1186195330-bottom-columns-direct-gerber.zip",
     "path": "files/seeed-rebot-2mm/surface-32x19-2e1186195330-bottom-columns-direct-gerber.zip",
-    "sha256": "64d50fa99fe79a24871943a6df0dc373135ca78b5bd8bb341c30cea0a8edf4a3"
+    "sha256": "6428c33f9f17bf84cbf085be51a1853df7ad4923b761ea4d75095af45337ba38"
    },
    "build_id": "surface-32x19-2e1186195330",
    "top-gerber": {
-    "bytes": 47615,
+    "bytes": 47763,
     "name": "surface-32x19-2e1186195330-top-rows-direct-gerber.zip",
     "path": "files/seeed-rebot-2mm/surface-32x19-2e1186195330-top-rows-direct-gerber.zip",
-    "sha256": "8619e3b8b4be1e29397c051f416d0dd45506d1cb43962c59f7b055819e6aa36a"
+    "sha256": "ed04c5532231ac22891de13425012bfea2d485b45727ee37e14ec82cd63dd059"
    }
   },
   "seeed-rebot-3mm": {
    "bottom-gerber": {
-    "bytes": 30298,
+    "bytes": 30428,
     "name": "surface-21x11-4621a35145a1-bottom-columns-direct-gerber.zip",
     "path": "files/seeed-rebot-3mm/surface-21x11-4621a35145a1-bottom-columns-direct-gerber.zip",
-    "sha256": "242629e8009b01686ceeb8cfe0eb340682395fe8c2398da7fa5b2feb3d1473b1"
+    "sha256": "5fe283d91fdd8cfe99bc6141ec511b05404dca2171c8d7c6b79c12feff368534"
    },
    "build_id": "surface-21x11-4621a35145a1",
    "top-gerber": {
-    "bytes": 38753,
+    "bytes": 38883,
     "name": "surface-21x11-4621a35145a1-top-rows-direct-gerber.zip",
     "path": "files/seeed-rebot-3mm/surface-21x11-4621a35145a1-top-rows-direct-gerber.zip",
-    "sha256": "6754f704e486a58d73a985dfd55b65233018e6946acc9b776001aa4d29518268"
+    "sha256": "2e04915d1775f1a3832a36cdddbd62f9679af8b3aff8e27ec246a8920ece7baf"
    }
   },
   "trossen-widowx-ai-1.5mm": {
    "bottom-gerber": {
-    "bytes": 37735,
+    "bytes": 37883,
     "name": "surface-32x22-78af12034925-bottom-columns-direct-gerber.zip",
     "path": "files/trossen-widowx-ai-1.5mm/surface-32x22-78af12034925-bottom-columns-direct-gerber.zip",
-    "sha256": "2a37600097448f9ccd62f88ed03d975babe3b4cca02e7f7af753b12439ec30fb"
+    "sha256": "d33405ef81753437d44a1499a6471f76a898ac4b445b2e74c56350dcdf5c8db2"
    },
    "build_id": "surface-32x22-78af12034925",
    "top-gerber": {
-    "bytes": 47434,
+    "bytes": 47582,
     "name": "surface-32x22-78af12034925-top-rows-direct-gerber.zip",
     "path": "files/trossen-widowx-ai-1.5mm/surface-32x22-78af12034925-top-rows-direct-gerber.zip",
-    "sha256": "90c17e97b8e3ab1c28f43381bec2dfb0164d5445116af61eb0c2e216d3676e11"
+    "sha256": "1719b229f22449e9a5ead5db8c5b7c87dd61c36f0a9becf7e6f3294cb99a1df2"
    }
   },
   "trossen-widowx-ai-1mm": {
    "bottom-gerber": {
-    "bytes": 37573,
+    "bytes": 37721,
     "name": "surface-32x25-8ac3183a6340-bottom-columns-direct-gerber.zip",
     "path": "files/trossen-widowx-ai-1mm/surface-32x25-8ac3183a6340-bottom-columns-direct-gerber.zip",
-    "sha256": "1802cbb55a5776c967c6c5714b28ef2bc87a3307e8fe25e5139a3589291102a3"
+    "sha256": "25b5bf9a65859ffb218c9fcbd9a9b53e5e6c21b5e4ec02cb0ba80382db4762f6"
    },
    "build_id": "surface-32x25-8ac3183a6340",
    "top-gerber": {
-    "bytes": 44068,
+    "bytes": 44216,
     "name": "surface-32x25-8ac3183a6340-top-rows-direct-gerber.zip",
     "path": "files/trossen-widowx-ai-1mm/surface-32x25-8ac3183a6340-top-rows-direct-gerber.zip",
-    "sha256": "98c4fc9169486801b79e3772a19d94cd3e9fe92d7dd018e397f99c46bd964ca2"
+    "sha256": "ff5afcb076f32b1536000d417d9b5103a6a0d2f495ca8eb39904b6b746b523a4"
    }
   },
   "trossen-widowx-ai-2mm": {
    "bottom-gerber": {
-    "bytes": 33725,
+    "bytes": 33855,
     "name": "surface-24x16-6243e8cd5f1a-bottom-columns-direct-gerber.zip",
     "path": "files/trossen-widowx-ai-2mm/surface-24x16-6243e8cd5f1a-bottom-columns-direct-gerber.zip",
-    "sha256": "b164e558e9a2de1dc3df059b4a7012371ca43917c60f97c152f139153b28ca65"
+    "sha256": "016ea07c76fa0e0b8a5d6a9011ca3433b3ed456f0b29a71cdcb9edc26f14c625"
    },
    "build_id": "surface-24x16-6243e8cd5f1a",
    "top-gerber": {
-    "bytes": 41138,
+    "bytes": 41268,
     "name": "surface-24x16-6243e8cd5f1a-top-rows-direct-gerber.zip",
     "path": "files/trossen-widowx-ai-2mm/surface-24x16-6243e8cd5f1a-top-rows-direct-gerber.zip",
-    "sha256": "715ef28f261ffffaa605b6e46ddff7e56998cdc3a99951164e152a0a3f7d8271"
+    "sha256": "d64cbea76be25521fac5a75c2cd7b96913fe0e1544613f790b7cd0f6489b4129"
    }
   },
   "trossen-widowx-ai-3mm": {
    "bottom-gerber": {
-    "bytes": 30456,
+    "bytes": 30586,
     "name": "surface-16x11-dafab6b1695b-bottom-columns-direct-gerber.zip",
     "path": "files/trossen-widowx-ai-3mm/surface-16x11-dafab6b1695b-bottom-columns-direct-gerber.zip",
-    "sha256": "d8411c7a0b8830b72b604ee6420e3804812625ac043c26a78662fe82a43cdd23"
+    "sha256": "b17601e457825c4aec544cdfc604e5eb3a3f94d88efb11aaa907329c43f4af6b"
    },
    "build_id": "surface-16x11-dafab6b1695b",
    "top-gerber": {
-    "bytes": 34689,
+    "bytes": 34819,
     "name": "surface-16x11-dafab6b1695b-top-rows-direct-gerber.zip",
     "path": "files/trossen-widowx-ai-3mm/surface-16x11-dafab6b1695b-top-rows-direct-gerber.zip",
-    "sha256": "8b986efb54a1b31ec5380a890858c5aee8b616830b11af50c99158064ec80119"
+    "sha256": "4cdb3211309f949d1c95a061bea8e57ccecabb915b34021b076e55349f60fbd5"
    }
   },
   "ufactory-xarm-1.5mm": {
    "bottom-gerber": {
-    "bytes": 35681,
+    "bytes": 35829,
     "name": "surface-24x19-7ab4370c0659-bottom-columns-direct-gerber.zip",
     "path": "files/ufactory-xarm-1.5mm/surface-24x19-7ab4370c0659-bottom-columns-direct-gerber.zip",
-    "sha256": "7b161486d97f95566fd4f072199da1a9979ad8ecc92da0b9bde18f54632a5023"
+    "sha256": "63a43ef3960ec96082bce96cc13053a25b9ce187f8e869c253552e20085f039a"
    },
    "build_id": "surface-24x19-7ab4370c0659",
    "top-gerber": {
-    "bytes": 39954,
+    "bytes": 40102,
     "name": "surface-24x19-7ab4370c0659-top-rows-direct-gerber.zip",
     "path": "files/ufactory-xarm-1.5mm/surface-24x19-7ab4370c0659-top-rows-direct-gerber.zip",
-    "sha256": "729d7baff8cc8def4f8b621d0be7c3901c11f1c48b5aa20e58a4d2c66a05dc49"
+    "sha256": "92998db5a27930d07e2a2f33eaa60b2798ba245f58cfffd7aa3e2289e4f589e6"
    }
   },
   "ufactory-xarm-1mm": {
    "bottom-gerber": {
-    "bytes": 38021,
+    "bytes": 38169,
     "name": "surface-32x28-81014a8d19e2-bottom-columns-direct-gerber.zip",
     "path": "files/ufactory-xarm-1mm/surface-32x28-81014a8d19e2-bottom-columns-direct-gerber.zip",
-    "sha256": "269eb7ef9f8ba2d384a23fb61f1603ffaf52ab0b778e841c6e93c60b68c55c80"
+    "sha256": "be88ca317a20790de0b8a975d9e41e4998349696fcfed7f0e6c44213098eb8b5"
    },
    "build_id": "surface-32x28-81014a8d19e2",
    "top-gerber": {
-    "bytes": 41547,
+    "bytes": 41695,
     "name": "surface-32x28-81014a8d19e2-top-rows-direct-gerber.zip",
     "path": "files/ufactory-xarm-1mm/surface-32x28-81014a8d19e2-top-rows-direct-gerber.zip",
-    "sha256": "697f15f594ca13bf6337291c9f14be2808771b9cd7d3877fb88955efa5b5c043"
+    "sha256": "a0e4e2fd9fd2a94a030a62c8be991f1fb52c27f8f1f4184c1ceea2fae52cf459"
    }
   },
   "ufactory-xarm-2mm": {
    "bottom-gerber": {
-    "bytes": 32066,
+    "bytes": 32196,
     "name": "surface-18x14-1517ea0947c8-bottom-columns-direct-gerber.zip",
     "path": "files/ufactory-xarm-2mm/surface-18x14-1517ea0947c8-bottom-columns-direct-gerber.zip",
-    "sha256": "819eaf7f11605f54ac356ea219c97e9a2fb5a7f212e937efc05722735948202f"
+    "sha256": "018b35a6d861160645e90808c82545611e8a58365dba63ce10debdfc588c21ed"
    },
    "build_id": "surface-18x14-1517ea0947c8",
    "top-gerber": {
-    "bytes": 35250,
+    "bytes": 35380,
     "name": "surface-18x14-1517ea0947c8-top-rows-direct-gerber.zip",
     "path": "files/ufactory-xarm-2mm/surface-18x14-1517ea0947c8-top-rows-direct-gerber.zip",
-    "sha256": "ae95b7912a85c950e884c3f9f741931889d87bef255048993cf1567eefe76227"
+    "sha256": "a7115209a4779156991a30faecdebd47347a7296a139c0fabe37b9b9db8c63ba"
    }
   },
   "ufactory-xarm-3mm": {
    "bottom-gerber": {
-    "bytes": 28688,
+    "bytes": 28816,
     "name": "surface-12x9-784fff602005-bottom-columns-direct-gerber.zip",
     "path": "files/ufactory-xarm-3mm/surface-12x9-784fff602005-bottom-columns-direct-gerber.zip",
-    "sha256": "81275741268891f31369647cfd208a5da994e9da4a6f4f418a433a6f4a17a1d6"
+    "sha256": "b1cf4e52292e1d6f119d88ffb5385aef4ed40e414d7daab08434353e9dde5259"
    },
    "build_id": "surface-12x9-784fff602005",
    "top-gerber": {
-    "bytes": 30934,
+    "bytes": 31063,
     "name": "surface-12x9-784fff602005-top-rows-direct-gerber.zip",
     "path": "files/ufactory-xarm-3mm/surface-12x9-784fff602005-top-rows-direct-gerber.zip",
-    "sha256": "da328378d895332fd6815a3c3a082a4957d9d71a3c3d369cf9f381856a0793a8"
+    "sha256": "82e058567742bef2f99fda8fab2f34d89f09f6bfae5858aa7104129617d6f9d2"
    }
   },
   "umi-concave-tip13.8-2mm": {
    "bottom-gerber": {
-    "bytes": 30321,
+    "bytes": 30451,
     "name": "surface-32x11-bfb94d585709-bottom-columns-direct-gerber.zip",
     "path": "files/umi-concave-tip13.8-2mm/surface-32x11-bfb94d585709-bottom-columns-direct-gerber.zip",
-    "sha256": "9b1346f4710ef64d52b6099640afaf82c04435578928b84a37849449dab603ef"
+    "sha256": "2a76b511d269e9d28745ca64af1fc0254d7d4cbc744527fa0a5bbdba80ab968e"
    },
    "build_id": "surface-32x11-bfb94d585709",
    "top-gerber": {
-    "bytes": 46213,
+    "bytes": 46343,
     "name": "surface-32x11-bfb94d585709-top-rows-direct-gerber.zip",
     "path": "files/umi-concave-tip13.8-2mm/surface-32x11-bfb94d585709-top-rows-direct-gerber.zip",
-    "sha256": "fdc07f2b5d733cc817213464560b8d10427871ee321ad1b7f9b41a0b01baf10f"
+    "sha256": "5ecbbe22c07fdf995a406dce5bec6fd7f0e8120d4ce8d12df1481c7c6bd4e7d6"
    }
   },
   "umi-concave-tip17.8-2mm": {
    "bottom-gerber": {
-    "bytes": 30336,
+    "bytes": 30466,
     "name": "surface-32x11-f20b3f659cff-bottom-columns-direct-gerber.zip",
     "path": "files/umi-concave-tip17.8-2mm/surface-32x11-f20b3f659cff-bottom-columns-direct-gerber.zip",
-    "sha256": "0fccf3b780011ada3f3a32db146b2d47f15cbd83c9e0b41b93dca9667c2e70c3"
+    "sha256": "0eb76203209b714efab81e7d2b1b8be993b7ec060ce2476e98db6f1d7376fca6"
    },
    "build_id": "surface-32x11-f20b3f659cff",
    "top-gerber": {
-    "bytes": 46827,
+    "bytes": 46957,
     "name": "surface-32x11-f20b3f659cff-top-rows-direct-gerber.zip",
     "path": "files/umi-concave-tip17.8-2mm/surface-32x11-f20b3f659cff-top-rows-direct-gerber.zip",
-    "sha256": "0c3899ea3d2a75ecd484ddad05d6b8cb91565998fb057c18919acb9797a6de24"
+    "sha256": "bb7c0828aa6f35954c80d0c9d3d58592f3773724d0e0150d18a3b2638c2b80e1"
    }
   },
   "umi-concave-tip21.8-2mm": {
    "bottom-gerber": {
-    "bytes": 30311,
+    "bytes": 30441,
     "name": "surface-32x11-62d7fb2ed676-bottom-columns-direct-gerber.zip",
     "path": "files/umi-concave-tip21.8-2mm/surface-32x11-62d7fb2ed676-bottom-columns-direct-gerber.zip",
-    "sha256": "5fbd83d8fc16e743addd72631c7fad1b18ac1e8dd34c4d2bc233df78ef82f720"
+    "sha256": "5b3162f40dedd7fd67ea2104190b1684a39891bf1b152139d0380d75bcad9bc6"
    },
    "build_id": "surface-32x11-62d7fb2ed676",
    "top-gerber": {
-    "bytes": 46031,
+    "bytes": 46161,
     "name": "surface-32x11-62d7fb2ed676-top-rows-direct-gerber.zip",
     "path": "files/umi-concave-tip21.8-2mm/surface-32x11-62d7fb2ed676-top-rows-direct-gerber.zip",
-    "sha256": "533a8db6ec9f3a0a8cd81757fc39382f55041b0d6a543c0a4fc773455bb09b97"
+    "sha256": "638c80aa1554fb88d954f8b58fc04a00c15c73174ee55cc6b3b6dc92b55c193e"
    }
   },
   "umi-concave-tip5.8-2mm": {
    "bottom-gerber": {
-    "bytes": 29012,
+    "bytes": 29140,
     "name": "surface-32x9-30f809793c76-bottom-columns-direct-gerber.zip",
     "path": "files/umi-concave-tip5.8-2mm/surface-32x9-30f809793c76-bottom-columns-direct-gerber.zip",
-    "sha256": "ff858ded301bab0a5c175faab94ae97dd76e69f1b9554461817026e1445db65a"
+    "sha256": "7ae633454b5b2a09b6923511bf3e38c3dc6a3d76d75cd8743df8e2b83614cf30"
    },
    "build_id": "surface-32x9-30f809793c76",
    "top-gerber": {
-    "bytes": 46919,
+    "bytes": 47048,
     "name": "surface-32x9-30f809793c76-top-rows-direct-gerber.zip",
     "path": "files/umi-concave-tip5.8-2mm/surface-32x9-30f809793c76-top-rows-direct-gerber.zip",
-    "sha256": "5fe4b8406bba33a6f833052ea3cf871873d12d8251ced09ece909b6675a1bce4"
+    "sha256": "4ba7fe0a598f9894e08f9d0d485b601abb33473ea13090ff132f1f2233e21068"
    }
   },
   "umi-concave-tip9.8-2mm": {
    "bottom-gerber": {
-    "bytes": 28992,
+    "bytes": 29120,
     "name": "surface-32x9-ea37529f0b44-bottom-columns-direct-gerber.zip",
     "path": "files/umi-concave-tip9.8-2mm/surface-32x9-ea37529f0b44-bottom-columns-direct-gerber.zip",
-    "sha256": "13d220804f72450f8a5fd556095f84b588edcef33c7ddc33eee34dc79b6c4cc1"
+    "sha256": "831295ddf9c467520f8d132f6943f138fb22c544077a10c8eff3641615b97f4f"
    },
    "build_id": "surface-32x9-ea37529f0b44",
    "top-gerber": {
-    "bytes": 46963,
+    "bytes": 47092,
     "name": "surface-32x9-ea37529f0b44-top-rows-direct-gerber.zip",
     "path": "files/umi-concave-tip9.8-2mm/surface-32x9-ea37529f0b44-top-rows-direct-gerber.zip",
-    "sha256": "5c8cbb80c38dfbcf9f1aedd0c8dfcd85a7e89e68ba817fe5521560e443c4ade0"
+    "sha256": "00c62f0ee99de479e561df960cc91370cd7391af4d3faaf3cb804e14e953c44c"
    }
   },
   "umi-convex-tip13.8-2mm": {
    "bottom-gerber": {
-    "bytes": 31037,
+    "bytes": 31167,
     "name": "surface-32x12-568f1bcff1cc-bottom-columns-direct-gerber.zip",
     "path": "files/umi-convex-tip13.8-2mm/surface-32x12-568f1bcff1cc-bottom-columns-direct-gerber.zip",
-    "sha256": "a2f210cdaa8347e0556e688543f21bb0b2fdb2dc7dc11b65c1a916c6e23fc810"
+    "sha256": "95a3a453f5f2a2a3431fb1e79a9e85fe5c21aa87aaecbec9e0f25eb2e36de151"
    },
    "build_id": "surface-32x12-568f1bcff1cc",
    "top-gerber": {
-    "bytes": 46848,
+    "bytes": 46978,
     "name": "surface-32x12-568f1bcff1cc-top-rows-direct-gerber.zip",
     "path": "files/umi-convex-tip13.8-2mm/surface-32x12-568f1bcff1cc-top-rows-direct-gerber.zip",
-    "sha256": "ffebce14e43706d5fe805d738d5269259e4a34e21ab670d83dc9645dfcff7bee"
+    "sha256": "17c578c140b064237201014ca6b90e4761381af0b33057e25181997c1e4fb21c"
    }
   },
   "umi-convex-tip17.8-2mm": {
    "bottom-gerber": {
-    "bytes": 31039,
+    "bytes": 31169,
     "name": "surface-32x12-a4e852337e7a-bottom-columns-direct-gerber.zip",
     "path": "files/umi-convex-tip17.8-2mm/surface-32x12-a4e852337e7a-bottom-columns-direct-gerber.zip",
-    "sha256": "fb7a1774a6f6314edad7538b556b1739a51130810a200a9693e26fe8680c5d78"
+    "sha256": "4b1f0a140d3bfa53155fe61cc3b666c99de769c111851df12719a8ea339d6ce8"
    },
    "build_id": "surface-32x12-a4e852337e7a",
    "top-gerber": {
-    "bytes": 46570,
+    "bytes": 46700,
     "name": "surface-32x12-a4e852337e7a-top-rows-direct-gerber.zip",
     "path": "files/umi-convex-tip17.8-2mm/surface-32x12-a4e852337e7a-top-rows-direct-gerber.zip",
-    "sha256": "2cce4c832590edfd14fd5aa83bb50b7ad4ddb3d0cb0b74a23d19c80c07b93b1b"
+    "sha256": "774f6b441be2da2412efc249f6e3146fc222feedb8182d1b251e0bc2dec18805"
    }
   },
   "umi-convex-tip21.8-2mm": {
    "bottom-gerber": {
-    "bytes": 31023,
+    "bytes": 31153,
     "name": "surface-32x12-a2448259d9c3-bottom-columns-direct-gerber.zip",
     "path": "files/umi-convex-tip21.8-2mm/surface-32x12-a2448259d9c3-bottom-columns-direct-gerber.zip",
-    "sha256": "03173811c7621df0e9a944c657566511c5280baf087b7e8b3885ff5a2295dd8e"
+    "sha256": "309d1711c680b19b34b36b2631ef3b7fecc24abdfa2ba2efc382f1d7bab70deb"
    },
    "build_id": "surface-32x12-a2448259d9c3",
    "top-gerber": {
-    "bytes": 46214,
+    "bytes": 46344,
     "name": "surface-32x12-a2448259d9c3-top-rows-direct-gerber.zip",
     "path": "files/umi-convex-tip21.8-2mm/surface-32x12-a2448259d9c3-top-rows-direct-gerber.zip",
-    "sha256": "d2da51bd9d5904ec142bb72645073e5e8bb8f549d62cd43a0c68ba47241bc767"
+    "sha256": "a5609b5c0af0c8f40c5b146f7e9630103f3219e8e7198ecab5c3961a73184e34"
    }
   },
   "umi-convex-tip5.8-2mm": {
    "bottom-gerber": {
-    "bytes": 30346,
+    "bytes": 30476,
     "name": "surface-32x11-e1778282dbcd-bottom-columns-direct-gerber.zip",
     "path": "files/umi-convex-tip5.8-2mm/surface-32x11-e1778282dbcd-bottom-columns-direct-gerber.zip",
-    "sha256": "e8698b9a2e9bd548eda098165b1197c37901aca86c35524d3b9b725c5964d378"
+    "sha256": "97bff7d982c61cd07f384bbf642eb31ca81df25f0888922aa4583a892576128b"
    },
    "build_id": "surface-32x11-e1778282dbcd",
    "top-gerber": {
-    "bytes": 47102,
+    "bytes": 47232,
     "name": "surface-32x11-e1778282dbcd-top-rows-direct-gerber.zip",
     "path": "files/umi-convex-tip5.8-2mm/surface-32x11-e1778282dbcd-top-rows-direct-gerber.zip",
-    "sha256": "df4dee609f0b459cf529d7c90bea018a48231936748ed560806bb804e69b2254"
+    "sha256": "7ccc2f67fe0412a87840f6e49087a156d6e613c825e759c83daf65437c808301"
    }
   },
   "umi-convex-tip9.8-2mm": {
    "bottom-gerber": {
-    "bytes": 31111,
+    "bytes": 31241,
     "name": "surface-32x12-7aea1fdee23c-bottom-columns-direct-gerber.zip",
     "path": "files/umi-convex-tip9.8-2mm/surface-32x12-7aea1fdee23c-bottom-columns-direct-gerber.zip",
-    "sha256": "329a0c11c11ec758f45fd5c983412da852269186bd6cc017155fc466569af545"
+    "sha256": "607f4278f5ab649ab2295e0ddc0edfefa9fb99e689f4530a657061842b326c37"
    },
    "build_id": "surface-32x12-7aea1fdee23c",
    "top-gerber": {
-    "bytes": 47304,
+    "bytes": 47434,
     "name": "surface-32x12-7aea1fdee23c-top-rows-direct-gerber.zip",
     "path": "files/umi-convex-tip9.8-2mm/surface-32x12-7aea1fdee23c-top-rows-direct-gerber.zip",
-    "sha256": "7317f7effeaf2360c2060fc31e16bf696ad57ca8cd32a2522f1d5332edadcf67"
+    "sha256": "5a5d4e01d62fafd71ff1408fc3e84e1f363c8439ef09d3328c020bae3ceb554d"
    }
   },
   "umi-finray-1.5mm": {
    "bottom-gerber": {
-    "bytes": 34073,
+    "bytes": 34221,
     "name": "surface-32x17-23d2f6c5a920-bottom-columns-direct-gerber.zip",
     "path": "files/umi-finray-1.5mm/surface-32x17-23d2f6c5a920-bottom-columns-direct-gerber.zip",
-    "sha256": "91b1407e88f1d01ce18eec60b306a845e6ffbe016bbab11f397fd2cab94adfb2"
+    "sha256": "9606c601cdebda43aac6c5f685dbaff24ca32feeccae0ac11dc30414389931c6"
    },
    "build_id": "surface-32x17-23d2f6c5a920",
    "top-gerber": {
-    "bytes": 45589,
+    "bytes": 45737,
     "name": "surface-32x17-23d2f6c5a920-top-rows-direct-gerber.zip",
     "path": "files/umi-finray-1.5mm/surface-32x17-23d2f6c5a920-top-rows-direct-gerber.zip",
-    "sha256": "e45e7295554b41a8653ee85665ac6f6be008da1ed0f282c992881385380d56eb"
+    "sha256": "2664a6b967da8997ecf9aa7e222fe34ed6e06fa4455e2fa2fa0085cb5efeabcd"
    }
   },
   "umi-finray-1mm": {
    "bottom-gerber": {
-    "bytes": 36656,
+    "bytes": 36804,
     "name": "surface-32x25-3b48a66c2948-bottom-columns-direct-gerber.zip",
     "path": "files/umi-finray-1mm/surface-32x25-3b48a66c2948-bottom-columns-direct-gerber.zip",
-    "sha256": "b27b57622d917587b4a52c13fc4094439799afe8ccd877cc81b7ed5b12ab02fa"
+    "sha256": "7761f1a4c98c819b8a1d2802711195a596de7a9401800d931c66182ad4288c42"
    },
    "build_id": "surface-32x25-3b48a66c2948",
    "top-gerber": {
-    "bytes": 41921,
+    "bytes": 42069,
     "name": "surface-32x25-3b48a66c2948-top-rows-direct-gerber.zip",
     "path": "files/umi-finray-1mm/surface-32x25-3b48a66c2948-top-rows-direct-gerber.zip",
-    "sha256": "3572cf13fa9bc6b70d35b59cb51cc8567321cfb69605e2a81719dd443a8fc27a"
+    "sha256": "396588b0ab45e28e19c395a56782ca0a76793215da5d891968a656453a8f73e4"
    }
   },
   "umi-finray-2mm": {
    "bottom-gerber": {
-    "bytes": 30787,
+    "bytes": 30917,
     "name": "surface-32x12-3713abf9ee10-bottom-columns-direct-gerber.zip",
     "path": "files/umi-finray-2mm/surface-32x12-3713abf9ee10-bottom-columns-direct-gerber.zip",
-    "sha256": "3a2101804e89618258ba5a8ef890f8b84128b0e757a079884813eadb268d2db3"
+    "sha256": "7202bd99fb87e9fd16806137f3615fe112233ed9ff92610f7fde8902416cb44d"
    },
    "build_id": "surface-32x12-3713abf9ee10",
    "top-gerber": {
-    "bytes": 45477,
+    "bytes": 45607,
     "name": "surface-32x12-3713abf9ee10-top-rows-direct-gerber.zip",
     "path": "files/umi-finray-2mm/surface-32x12-3713abf9ee10-top-rows-direct-gerber.zip",
-    "sha256": "211bc917fd602c449733b1339f171853502b16133c098194a65115f3cf4edcaa"
+    "sha256": "21221155ef7323f711964ee3388c94925f41b442cb55f0e81367b0f9af712fad"
    }
   },
   "umi-finray-3mm": {
    "bottom-gerber": {
-    "bytes": 28102,
+    "bytes": 28230,
     "name": "surface-21x8-4548f2e02ef6-bottom-columns-direct-gerber.zip",
     "path": "files/umi-finray-3mm/surface-21x8-4548f2e02ef6-bottom-columns-direct-gerber.zip",
-    "sha256": "60698432d76bd55feb3d1fe3414dec83111701302e88ed07c84a1f51875b4767"
+    "sha256": "726a7567fbe4c20c4e941192987bbded4fe1e44c476d2dab27b4d60354fd039e"
    },
    "build_id": "surface-21x8-4548f2e02ef6",
    "top-gerber": {
-    "bytes": 37503,
+    "bytes": 37632,
     "name": "surface-21x8-4548f2e02ef6-top-rows-direct-gerber.zip",
     "path": "files/umi-finray-3mm/surface-21x8-4548f2e02ef6-top-rows-direct-gerber.zip",
-    "sha256": "ed5da26d5c03e521bae4f1b90098e732042f4c89684ad40b87c4524c3708f337"
+    "sha256": "814d7d32c52b27e20899aa01e45ab15abbe32dcde265a8c0498410f57403c3e6"
    }
   },
   "umi-pointed-tip2-2mm": {
    "bottom-gerber": {
-    "bytes": 31165,
+    "bytes": 31295,
     "name": "surface-32x12-225658b2334b-bottom-columns-direct-gerber.zip",
     "path": "files/umi-pointed-tip2-2mm/surface-32x12-225658b2334b-bottom-columns-direct-gerber.zip",
-    "sha256": "4974335c34818a692bacc63db982d6c926a300d4cdb070bef7383098204e8156"
+    "sha256": "0b30b8436d20bec03e1b7c5c6417e53ee8e382a1f2763a2873dd3414c543cf6c"
    },
    "build_id": "surface-32x12-225658b2334b",
    "top-gerber": {
-    "bytes": 47115,
+    "bytes": 47245,
     "name": "surface-32x12-225658b2334b-top-rows-direct-gerber.zip",
     "path": "files/umi-pointed-tip2-2mm/surface-32x12-225658b2334b-top-rows-direct-gerber.zip",
-    "sha256": "ef27d38fcbfc9f52059762a11910219632399cf041404d907c6d5a07ef4ba107"
+    "sha256": "dbed140e8ad5bfcb3b8c1f9a161e1d30cd3b191103155f5fab52b66c4d792f42"
    }
   },
   "umi-short-convex-tip13.8-2mm": {
    "bottom-gerber": {
-    "bytes": 31190,
+    "bytes": 31320,
     "name": "surface-32x12-2d739fe25b69-bottom-columns-direct-gerber.zip",
     "path": "files/umi-short-convex-tip13.8-2mm/surface-32x12-2d739fe25b69-bottom-columns-direct-gerber.zip",
-    "sha256": "1a5acb7a8e4571cf6a77782c40cc4c43073d9b9dec1a69803918d4a9712b9a2f"
+    "sha256": "a8735632b0e70ea3a6c29a4f6e8ee4990e3c4bd640997f8fad08c66f835afc78"
    },
    "build_id": "surface-32x12-2d739fe25b69",
    "top-gerber": {
-    "bytes": 46525,
+    "bytes": 46655,
     "name": "surface-32x12-2d739fe25b69-top-rows-direct-gerber.zip",
     "path": "files/umi-short-convex-tip13.8-2mm/surface-32x12-2d739fe25b69-top-rows-direct-gerber.zip",
-    "sha256": "b0d4e418a789a88fbadaceb2627a6e01131fe9ffffdd3aa6fda39131cf60b3ce"
+    "sha256": "4d9f276c437946591e3b3970d6d31a4216bb33c9707ac3f1cf9d8e11acf52d36"
    }
   },
   "umi-short-convex-tip17.8-2mm": {
    "bottom-gerber": {
-    "bytes": 31117,
+    "bytes": 31247,
     "name": "surface-32x12-94ed1318b98d-bottom-columns-direct-gerber.zip",
     "path": "files/umi-short-convex-tip17.8-2mm/surface-32x12-94ed1318b98d-bottom-columns-direct-gerber.zip",
-    "sha256": "40c6ae6494271071ace87c9b9fac9d46c85477505a76f524d8d3a3327078e59e"
+    "sha256": "d8eb248cd08f47fed9022a2692b49e133547b2742410144d4ddacb3e1ff9bf82"
    },
    "build_id": "surface-32x12-94ed1318b98d",
    "top-gerber": {
-    "bytes": 46263,
+    "bytes": 46393,
     "name": "surface-32x12-94ed1318b98d-top-rows-direct-gerber.zip",
     "path": "files/umi-short-convex-tip17.8-2mm/surface-32x12-94ed1318b98d-top-rows-direct-gerber.zip",
-    "sha256": "fef9f3096b184c182ceaa1d294bbaf6625834adb9f25376415fcd18972308973"
+    "sha256": "72b08984c8c786c54533c3b88dce1bb3e8cb7f65c4a5f5254ebe3e1e0b81458e"
    }
   },
   "umi-short-convex-tip21.8-2mm": {
    "bottom-gerber": {
-    "bytes": 31026,
+    "bytes": 31156,
     "name": "surface-32x12-342fbab32928-bottom-columns-direct-gerber.zip",
     "path": "files/umi-short-convex-tip21.8-2mm/surface-32x12-342fbab32928-bottom-columns-direct-gerber.zip",
-    "sha256": "0beca8e18d3b56360fddbe98ea29664d637482d02821ba4f32ebfbcba997776b"
+    "sha256": "5603b104989edd476bbc3129cf04a565054e10b00cba9df69a0e180962c89ffe"
    },
    "build_id": "surface-32x12-342fbab32928",
    "top-gerber": {
-    "bytes": 45958,
+    "bytes": 46088,
     "name": "surface-32x12-342fbab32928-top-rows-direct-gerber.zip",
     "path": "files/umi-short-convex-tip21.8-2mm/surface-32x12-342fbab32928-top-rows-direct-gerber.zip",
-    "sha256": "4c0ddd95ac79606028a28e1328cf3771cef7152b7870858bb5bc8c016a985ffd"
+    "sha256": "a76110671c5f5f92e332713134f1de98c46a89351eaf32845a08e0796a707f70"
    }
   },
   "umi-short-convex-tip5.8-2mm": {
    "bottom-gerber": {
-    "bytes": 31263,
+    "bytes": 31393,
     "name": "surface-32x12-c9006c20cab8-bottom-columns-direct-gerber.zip",
     "path": "files/umi-short-convex-tip5.8-2mm/surface-32x12-c9006c20cab8-bottom-columns-direct-gerber.zip",
-    "sha256": "6afbbca0977ea1b0818c8a50fcc6b85e8a8d623e3adf2218f8f3df18c1f17890"
+    "sha256": "64792d3156c7a44d085f6133ba7e7718723a4daf7993916181f98cb7eda79657"
    },
    "build_id": "surface-32x12-c9006c20cab8",
    "top-gerber": {
-    "bytes": 46745,
+    "bytes": 46875,
     "name": "surface-32x12-c9006c20cab8-top-rows-direct-gerber.zip",
     "path": "files/umi-short-convex-tip5.8-2mm/surface-32x12-c9006c20cab8-top-rows-direct-gerber.zip",
-    "sha256": "d73685af90fd8d7d05380e461cdcbde81658bc615cf04af5ffb84517e431f380"
+    "sha256": "56df86aa45ed6c7fbc0abac9faea9e2220bb676e85be228e9a354febefea49bb"
    }
   },
   "umi-short-convex-tip9.8-2mm": {
    "bottom-gerber": {
-    "bytes": 31193,
+    "bytes": 31323,
     "name": "surface-32x12-104ecbf19cc9-bottom-columns-direct-gerber.zip",
     "path": "files/umi-short-convex-tip9.8-2mm/surface-32x12-104ecbf19cc9-bottom-columns-direct-gerber.zip",
-    "sha256": "76e50dc283ee71bb86441894fa3db0690af700dc9fa52caf212808320cdac1b9"
+    "sha256": "f26bb2f9e17988510ab2a2dcb3092b0e0f1c579f8b8f1c49d6f9a0a5959bf1a7"
    },
    "build_id": "surface-32x12-104ecbf19cc9",
    "top-gerber": {
-    "bytes": 46644,
+    "bytes": 46774,
     "name": "surface-32x12-104ecbf19cc9-top-rows-direct-gerber.zip",
     "path": "files/umi-short-convex-tip9.8-2mm/surface-32x12-104ecbf19cc9-top-rows-direct-gerber.zip",
-    "sha256": "ec0abf2a566acc6d547a3bd309a2e82d6dd5f18d506b7d87fef1318d516d8c5f"
+    "sha256": "b1a839eba6d379a56a7db7b1f325a0fcaf6660d6d61640b22380515254df372a"
    }
   },
   "umi-short-trap-tip13.8-2mm": {
    "bottom-gerber": {
-    "bytes": 31070,
+    "bytes": 31200,
     "name": "surface-32x12-9293aa782072-bottom-columns-direct-gerber.zip",
     "path": "files/umi-short-trap-tip13.8-2mm/surface-32x12-9293aa782072-bottom-columns-direct-gerber.zip",
-    "sha256": "91e94fb1d1aa22b8a443ea10b541c2eb41f642b2f1c9832d25dc222ced156de9"
+    "sha256": "5fb8d1e834a31ae0b674ac85b2b531565f4b63470383dd3d3a8bafd2d03e6c51"
    },
    "build_id": "surface-32x12-9293aa782072",
    "top-gerber": {
-    "bytes": 46706,
+    "bytes": 46836,
     "name": "surface-32x12-9293aa782072-top-rows-direct-gerber.zip",
     "path": "files/umi-short-trap-tip13.8-2mm/surface-32x12-9293aa782072-top-rows-direct-gerber.zip",
-    "sha256": "763fdbc640f168fc678c612d91f66da891dea85348cb526faa26c0b3ff7e573c"
+    "sha256": "2922aaafcafb7596fa335b9acac9632790db05565463efbb55d9c4ccd2f67fd3"
    }
   },
   "umi-short-trap-tip17.8-2mm": {
    "bottom-gerber": {
-    "bytes": 31074,
+    "bytes": 31204,
     "name": "surface-32x12-cdebb8ebe8e3-bottom-columns-direct-gerber.zip",
     "path": "files/umi-short-trap-tip17.8-2mm/surface-32x12-cdebb8ebe8e3-bottom-columns-direct-gerber.zip",
-    "sha256": "3e74d11dd5f5203914116e938758dace99efc2b7ec3fedd04c1cb5265b1a330c"
+    "sha256": "f1395a75b728070b947863bf6e1e7d99c4319cbd109c8215e3b9c11decb1d4df"
    },
    "build_id": "surface-32x12-cdebb8ebe8e3",
    "top-gerber": {
-    "bytes": 46494,
+    "bytes": 46624,
     "name": "surface-32x12-cdebb8ebe8e3-top-rows-direct-gerber.zip",
     "path": "files/umi-short-trap-tip17.8-2mm/surface-32x12-cdebb8ebe8e3-top-rows-direct-gerber.zip",
-    "sha256": "28a87aeffd6e5675e331022f6314019b5dca872268af282a34b1a99fb4bdcce2"
+    "sha256": "dfe464168d680fc5dc66534921bde46c540756e55c47580238e23c5ed6be6a92"
    }
   },
   "umi-short-trap-tip21.8-2mm": {
    "bottom-gerber": {
-    "bytes": 31023,
+    "bytes": 31153,
     "name": "surface-32x12-a813c264bd0f-bottom-columns-direct-gerber.zip",
     "path": "files/umi-short-trap-tip21.8-2mm/surface-32x12-a813c264bd0f-bottom-columns-direct-gerber.zip",
-    "sha256": "d3ca2826201c23065d9863c0623e31db0521d40533fa8c40725c8ade96f0a5d9"
+    "sha256": "0d93109407f427a027f70027b7897e04b2692f74186906e4761b57acaacc3bb1"
    },
    "build_id": "surface-32x12-a813c264bd0f",
    "top-gerber": {
-    "bytes": 46189,
+    "bytes": 46319,
     "name": "surface-32x12-a813c264bd0f-top-rows-direct-gerber.zip",
     "path": "files/umi-short-trap-tip21.8-2mm/surface-32x12-a813c264bd0f-top-rows-direct-gerber.zip",
-    "sha256": "9cb5cab0d1e28e5b322688cb9d3074dc8a352ebb75693857f96f8210e7728015"
+    "sha256": "36a64f9e86022302bc50ca9160b50ab71a06b33da51fed4205ebd86fb658b438"
    }
   },
   "umi-short-trap-tip5.8-2mm": {
    "bottom-gerber": {
-    "bytes": 31190,
+    "bytes": 31320,
     "name": "surface-32x12-b6c8e235bf0a-bottom-columns-direct-gerber.zip",
     "path": "files/umi-short-trap-tip5.8-2mm/surface-32x12-b6c8e235bf0a-bottom-columns-direct-gerber.zip",
-    "sha256": "a847b7e02899507d320f2e053dae3988e1678e302b213cc0b429c586554acc58"
+    "sha256": "71d238b67d921e8423434bbb4656a8a2e8e8c3eab8b44e715179971f02d7ab44"
    },
    "build_id": "surface-32x12-b6c8e235bf0a",
    "top-gerber": {
-    "bytes": 46866,
+    "bytes": 46996,
     "name": "surface-32x12-b6c8e235bf0a-top-rows-direct-gerber.zip",
     "path": "files/umi-short-trap-tip5.8-2mm/surface-32x12-b6c8e235bf0a-top-rows-direct-gerber.zip",
-    "sha256": "3b12427ec8a104651e2ea567e6b84aa4ae1bf210ccbc2bff84bcdcb24cd477e4"
+    "sha256": "68d627809a0f22e2b376f3ae8d512c8f1e356e7608cf74a8180a4c1ba592c560"
    }
   },
   "umi-short-trap-tip9.8-2mm": {
    "bottom-gerber": {
-    "bytes": 31166,
+    "bytes": 31296,
     "name": "surface-32x12-c31187be42da-bottom-columns-direct-gerber.zip",
     "path": "files/umi-short-trap-tip9.8-2mm/surface-32x12-c31187be42da-bottom-columns-direct-gerber.zip",
-    "sha256": "bfe42e7e38a1e47ed1631578776674ab204f5d68dd4258bda38a6c89502316bd"
+    "sha256": "acf764a02268e6e031e9a4c72b4c0720d4274c7817c15af7358d8d0bdbb3b604"
    },
    "build_id": "surface-32x12-c31187be42da",
    "top-gerber": {
-    "bytes": 46924,
+    "bytes": 47054,
     "name": "surface-32x12-c31187be42da-top-rows-direct-gerber.zip",
     "path": "files/umi-short-trap-tip9.8-2mm/surface-32x12-c31187be42da-top-rows-direct-gerber.zip",
-    "sha256": "e9aae9ddb216703fe2e042b06349fc95bd199d6b577b00733a0865659f2c8f31"
+    "sha256": "0fafa280bb0f3afbe92f6feb48014c30d78b9f7c0cd019aec12e727716c130a0"
    }
   },
   "umi-trap-tip13.8-2mm": {
    "bottom-gerber": {
-    "bytes": 30261,
+    "bytes": 30391,
     "name": "surface-32x11-3b33935dba27-bottom-columns-direct-gerber.zip",
     "path": "files/umi-trap-tip13.8-2mm/surface-32x11-3b33935dba27-bottom-columns-direct-gerber.zip",
-    "sha256": "b10a5f8a79fbef3de9369402fd96205cbc7bdfd3ddf7e59aa08f78e2b4c51b1b"
+    "sha256": "f2b1ec48585a24ab2dd4b2511d68c6ef25bd4069778b139f127e960d21ee93df"
    },
    "build_id": "surface-32x11-3b33935dba27",
    "top-gerber": {
-    "bytes": 46928,
+    "bytes": 47058,
     "name": "surface-32x11-3b33935dba27-top-rows-direct-gerber.zip",
     "path": "files/umi-trap-tip13.8-2mm/surface-32x11-3b33935dba27-top-rows-direct-gerber.zip",
-    "sha256": "7622a9cc6a8108fb9f75563d6da97307d064ef878ab162a75d646b3a21731606"
+    "sha256": "2c7146bf35822c76391c7167b73b485101c6a8dab726aa94220844362548f34e"
    }
   },
   "umi-trap-tip17.8-2mm": {
    "bottom-gerber": {
-    "bytes": 30292,
+    "bytes": 30422,
     "name": "surface-32x11-0081149cd3fc-bottom-columns-direct-gerber.zip",
     "path": "files/umi-trap-tip17.8-2mm/surface-32x11-0081149cd3fc-bottom-columns-direct-gerber.zip",
-    "sha256": "c0073f55c35821cae2ff9fdb907470808a4cfbeca223eb5b1083c954418a2718"
+    "sha256": "8931df7878f84c1b3da32fccb8c5ddec064380ccc2f7c2621f807668d242aafa"
    },
    "build_id": "surface-32x11-0081149cd3fc",
    "top-gerber": {
-    "bytes": 46411,
+    "bytes": 46541,
     "name": "surface-32x11-0081149cd3fc-top-rows-direct-gerber.zip",
     "path": "files/umi-trap-tip17.8-2mm/surface-32x11-0081149cd3fc-top-rows-direct-gerber.zip",
-    "sha256": "3d730943e0fd4d7c56ef79178db4eef9978ef44ecc6f6571717a70c0c7181199"
+    "sha256": "633fa3e07e5dae1fb0426d9374dc92e83efdbde54904343870d3242661a6c973"
    }
   },
   "umi-trap-tip21.8-2mm": {
    "bottom-gerber": {
-    "bytes": 30452,
+    "bytes": 30582,
     "name": "surface-32x11-b71429b37fb2-bottom-columns-direct-gerber.zip",
     "path": "files/umi-trap-tip21.8-2mm/surface-32x11-b71429b37fb2-bottom-columns-direct-gerber.zip",
-    "sha256": "2743b0ca9896c9e88fb91cb9e12968cac3b03bd38b9a94b1f1536566a5a777fc"
+    "sha256": "7a084f9b1b25d6574429436a21a843afcd9704961e5143f5392fa928c4562ddb"
    },
    "build_id": "surface-32x11-b71429b37fb2",
    "top-gerber": {
-    "bytes": 45889,
+    "bytes": 46019,
     "name": "surface-32x11-b71429b37fb2-top-rows-direct-gerber.zip",
     "path": "files/umi-trap-tip21.8-2mm/surface-32x11-b71429b37fb2-top-rows-direct-gerber.zip",
-    "sha256": "3e4404c65fe6e8a7e1438a63d81333e36c26046e8819037e9aa1c510501aee1a"
+    "sha256": "b26bf995aba6abf569c0e69a14d1d5fea7101326f2427a8ac36dfb0355a51065"
    }
   },
   "umi-trap-tip5.8-2mm": {
    "bottom-gerber": {
-    "bytes": 30278,
+    "bytes": 30408,
     "name": "surface-32x11-c3cf744e7a3c-bottom-columns-direct-gerber.zip",
     "path": "files/umi-trap-tip5.8-2mm/surface-32x11-c3cf744e7a3c-bottom-columns-direct-gerber.zip",
-    "sha256": "a262bd7074722f27e63e422c6360bb0be098cd5835daad7daf8e20f55bcb5b4b"
+    "sha256": "7460194ab08dbc73b4edba4674fad7418d3a1df5d19e21565f35f897e466033a"
    },
    "build_id": "surface-32x11-c3cf744e7a3c",
    "top-gerber": {
-    "bytes": 47097,
+    "bytes": 47227,
     "name": "surface-32x11-c3cf744e7a3c-top-rows-direct-gerber.zip",
     "path": "files/umi-trap-tip5.8-2mm/surface-32x11-c3cf744e7a3c-top-rows-direct-gerber.zip",
-    "sha256": "793b87bd1973cf4b706f2f0fcca8309e7de5b5bf01632edd95bea3a1730d3a54"
+    "sha256": "34fe2fb86a4d6c9984e2d4a1d227f8cee017ffc1ae3f271e8fa7e9d570adfce8"
    }
   },
   "umi-trap-tip9.8-2mm": {
    "bottom-gerber": {
-    "bytes": 30300,
+    "bytes": 30430,
     "name": "surface-32x11-11e36f96e75a-bottom-columns-direct-gerber.zip",
     "path": "files/umi-trap-tip9.8-2mm/surface-32x11-11e36f96e75a-bottom-columns-direct-gerber.zip",
-    "sha256": "98dc79b639797afcc14a04a7df90da70d8adc594e60b29743b6e125b2a97b86b"
+    "sha256": "83b7cae5d845427cabbe610f3b06a815181508531ba01fa6fb30d118d9aed5fc"
    },
    "build_id": "surface-32x11-11e36f96e75a",
    "top-gerber": {
-    "bytes": 47282,
+    "bytes": 47412,
     "name": "surface-32x11-11e36f96e75a-top-rows-direct-gerber.zip",
     "path": "files/umi-trap-tip9.8-2mm/surface-32x11-11e36f96e75a-top-rows-direct-gerber.zip",
-    "sha256": "85269908986ccd172d2aa2237bd57cda56f939c57c652aa149eeea256d3d0b50"
+    "sha256": "c40456714b22b4714c8846e29baf10d4b09137232db1e24ab248f7bc70ea8e86"
    }
   },
   "unitree-dex1-1.5mm": {
    "bottom-gerber": {
-    "bytes": 34446,
+    "bytes": 34594,
     "name": "surface-32x17-3e8e69693e7a-bottom-columns-direct-gerber.zip",
     "path": "files/unitree-dex1-1.5mm/surface-32x17-3e8e69693e7a-bottom-columns-direct-gerber.zip",
-    "sha256": "325de956efa4a7a99cb226cd2d79731d083bdb7b30ede7336ff273cc2d6a7e70"
+    "sha256": "7913dfc08db61b9835177fb9e0b9f77b60a5a3df531943138bdb1f2322ea0544"
    },
    "build_id": "surface-32x17-3e8e69693e7a",
    "top-gerber": {
-    "bytes": 46724,
+    "bytes": 46872,
     "name": "surface-32x17-3e8e69693e7a-top-rows-direct-gerber.zip",
     "path": "files/unitree-dex1-1.5mm/surface-32x17-3e8e69693e7a-top-rows-direct-gerber.zip",
-    "sha256": "e47282e48400f4cbc5d1d69c9c078648147e5ddb2b6e1dc79145600c3056df7c"
+    "sha256": "8792cd1daf44f632e37670a6d4f827290d5eb3995cade43c00b88dd78f93a9c1"
    }
   },
   "unitree-dex1-1mm": {
    "bottom-gerber": {
-    "bytes": 38300,
+    "bytes": 38448,
     "name": "surface-32x26-137d1c230c12-bottom-columns-direct-gerber.zip",
     "path": "files/unitree-dex1-1mm/surface-32x26-137d1c230c12-bottom-columns-direct-gerber.zip",
-    "sha256": "dede61ce1078c492c45c2ec83d64f49fa2040b95a09e939b0eeff17749be8a32"
+    "sha256": "979b66646f48d46cc3a331fdd2c51a8b0025b6443c5832f7068d8b1ec0ef31ba"
    },
    "build_id": "surface-32x26-137d1c230c12",
    "top-gerber": {
-    "bytes": 44499,
+    "bytes": 44647,
     "name": "surface-32x26-137d1c230c12-top-rows-direct-gerber.zip",
     "path": "files/unitree-dex1-1mm/surface-32x26-137d1c230c12-top-rows-direct-gerber.zip",
-    "sha256": "41760a21e8b0ad1986de2d6a7fc9b2deb19c0c4085d95e245b84c00f2d45906f"
+    "sha256": "e7361e39dfc816a51b8ea4f5d3a74a4df50bfea13726d0ad8f46cf2aefef2725"
    }
   },
   "unitree-dex1-2mm": {
    "bottom-gerber": {
-    "bytes": 31766,
+    "bytes": 31896,
     "name": "surface-24x13-99778b7ec297-bottom-columns-direct-gerber.zip",
     "path": "files/unitree-dex1-2mm/surface-24x13-99778b7ec297-bottom-columns-direct-gerber.zip",
-    "sha256": "01c6586837d2fe04c810dc134ce859ac536afaa80c8c9f89aa5ac279b7284ffc"
+    "sha256": "a94677e1b736e8edb6e3e40780a5ecff0c9d79deba3d98796cbda32f2a0cc492"
    },
    "build_id": "surface-24x13-99778b7ec297",
    "top-gerber": {
-    "bytes": 40686,
+    "bytes": 40816,
     "name": "surface-24x13-99778b7ec297-top-rows-direct-gerber.zip",
     "path": "files/unitree-dex1-2mm/surface-24x13-99778b7ec297-top-rows-direct-gerber.zip",
-    "sha256": "8f533840597bd491901103900f13af2e3f8e13483077f729a1acf80bc7f81e76"
+    "sha256": "8302b4233cf9338b1107ef4a3a1a235bc24ba4ec344c5a023ae69d0a8a172752"
    }
   },
   "unitree-dex1-3mm": {
    "bottom-gerber": {
-    "bytes": 29023,
+    "bytes": 29151,
     "name": "surface-16x9-613817193a59-bottom-columns-direct-gerber.zip",
     "path": "files/unitree-dex1-3mm/surface-16x9-613817193a59-bottom-columns-direct-gerber.zip",
-    "sha256": "351b17c83a98a805debab650701ba05124651b7fed102a99565d92bef6bd8f45"
+    "sha256": "59b37ba10a046ca4e0e7475b590fc2ef8e0e23f2aabace780e88c70872baf67f"
    },
    "build_id": "surface-16x9-613817193a59",
    "top-gerber": {
-    "bytes": 34667,
+    "bytes": 34796,
     "name": "surface-16x9-613817193a59-top-rows-direct-gerber.zip",
     "path": "files/unitree-dex1-3mm/surface-16x9-613817193a59-top-rows-direct-gerber.zip",
-    "sha256": "69115b7062045d3da5a016da9a59cb538dd35c78885e47bd561e582c219e6b38"
+    "sha256": "b312b814f4d8b3fdce13a39f5c3bd9e72e78c2d1bb83c5841b6621c184169bf0"
    }
   },
   "unitree-dex3-1.5mm": {
    "bottom-gerber": {
-    "bytes": 30178,
+    "bytes": 30308,
     "name": "surface-18x10-86669d501aca-bottom-columns-direct-gerber.zip",
     "path": "files/unitree-dex3-1.5mm/surface-18x10-86669d501aca-bottom-columns-direct-gerber.zip",
-    "sha256": "214d8f2ec5b1da02a6e8b418747c0cb13546caea7a7f81ac49aee43f5df27319"
+    "sha256": "d3c0bed4d23756cfaf6757eb94fe4525495352be49fa625186612cbeaea8691d"
    },
    "build_id": "surface-18x10-86669d501aca",
    "top-gerber": {
-    "bytes": 37387,
+    "bytes": 37517,
     "name": "surface-18x10-86669d501aca-top-rows-direct-gerber.zip",
     "path": "files/unitree-dex3-1.5mm/surface-18x10-86669d501aca-top-rows-direct-gerber.zip",
-    "sha256": "3856b5e18459847779476917d9bc6e02ed400251aff41f2e3df45e8f6243b8a8"
+    "sha256": "41536b6cecd9d21a999cd00a6ddf16cf23f44fd7ec59f76ea8d03158bc5a336a"
    }
   },
   "unitree-dex3-1mm": {
    "bottom-gerber": {
-    "bytes": 31662,
+    "bytes": 31792,
     "name": "surface-26x15-404fbaf634dc-bottom-columns-direct-gerber.zip",
     "path": "files/unitree-dex3-1mm/surface-26x15-404fbaf634dc-bottom-columns-direct-gerber.zip",
-    "sha256": "3f5e31def286c9dbddeee2e9f6298274c260cac3e1a94f42cc7250a8ba78c24e"
+    "sha256": "db73d6ccc7e39f9bc37115e9bbad94b5516fe606d40f8cb84884c0d9fbdedc7a"
    },
    "build_id": "surface-26x15-404fbaf634dc",
    "top-gerber": {
-    "bytes": 39287,
+    "bytes": 39417,
     "name": "surface-26x15-404fbaf634dc-top-rows-direct-gerber.zip",
     "path": "files/unitree-dex3-1mm/surface-26x15-404fbaf634dc-top-rows-direct-gerber.zip",
-    "sha256": "d9378618c0fd67da2982c6e48488392d157c187d5509eddf15f76d77ea711a60"
+    "sha256": "9caa616b2e03b3d93ca61d68050ecfba6e1e397105e02824b9fb4f0f6e6ef379"
    }
   },
   "unitree-dex3-2.5mm": {
    "bottom-gerber": {
-    "bytes": 27946,
+    "bytes": 28074,
     "name": "surface-11x6-c875c35c634c-bottom-columns-direct-gerber.zip",
     "path": "files/unitree-dex3-2.5mm/surface-11x6-c875c35c634c-bottom-columns-direct-gerber.zip",
-    "sha256": "1ec4d3a57d32daf5b14853b2ea12216025677cf34a505efcb54cc77aaa4f8cbb"
+    "sha256": "0d68311f4a5a50a4836e038c1d40c38d79fadfcc83f41becbef6f62088a06b65"
    },
    "build_id": "surface-11x6-c875c35c634c",
    "top-gerber": {
-    "bytes": 32172,
+    "bytes": 32301,
     "name": "surface-11x6-c875c35c634c-top-rows-direct-gerber.zip",
     "path": "files/unitree-dex3-2.5mm/surface-11x6-c875c35c634c-top-rows-direct-gerber.zip",
-    "sha256": "581a6e0c5f6123d084013104c92a89de7b809d1b074eb8a81a1d2e264eadf64c"
+    "sha256": "9fd69a5df1c15125ad6b38b0134793097ffad22fb87a6e50cde1a850624da483"
    }
   },
   "unitree-dex3-2mm": {
    "bottom-gerber": {
-    "bytes": 28306,
+    "bytes": 28434,
     "name": "surface-13x8-53583cbedf62-bottom-columns-direct-gerber.zip",
     "path": "files/unitree-dex3-2mm/surface-13x8-53583cbedf62-bottom-columns-direct-gerber.zip",
-    "sha256": "e523740264b1d8ebf20d6675182c3bfb39feea37f5e06d155da7d5c26f2fa285"
+    "sha256": "4d5233a0c8e27f86400448683eb48c41882258c15939449a5d2c75eb58496fb6"
    },
    "build_id": "surface-13x8-53583cbedf62",
    "top-gerber": {
-    "bytes": 32217,
+    "bytes": 32346,
     "name": "surface-13x8-53583cbedf62-top-rows-direct-gerber.zip",
     "path": "files/unitree-dex3-2mm/surface-13x8-53583cbedf62-top-rows-direct-gerber.zip",
-    "sha256": "d1bf6cd237efaf79f0dd28597060affdd36e55c588954ed6bae1c4bd8065b3b9"
+    "sha256": "6302863c5703c7115be08659c8c2d0a398a176e03f0abd5a0e9dab28f882fc93"
    }
   },
   "widowx-250-1.5mm": {
    "bottom-gerber": {
-    "bytes": 33842,
+    "bytes": 33990,
     "name": "surface-17x17-fd7b59548583-bottom-columns-direct-gerber.zip",
     "path": "files/widowx-250-1.5mm/surface-17x17-fd7b59548583-bottom-columns-direct-gerber.zip",
-    "sha256": "32f7b085611bab9adf8c0cdeb7c65e948e9f2ad537d242a0da53696964a4c4aa"
+    "sha256": "51cf538b2cd1645010e32b9f20bd2174e2346cd63d31c05e40d120534959b074"
    },
    "build_id": "surface-17x17-fd7b59548583",
    "top-gerber": {
-    "bytes": 34923,
+    "bytes": 35071,
     "name": "surface-17x17-fd7b59548583-top-rows-direct-gerber.zip",
     "path": "files/widowx-250-1.5mm/surface-17x17-fd7b59548583-top-rows-direct-gerber.zip",
-    "sha256": "70170b96b60b12675ab7328ec398b50437da4cae5943dd373a96ab0cbb7fbb19"
+    "sha256": "b02acb1ee3993e4433c7b49df01a3cf688b31fc05f730d1c29980562769d5e5d"
    }
   },
   "widowx-250-1mm": {
    "bottom-gerber": {
-    "bytes": 37400,
+    "bytes": 37548,
     "name": "surface-26x27-7112a7cc7ced-bottom-columns-direct-gerber.zip",
     "path": "files/widowx-250-1mm/surface-26x27-7112a7cc7ced-bottom-columns-direct-gerber.zip",
-    "sha256": "99e37f2d5935046f025a1627f4ed13ab194c3eb1219cad86ef37ce14d9dd6d2e"
+    "sha256": "0ca5d0d703d3fa3e82b7dd3f3697d9e1bcbc19e7a40699af040286d9b71ac505"
    },
    "build_id": "surface-26x27-7112a7cc7ced",
    "top-gerber": {
-    "bytes": 39233,
+    "bytes": 39381,
     "name": "surface-26x27-7112a7cc7ced-top-rows-direct-gerber.zip",
     "path": "files/widowx-250-1mm/surface-26x27-7112a7cc7ced-top-rows-direct-gerber.zip",
-    "sha256": "71742d642ba3e9c479500ad5e78cd534e4d5b30e03d2eeb89fd014240e66c01c"
+    "sha256": "c722812e885f970567e8548d651fe9ada1baaa62a4eb63f5dfe194604fdc9dfe"
    }
   },
   "widowx-250-2mm": {
    "bottom-gerber": {
-    "bytes": 31170,
+    "bytes": 31300,
     "name": "surface-13x13-374be7b22e8e-bottom-columns-direct-gerber.zip",
     "path": "files/widowx-250-2mm/surface-13x13-374be7b22e8e-bottom-columns-direct-gerber.zip",
-    "sha256": "013f808c4ce4e4162c040709839ebdb2ba7c74e64387add1d0226d52f0eed948"
+    "sha256": "bdd56f9e481caa1c6c334b880929509dac279a4f1d3810cdc48d0a50dd12c0d7"
    },
    "build_id": "surface-13x13-374be7b22e8e",
    "top-gerber": {
-    "bytes": 32049,
+    "bytes": 32179,
     "name": "surface-13x13-374be7b22e8e-top-rows-direct-gerber.zip",
     "path": "files/widowx-250-2mm/surface-13x13-374be7b22e8e-top-rows-direct-gerber.zip",
-    "sha256": "9ac977f3f78768de107f73f9e500fc9a3cdca5be69841ec0673c409f54e1298e"
+    "sha256": "3541ad3addd5f0edeb9541929f357c7377a71999ac10b7717d2241b323dd3435"
    }
   },
   "widowx-250-3mm": {
    "bottom-gerber": {
-    "bytes": 28478,
+    "bytes": 28605,
     "name": "surface-9x9-bad0f3f1d596-bottom-columns-direct-gerber.zip",
     "path": "files/widowx-250-3mm/surface-9x9-bad0f3f1d596-bottom-columns-direct-gerber.zip",
-    "sha256": "9297e6c5aa361f94cd6ffa2a1d1c5ef433ef14dd7ce59556fe72ec407761e579"
+    "sha256": "b46abc1be3877ad7a6e0192436b5499b30150b266e22d33d8f52aeadb3fc4b9d"
    },
    "build_id": "surface-9x9-bad0f3f1d596",
    "top-gerber": {
-    "bytes": 29137,
+    "bytes": 29264,
     "name": "surface-9x9-bad0f3f1d596-top-rows-direct-gerber.zip",
     "path": "files/widowx-250-3mm/surface-9x9-bad0f3f1d596-top-rows-direct-gerber.zip",
-    "sha256": "48ea663c1b0f338074d5ebb2d32d5e42a3c1e81153441aa459132a0331434c04"
+    "sha256": "189507c7bad171ef91c2b9fe9a9d96a0d4b45d4d5b1ae642546d1211cb6ce030"
    }
   },
   "yubi-gripper-1.5mm": {
    "bottom-gerber": {
-    "bytes": 29399,
+    "bytes": 29529,
     "name": "surface-11x10-0e67a5a7d785-bottom-columns-direct-gerber.zip",
     "path": "files/yubi-gripper-1.5mm/surface-11x10-0e67a5a7d785-bottom-columns-direct-gerber.zip",
-    "sha256": "0ee11518f70c3ac73cdc90059a9d6e1bb85b238368788ac65cc0a40d67f39fa8"
+    "sha256": "82b64ee9634b6f2a7041d9ef297504e23c5d8b25dbdedacb3f68c8aa8cfef2ed"
    },
    "build_id": "surface-11x10-0e67a5a7d785",
    "top-gerber": {
-    "bytes": 30645,
+    "bytes": 30775,
     "name": "surface-11x10-0e67a5a7d785-top-rows-direct-gerber.zip",
     "path": "files/yubi-gripper-1.5mm/surface-11x10-0e67a5a7d785-top-rows-direct-gerber.zip",
-    "sha256": "e765ab8301de2e9f02a12226732657ca5d89b319d6cd4288156d2f4021792616"
+    "sha256": "cd2f16761ab3b6f75c2be5093d1cbc565661e48b278825b0b83e6cacd6272bbf"
    }
   },
   "yubi-gripper-1mm": {
    "bottom-gerber": {
-    "bytes": 30936,
+    "bytes": 31066,
     "name": "surface-16x14-a01103be8b44-bottom-columns-direct-gerber.zip",
     "path": "files/yubi-gripper-1mm/surface-16x14-a01103be8b44-bottom-columns-direct-gerber.zip",
-    "sha256": "cbf11caf7e921f1eae77e760938192700eba536cec0b775dc0d9a7e5acba9463"
+    "sha256": "3f8ac0160ae584d212d94fb7c7955a4f2d070a918093edb6cf44d95355d4c615"
    },
    "build_id": "surface-16x14-a01103be8b44",
    "top-gerber": {
-    "bytes": 33026,
+    "bytes": 33156,
     "name": "surface-16x14-a01103be8b44-top-rows-direct-gerber.zip",
     "path": "files/yubi-gripper-1mm/surface-16x14-a01103be8b44-top-rows-direct-gerber.zip",
-    "sha256": "3fc01aa193d55dcb44c8473b8979a0b9f2322a60f67fb0369c7787c28048a1a0"
+    "sha256": "946d1d0233a10169c415bd09e03889a29be939d6442bae996079d46b9d87064c"
    }
   },
   "yubi-gripper-2.5mm": {
    "bottom-gerber": {
-    "bytes": 25978,
+    "bytes": 26105,
     "name": "surface-6x5-116880492453-bottom-columns-direct-gerber.zip",
     "path": "files/yubi-gripper-2.5mm/surface-6x5-116880492453-bottom-columns-direct-gerber.zip",
-    "sha256": "46f063c259ee76241bd3d6e01d28bd6a38278edd343da5758d29e2d9e9408232"
+    "sha256": "7814c1461e142ba317326b5be51bfbc0fd3c28a54d21730456afbdc6cff69059"
    },
    "build_id": "surface-6x5-116880492453",
    "top-gerber": {
-    "bytes": 26804,
+    "bytes": 26931,
     "name": "surface-6x5-116880492453-top-rows-direct-gerber.zip",
     "path": "files/yubi-gripper-2.5mm/surface-6x5-116880492453-top-rows-direct-gerber.zip",
-    "sha256": "b3fcba0f69124354ab99d2cb7618f0b154017c26832b433803001e63e63f6376"
+    "sha256": "b3a03250ad9eb9f2109842105678c55919158ee9a0ae636b896aebfa46c3d5a0"
    }
   },
   "yubi-gripper-2mm": {
    "bottom-gerber": {
-    "bytes": 27354,
+    "bytes": 27481,
     "name": "surface-8x7-b41763f570bd-bottom-columns-direct-gerber.zip",
     "path": "files/yubi-gripper-2mm/surface-8x7-b41763f570bd-bottom-columns-direct-gerber.zip",
-    "sha256": "70093c9496b230c4e683c32e3474b9a5be7c1578d213c494aa51ae6deb50b509"
+    "sha256": "1dbada30667a0984cb57432b1b6b754f01ac3cbf2fe8160216e89db5aa04b7a6"
    },
    "build_id": "surface-8x7-b41763f570bd",
    "top-gerber": {
-    "bytes": 28356,
+    "bytes": 28483,
     "name": "surface-8x7-b41763f570bd-top-rows-direct-gerber.zip",
     "path": "files/yubi-gripper-2mm/surface-8x7-b41763f570bd-top-rows-direct-gerber.zip",
-    "sha256": "7293897baa70692877b626460ee79c6097472e853d093801ce668947d2e3dd60"
+    "sha256": "7191e4347f9436baed7c3053f8b3fb1bdac74d3692c3eae4fc3f2e4006b5b244"
    }
   }
  }

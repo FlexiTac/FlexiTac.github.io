@@ -1,13 +1,13 @@
 {
   "generator_version": "deterministic-sensor-core/0.4.0",
-  "engine_zip_sha256": "9d0c8d76a4ec4d657a2a380c4353810594a6e4360c83e62e75aa7e9c449b6bb7",
+  "engine_zip_sha256": "cd0caf99f95f6fef010e6d83a33ce408bc7bcc28771724999f52d26920bf2b3d",
   "github": {
-    "stars": 192,
+    "stars": 201,
     "forks": 17
   },
   "library": {
     "variants": 102,
-    "files_json_sha256": "6e3ba754b1903d93d185f7a3b0ec6a56490e9bc7ebe90ce74c4a92d8ca52fb22",
+    "files_json_sha256": "ebd08aa56a312b41646226b73a90fddb3793cfe5fd45ae61bba9bcfe71daae50",
     "pictured": 102,
     "viewed": 102,
     "showcase": "flexitac-g1"
