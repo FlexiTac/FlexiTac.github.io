@@ -434,6 +434,15 @@
     update();
   });
 
+  // A link to a collapsed <details> (or to something inside one) opens it.
+  function openHashDetails() {
+    var id = decodeURIComponent(location.hash.slice(1)), el = id && document.getElementById(id);
+    var box = el && el.closest("details");
+    if (box && !box.open) { box.open = true; el.scrollIntoView(); }
+  }
+  window.addEventListener("hashchange", openHashDetails);
+  openHashDetails();
+
   // Sample clips (<video data-inview>): muted loops that play only while on screen. With reduced
   // motion, or if the browser refuses to autoplay, they show their controls instead.
   var clips = document.querySelectorAll("video[data-inview]");

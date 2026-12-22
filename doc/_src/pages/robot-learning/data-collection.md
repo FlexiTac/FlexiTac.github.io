@@ -57,7 +57,7 @@ Calibrate and test teleoperation with [LeRobot's SO-101 walkthrough](https://hug
 Record with `lerobot-record` and the `so_tactile_follower` robot type.
 :::
 
-Then [train your first tactile policy](/doc/robot-learning/imitation-learning/lerobot/) with ACT, or [Pi0.5 and SmolVLA](/doc/robot-learning/vla/#leflexitac), on your dataset.
+Then [train your first tactile policy](/doc/robot-learning/imitation-learning/lerobot/) with ACT, or [Pi0.5 and SmolVLA](/doc/robot-learning/vla/#train), on your dataset.
 
 ## UMI data {#umi}
 

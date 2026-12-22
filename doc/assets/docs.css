@@ -984,6 +984,24 @@ a.fb-node:hover .flow-label { color: var(--accent); }
 .arch .skip { fill: none; stroke: var(--line-strong); stroke-dasharray: 3 3; }
 .arch .obs { fill: color-mix(in srgb, #5fbf7a 22%, var(--bg-raised)); stroke: color-mix(in srgb, #5fbf7a 70%, var(--line-strong)); }
 .arch text.obs-t { font-size: 11px; }
+/* the SmolVLA and Pi0.5 figures: numbered steps, frozen parts in gray, touch in the accent color */
+.arch text.step { font-size: 12.5px; font-weight: 650; }
+.arch .no { fill: var(--text); }
+.arch text.no-t { font-size: 11px; font-weight: 700; fill: var(--bg); }
+.arch .fz { fill: color-mix(in srgb, var(--muted) 15%, var(--bg-raised)); }
+.arch .ln.t { stroke: var(--accent); }
+.arch .ah.t { fill: var(--accent); }
+.arch .pill { fill: var(--accent); }
+.arch text.pill-t { font-size: 9.5px; font-weight: 650; fill: var(--bg-raised); }
+.arch .frame.t { fill: none; stroke: var(--accent); stroke-width: 1.5; }
+.arch .arc { fill: none; stroke: var(--muted); stroke-width: 1.2; opacity: .7; }
+.arch .arc.t { stroke: var(--accent); stroke-width: 1.5; opacity: 1; }
+.arch .ph2 { fill: var(--bg-raised); stroke: var(--line-strong); stroke-width: 1; }
+.arch .wav { fill: none; stroke: var(--muted); stroke-width: 1.1; stroke-linejoin: round; opacity: .8; }
+.arch .mot { fill: none; stroke: var(--text); stroke-width: 1.5; stroke-linecap: round; }
+.arch .note { font-size: 10.5px; fill: var(--muted); }
+.arch .rail { stroke: var(--line-strong); stroke-width: 2; stroke-linecap: round; }
+.arch .knob { fill: var(--muted); }
 .archsvg figcaption { margin: .5rem 0 0; font-size: .82rem; line-height: 1.5; color: var(--muted); text-align: center; }
 
 /* Gold fingers in an FFC extender (Troubleshooting page; doc/assets/ffc.js). SVG units are millimetres. */

@@ -26,7 +26,7 @@ The FlexiTac Developer Handbook is at https://flexitac.github.io/doc/. Every pag
 - [Pretrained visuo-tactile features](https://flexitac.github.io/doc/robot-learning/imitation-learning/pretrained/): Pretrain a visuo-tactile encoder on many image and touch pairs, then train the policy on top, as Touch in the Wild does.
 - [Separate policies, combined](https://flexitac.github.io/doc/robot-learning/imitation-learning/consensus/): Give vision and touch policies of their own and combine their predictions, as Policy Consensus does: the most advanced of the four.
 - [Example with LeRobot](https://flexitac.github.io/doc/robot-learning/imitation-learning/lerobot/): Add touch to ACT on LeFlexiTac's LeRobot fork, train it with and without touch on an SO-100/101 arm or from public data, then check that touch made the difference.
-- [VLA with touch](https://flexitac.github.io/doc/robot-learning/vla/) (in progress): Integrating touch into VLA models.
+- [VLA with touch](https://flexitac.github.io/doc/robot-learning/vla/): How FlexiTac touch joins a vision-language-action model, Pi0.5 or SmolVLA, and how to train and run one.
 - [Reinforcement learning with touch](https://flexitac.github.io/doc/robot-learning/reinforcement-learning/) (in progress): Tactile simulation and sim-to-real refinement.
 - [Pretraining with touch](https://flexitac.github.io/doc/robot-learning/pretraining/) (in progress): Learning tactile representations from large datasets.
 - [World models with touch](https://flexitac.github.io/doc/robot-learning/world-models/) (in progress): Predicting contact and its effects.

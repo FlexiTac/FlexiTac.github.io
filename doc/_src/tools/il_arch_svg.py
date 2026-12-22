@@ -1,4 +1,5 @@
-"""Draw the ACT, Diffusion Policy and 3D-ViTac figures on Imitation learning as inline, theme-aware SVG.
+"""Draw the policy figures on Imitation learning (ACT, Diffusion Policy, 3D-ViTac) and VLA (SmolVLA, Pi0.5) as inline,
+theme-aware SVG.
 
     python3 doc/_src/tools/il_arch_svg.py
 
@@ -15,13 +16,22 @@ img/il-arch-tac.webp) are cropped from LeFlexiTac's ACT figure.
 The 3D-ViTac figure (<!-- arch:vitac --> markers, in pages/robot-learning/imitation-learning/3d-space.md) is redrawn from Figure 3 of the 3D-ViTac paper (Huang et al., CoRL
 2024, arXiv 2410.24091) with that figure's own point-cloud renders (img/il-3dv-*.webp, cropped from the authors'
 method_v5.pptx). Its numbers are the paper's for the two-arm tasks: 512 visual points (Sec. 4.2), 4 pads x 256 taxels,
-PointNet++ to 256 features (App. B.4). Standard library only.
+PointNet++ to 256 features (App. B.4).
+
+The SmolVLA and Pi0.5 figures (<!-- arch:smolvla --> and <!-- arch:pi05 --> markers, in pages/robot-learning/vla.md) share
+one layout, vla(), so that readers only have to learn it once. They replace LeFlexiTac's smolvla.png and pi05.png (after
+Shukor et al., 2025 and Physical Intelligence, 2025), and their labels match lerobot_tactile at 6e59779 and LeFlexiTac's
+commands: one camera, one 12 x 32 sensor, 4 (SmolVLA) and 32 (Pi0.5) tactile tokens, 10 fps. Tokens are drawn in the
+order the code joins them. SmolVLA: image, instruction, touch, joints, with the whole VLM frozen (train_expert_only).
+Pi0.5: image, touch, then a text prompt that holds the instruction and the joint positions; everything trains.
+Standard library only.
 """
+import random
 import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
-PAGES = ROOT / "doc/_src/pages/robot-learning/imitation-learning"
+PAGES = ROOT / "doc/_src/pages/robot-learning"
 CAM, TAC = "/doc/assets/img/il-arch-cam.webp", "/doc/assets/img/il-arch-tac.webp"
 V3D = {k: f"/doc/assets/img/il-3dv-{k}.webp" for k in ("raw", "visual", "maps", "tactile", "fused")}
 ACTION_FILLS = ["#ee9a8f", "#f5c98a", "#f3e59a", "#a9d99b", "#e7a1c9"]
@@ -52,7 +62,8 @@ class Svg:
             else:
                 s = 1 if x1 > x0 else -1
                 tri = [(x1, y1), (x1 - 7 * s, y1 - 4), (x1 - 7 * s, y1 + 4)]
-            self.add('<path class="ah" d="M' + " L".join(f"{x} {y}" for x, y in tri) + ' Z"/>')
+            t = " t" if cls.endswith(" t") else ""
+            self.add(f'<path class="ah{t}" d="M' + " L".join(f"{x} {y}" for x, y in tri) + ' Z"/>')
 
     def trap(self, x, y, w, h, inset, cls="enc"):
         """An encoder: a trapezoid that narrows to the right."""
@@ -341,8 +352,182 @@ def vitac():
     return g.svg()
 
 
+# --- SmolVLA and Pi0.5 -------------------------------------------------------------------------------------------------
+
+def _curves(x, y, w, h, noisy):
+    """The arm's six joints over 50 actions, one line each: jagged for noise, smooth for motion."""
+    out = []
+    if noisy:
+        rnd = random.Random(7)
+        for k in range(6):
+            mid = 0.117 + 0.153 * k
+            pts = [f"{x + w * i / 22:.1f} {y + h * (mid + rnd.uniform(-1, 1) * 0.075):.1f}" for i in range(23)]
+            out.append(f'<path class="wav" d="M{" L".join(pts)}"/>')
+        return "\n".join(out)
+    # each line: where the joint starts, then (target, when it starts moving, when it gets there)
+    for start, *moves in ((0.09, (0.18, 0.05, 0.45), (0.09, 0.5, 0.95)), (0.25, (0.36, 0.2, 0.8)),
+                          (0.45, (0.52, 0.0, 0.4), (0.43, 0.5, 1.0)), (0.59, (0.67, 0.3, 0.9)),
+                          (0.76, (0.82, 0.1, 0.5), (0.75, 0.6, 1.0)), (0.93, (0.89, 0.2, 0.8))):
+        pts = []
+        for i in range(41):
+            t, v, prev = i / 40, start, start
+            for target, t0, t1 in moves:
+                u = min(1, max(0, (t - t0) / (t1 - t0)))
+                v, prev = v + (target - prev) * u * u * (3 - 2 * u), target
+            pts.append(f"{x + w * t:.1f} {y + h * v:.1f}")
+        out.append(f'<path class="mot" d="M{" L".join(pts)}"/>')
+    return "\n".join(out)
+
+
+def vla(label, cols, vlm, expert, arcs, arc_label):
+    """One layout for both models. cols: dicts with x, w, head, draw, enc, note, n (tokens), count, touch. arc_label: x and
+    the two lines beside the arcs, which join only the inputs that attend to each other (in SmolVLA, not the joints)."""
+    W, H = 640, 452
+    g = Svg(W, H, label)
+
+    def step(n, x, y, text):
+        g.add(f'<circle class="no" cx="{x + 9}" cy="{y - 4}" r="9"/>')
+        g.text(x + 9, y, str(n), "no-t")
+        g.text(x + 25, y, text, "step", "start")
+
+    step(1, 0, 14, "Every input becomes tokens")
+    # 1. one column per input: picture, encoder, tokens
+    for c in cols:
+        x, w, cx, t = c["x"], c["w"], c["x"] + c["w"] / 2, c.get("touch")
+        if t:
+            g.text(cx - 17, 42, c["head"], "tt")
+            g.rect(cx + 4, 31, 36, 15, "pill", 7.5)
+            g.text(cx + 22, 42, "added", "pill-t")
+        else:
+            g.text(cx, 42, c["head"])
+        c["draw"](g, x, w, cx)
+        ew = c.get("ew", min(w, 118))
+        g.arrow([(cx, 129 if t else 128), (cx, 141)], "ln t" if t else "ln")
+        frozen = c["note"] == "frozen"
+        ex = cx - ew / 2
+        g.add(f'<path class="enc{" t" if t else " fz" if frozen else ""}" d="M{ex} 143 L{ex + ew} 143 L{ex + ew - 9} 179 L{ex + 9} 179 Z"/>')
+        g.text(cx, 158, c["enc"], "tt" if t else "")
+        g.text(cx, 171, c["note"], "tt sm" if t else "mut")
+        g.arrow([(cx, 179), (cx, 206)], "ln t" if t else "ln")
+        g.text(cx + 8, 196, c["count"], "tt sm" if t else "mut", "start")
+        # tokens: n squares, or a few squares, dots and one more when there are too many to draw
+        size, gap, n = 12, 4, c["n"]
+        shown = n if n <= 4 else 6
+        tw = shown * size + (shown - 1) * gap
+        x0 = cx - tw / 2
+        for k in range(shown):
+            if n > 4 and k == 4:
+                g.hdots(x0 + k * (size + gap) + 1, 214 + size / 2)
+                continue
+            g.rect(f"{x0 + k * (size + gap):g}", 214, size, size, "tok t" if t else "tok", 2)
+    # 2. the vision-language model takes them all as one sequence
+    g.parts.insert(0, f'<rect class="blk{" fz" if vlm["frozen"] else ""}" x="0" y="207" width="{W}" height="99" rx="10"/>')
+    for (a, b, cls, depth) in arcs:
+        g.add(f'<path class="arc{cls}" d="M{a} 230 C{a} {230 + depth}, {b} {230 + depth}, {b} 230"/>')
+    for k, ln in enumerate(arc_label[1:]):
+        g.text(arc_label[0], 247 + 13 * k, ln, "mut", "start")
+    step(2, 14, 280, "The vision-language model reads them as one sequence")
+    g.text(39, 296, vlm["note"], "mut", "start")
+    # 3. the action expert turns noise into motion
+    step(3, 0, 340, "The action expert turns noise into motion")
+    ex, ew, ey, eh = 214, 212, 358, 58
+    mid = ey + eh / 2
+    g.arrow([(ex + ew - 34, 306), (ex + ew - 34, ey - 2)])
+    g.text(ex + ew - 24, 336, "features from every layer", "mut", "start")
+    g.rect(0, ey, 150, eh, "ph2", 8)
+    g.add(_curves(10, ey, 130, eh, True))
+    g.text(75, ey + eh + 16, "Random noise")
+    g.text(75, ey + eh + 30, "shaped like 50 actions", "mut")
+    g.arrow([(150, mid - 8), (ex - 2, mid - 8)])
+    g.rect(ex, ey, ew, eh, "blk", 10)
+    g.text(ex + ew / 2, mid - 3, "Action expert")
+    g.text(ex + ew / 2, mid + 12, expert["note"], "mut")
+    g.arrow([(ex + ew, mid - 8), (488, mid - 8)])
+    g.rect(490, ey, 150, eh, "ph2", 8)
+    g.add(_curves(500, ey, 130, eh, False))
+    g.text(565, ey + eh + 16, "50 actions")
+    g.text(565, ey + eh + 30, "the next 5 seconds", "mut")
+    # the loop
+    ly = ey + eh + 22
+    g.arrow([(ex + ew, mid + 14), (ex + ew + 22, mid + 14), (ex + ew + 22, ly), (ex - 22, ly), (ex - 22, mid + 14), (ex - 2, mid + 14)])
+    g.text(ex + ew / 2, ly - 6, "10 passes, a little less noise each time", "mut")
+    return g.svg()
+
+
+def _camera(g, x, w, cx):
+    g.add(f'<image href="{CAM}" x="{cx - 52:g}" y="48" width="104" height="78" preserveAspectRatio="xMidYMid slice"/>')
+
+
+def _touch(g, x, w, cx):
+    g.add(f'<image href="{TAC}" x="{cx - 84:g}" y="49" width="168" height="63" preserveAspectRatio="none"/>')
+    g.rect(f"{cx - 84:g}", 49, 168, 63, "frame t", 0)
+    g.text(cx, 124, "12 × 32 readings, bright = pressed", "mut")
+
+
+def _words(lines, small=False):
+    def draw(g, x, w, cx):
+        g.rect(x, 48, w, 78, "b", 8)
+        y0 = 87 + 4 - 15 * (len(lines) - 1) / 2
+        for k, ln in enumerate(lines):
+            g.text(x + 12 if small else cx, f"{y0 + 15 * k:g}", ln, "", "start" if small else "middle")
+    return draw
+
+
+def _joints(g, x, w, cx):
+    g.rect(x, 48, w, 78, "b", 8)
+    for k, v in enumerate((0.55, 0.8, 0.35, 0.62, 0.45, 0.25)):     # six joints, each at some position
+        bx = cx - 42 + 16.8 * k
+        g.add(f'<path class="rail" d="M{bx:g} 60 L{bx:g} 100"/>')
+        g.add(f'<circle class="knob" cx="{bx:g}" cy="{100 - 40 * v:g}" r="3.4"/>')
+    g.text(cx, 117, "6 numbers", "mut")
+
+
+def smolvla():
+    cols = [
+        dict(x=0, w=112, head="Camera image", draw=_camera, enc="Image encoder", note="frozen", n=64, count="64 tokens"),
+        dict(x=136, w=158, head="Instruction", draw=_words(["“Grab the pen from", "the bag and place it", "in the basket", "next to it”"]),
+             enc="Tokenizer", note="splits it into word pieces", ew=158, n=48, count="up to 48"),
+        dict(x=318, w=176, head="Touch", draw=_touch, enc="Tactile CNN", note="trained", ew=118, n=4, count="4 tokens", touch=True),
+        dict(x=518, w=122, head="Joint positions", draw=_joints, enc="Linear layer", note="trained", ew=104, n=1, count="1 token"),
+    ]
+    return vla("SmolVLA with touch, as in LeFlexiTac. Step 1, every input becomes tokens: a frozen image encoder turns the camera "
+               "image into 64 tokens, a tokenizer turns the instruction into up to 48, a small tactile CNN, the added and "
+               "trained part, turns the 12 by 32 tactile map into 4, and a linear layer turns the 6 joint positions into 1. "
+               "Step 2, the frozen vision-language model reads them as one sequence, in this order; image, words and "
+               "touch use each other through attention. Step 3, the trained action expert starts from random noise and, "
+               "using features from every layer of the model, removes it in 10 passes. The result is 50 actions, the "
+               "next 5 seconds.",
+               cols, dict(frozen=True, note="This is SmolVLM2, pretrained on images and text. It stays frozen."),
+               dict(note="a smaller transformer · trained"),
+               [(406, 215, " t", 22), (406, 56, " t", 34), (215, 56, "", 18)],
+               (424, "attention: image, words", "and touch use each other"))
+
+
+def pi05():
+    cols = [
+        dict(x=0, w=112, head="Camera image", draw=_camera, enc="Image encoder", note="trained", n=256, count="256 tokens"),
+        dict(x=136, w=176, head="Touch", draw=_touch, enc="Tactile CNN", note="trained", ew=118, n=32, count="32 tokens", touch=True),
+        dict(x=336, w=304, head="Instruction and joint positions, as one text",
+             draw=_words(["Task: Grab the pen from the bag and place it", "in the basket next to it,", "State: 131 40 212 88 127 9;"
+                          '<tspan class="note" dx="8">← 6 joints, each 0 to 255</tspan>'], small=True),
+             enc="Tokenizer", note="splits it into word pieces", ew=158, n=200, count="up to 200"),
+    ]
+    return vla("Pi0.5 with touch, as in LeFlexiTac. Step 1, every input becomes tokens: an image encoder turns the camera image "
+               "into 256 tokens, a small tactile CNN, which is the added part, turns the 12 by 32 tactile map into 32, and a "
+               "tokenizer turns one text, holding the instruction and the joint positions as numbers, into up to 200. Step 2, "
+               "the vision-language model reads them as one sequence, in this order; image, touch and text use each other "
+               "through attention. Step 3, the action expert starts from random noise and, using features from every layer "
+               "of the model, removes it in 10 passes. The result is 50 actions, the next 5 seconds. Every part is trained.",
+               cols, dict(frozen=False, note="This is PaliGemma, pretrained on images and text, then trained further here."),
+               dict(note="a smaller transformer · trained"),
+               [(224, 56, " t", 22), (224, 488, " t", 28), (56, 488, "", 40)],
+               (500, "attention: image, touch", "and text use each other"))
+
+
 def main():
-    for page, figures in (("separate-encoder.md", (("act", act), ("dp", dp))), ("3d-space.md", (("vitac", vitac),))):
+    il = "imitation-learning/"
+    for page, figures in ((il + "separate-encoder.md", (("act", act), ("dp", dp))), (il + "3d-space.md", (("vitac", vitac),)),
+                          ("vla.md", (("smolvla", smolvla), ("pi05", pi05)))):
         path = PAGES / page
         s = path.read_text()
         for name, fn in figures:
