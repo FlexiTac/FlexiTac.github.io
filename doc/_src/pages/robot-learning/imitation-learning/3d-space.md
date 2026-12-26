@@ -90,6 +90,8 @@ description: Place every taxel beside the camera's points in one cloud, so one e
 
 **Policy (right).** The two sets are joined into one cloud in the robot's base frame, so each tactile reading sits at its taxel's place among the cameras' points, and a one-hot flag marks each point as visual or tactile. A PointNet++ encoder turns the 1,536 points into 256 numbers, which condition a Diffusion Policy that denoises a sequence of joint positions ([paper](https://arxiv.org/abs/2410.24091), Sec. 4 and App. B.4).
 
+**Same points, another use.** A policy isn't the only thing that can learn from them. [3D World Simulator](/doc/robot-learning/world-models/) uses the same kind of touch points to predict what a robot will see and feel next.
+
 ## Results {#results}
 
 On 3D-ViTac's four two-arm tasks, this beat the same point-cloud policy given touch as separate tactile images through a CNN: 16 to 18 of 20 trials against 10 to 14 ([paper](https://arxiv.org/abs/2410.24091), Table 1). The cost is calibration: the cameras' points and the pads' poses must share one frame.

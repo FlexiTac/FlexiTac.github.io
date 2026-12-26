@@ -75,6 +75,7 @@ Not sure where a problem comes from? Ask on [Discord](https://discord.gg/6gw887V
 | `flexitac-*` commands, the Python API, `flexitac-flash` firmware | [WT-MM/PyFlexiTac](https://github.com/WT-MM/PyFlexiTac/issues) |
 | LeFlexiTac: teleoperation and training on the SO-100/101 | [TNA001-AI/lerobot_tactile](https://github.com/TNA001-AI/lerobot_tactile/issues) |
 | Touch in the Wild | [XinyueZhuXY/touch_in_the_wild](https://github.com/XinyueZhuXY/touch_in_the_wild/issues) |
+| 3D World Simulator | [jwang771/3d-world-simulator](https://github.com/jwang771/3d-world-simulator/issues) |
 | The Isaac Sim tactile simulation | [binghao-huang/FlexiTac-IsaacSim-Simulation](https://github.com/binghao-huang/FlexiTac-IsaacSim-Simulation/issues) |
 | These docs | [FlexiTac/FlexiTac.github.io](https://github.com/FlexiTac/FlexiTac.github.io/issues) |
 

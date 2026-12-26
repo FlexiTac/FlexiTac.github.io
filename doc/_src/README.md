@@ -157,6 +157,10 @@ To decline, close the issue with a short, kind note. Papers and projects that do
   LeFlexiTac's figures with every label checked against `lerobot_tactile` at 6e59779 and LeFlexiTac's commands; and
   3D-ViTac (`<!-- arch:vitac -->`) in `.../3d-space.md`, redrawn from the 3D-ViTac paper's Figure 3 with its own
   renders (`img/il-3dv-*.webp`). Check the code or the paper before changing a label.
+- The same script draws the figures on *VLA*, *Pretraining* and *World models*. The pictures in the last two are real
+  recordings and what the released models make of them: `tools/pretrain_figs.py` (Touch in the Wild's encoder) and
+  `tools/world_figs.py` (3D World Simulator's model, also the page's clip). Their docstrings say which public files they
+  need. Run them first, then `il_arch_svg.py`, then `build.py`.
 - *Tactile representation*'s 3D card picture, `img/rep-3d-points.webp`, is drawn from the viewer's sample data by
   `tools/rep3d_thumb.py` (transparent, so it works in both themes).
 - *Tactile representation* has a point cloud viewer, `doc/assets/pcv.js`. The page loads the script itself, and

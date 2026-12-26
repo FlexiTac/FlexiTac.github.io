@@ -128,4 +128,7 @@ VT-Refine's code, which 3D-ViTac's [repository](https://github.com/binghao-huang
 
 #### Learn tactile features from large datasets | /doc/robot-learning/pretraining/ | net
 Touch in the Wild's visuo-tactile MAE, pretrained on its released data.
+
+#### Predict touch in 3D | /doc/robot-learning/world-models/ | cube
+3D World Simulator, a world model that learns from the same kind of tactile points.
 :::

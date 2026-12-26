@@ -50,7 +50,7 @@ BASE = "/doc/"
 SITE = "https://flexitac.github.io"
 EDIT_BASE = "https://github.com/FlexiTac/FlexiTac.github.io/edit/main/doc/_src/pages/"
 ISSUE_URL = "https://github.com/FlexiTac/FlexiTac.github.io/issues/new"
-ASSET_VERSION = "20261222b"
+ASSET_VERSION = "20261223a"
 
 # --------------------------------------------------------------------------------------------
 # Navigation: the one place that decides page order (sidebar, and prev/next unless FLOW below says otherwise).
@@ -1205,7 +1205,7 @@ def build(check: bool = False) -> int:
                 elif frag and frag not in anchors[path]:
                     problems.append(f"{slug or 'index'}: missing anchor {href}")
             elif href.startswith("/") and not href.startswith("//"):
-                target = REPO / unquote(href.lstrip("/").split("#")[0])
+                target = REPO / unquote(re.split("[?#]", href.lstrip("/"))[0])
                 if not (target.exists() or (target / "index.html").exists()) and not href.startswith(("/learn",)):
                     problems.append(f"{slug or 'index'}: missing file {href}")
         for src in re.findall(r'src="(/[^"]+)"', pages[slug]["body"]):

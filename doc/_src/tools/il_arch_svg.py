@@ -1,5 +1,5 @@
-"""Draw the policy figures on Imitation learning (ACT, Diffusion Policy, 3D-ViTac) and VLA (SmolVLA, Pi0.5) as inline,
-theme-aware SVG.
+"""Draw the architecture figures on Imitation learning (ACT, Diffusion Policy, 3D-ViTac), VLA (SmolVLA, Pi0.5),
+Pretraining (Touch in the Wild's encoder) and World models (3D World Simulator) as inline, theme-aware SVG.
 
     python3 doc/_src/tools/il_arch_svg.py
 
@@ -24,8 +24,21 @@ Shukor et al., 2025 and Physical Intelligence, 2025), and their labels match ler
 commands: one camera, one 12 x 32 sensor, 4 (SmolVLA) and 32 (Pi0.5) tactile tokens, 10 fps. Tokens are drawn in the
 order the code joins them. SmolVLA: image, instruction, touch, joints, with the whole VLM frozen (train_expert_only).
 Pi0.5: image, touch, then a text prompt that holds the instruction and the joint positions; everything trains.
+
+The Pretraining figure (<!-- arch:pretrain --> markers, in pages/robot-learning/pretraining.md) follows Touch in the Wild
+(arXiv 2507.15062) and XinyueZhuXY/touch_in_the_wild at 2a94626: pretrain_mae/pretrain_mae_model.py with
+attention_type=cls and predict_channel=1 for the encoder and decoder, diffusion_policy/model/vision/timm_obs_encoder.py
+for the policy. Its pictures (img/pretrain-*.webp) are a real frame and what the released encoder rebuilds from it;
+pretrain_figs.py makes them.
+
+The World models figure (<!-- arch:world --> markers, in pages/robot-learning/world-models.md) follows
+jwang771/3d-world-simulator at e17a08a for its Part Assembly task. Where the paper (arXiv 2611.04492) and the code differ, it
+follows the code: a 64 x 16 x 64 latent grid and 8 past latents. Its pictures (img/world-*.webp) are a real moment and what the
+released model predicts one step later; world_figs.py makes them.
 Standard library only.
 """
+import hashlib
+import math
 import random
 import re
 from pathlib import Path
@@ -33,6 +46,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[3]
 PAGES = ROOT / "doc/_src/pages/robot-learning"
 CAM, TAC = "/doc/assets/img/il-arch-cam.webp", "/doc/assets/img/il-arch-tac.webp"
+IMG = ROOT / "doc/assets/img"
+PT = {k: f"/doc/assets/img/pretrain-{k}.webp?v=" + hashlib.sha1((IMG / f"pretrain-{k}.webp").read_bytes()).hexdigest()[:8]
+      for k in ("cam", "hidden", "rebuilt", "real")}
+WM = {k: f"/doc/assets/img/world-{k}.webp?v=" + hashlib.sha1((IMG / f"world-{k}.webp").read_bytes()).hexdigest()[:8]
+      for k in ("scene", "tips", "grid", "next", "view", "feel")}
 V3D = {k: f"/doc/assets/img/il-3dv-{k}.webp" for k in ("raw", "visual", "maps", "tactile", "fused")}
 ACTION_FILLS = ["#ee9a8f", "#f5c98a", "#f3e59a", "#a9d99b", "#e7a1c9"]
 
@@ -354,6 +372,13 @@ def vitac():
 
 # --- SmolVLA and Pi0.5 -------------------------------------------------------------------------------------------------
 
+def _step(g, n, x, y, text):
+    """A numbered heading, the same number as in the text below the figure."""
+    g.add(f'<circle class="no" cx="{x + 9}" cy="{y - 4}" r="9"/>')
+    g.text(x + 9, y, str(n), "no-t")
+    g.text(x + 25, y, text, "step", "start")
+
+
 def _curves(x, y, w, h, noisy):
     """The arm's six joints over 50 actions, one line each: jagged for noise, smooth for motion."""
     out = []
@@ -379,16 +404,27 @@ def _curves(x, y, w, h, noisy):
     return "\n".join(out)
 
 
+def _path(g, p0, p1, p2, p3, n):
+    """The gripper's way through the next n actions: a Bezier curve with n dots at equal distances."""
+    at = lambda t: tuple((1 - t) ** 3 * a + 3 * (1 - t) ** 2 * t * b + 3 * (1 - t) * t * t * c + t ** 3 * d for a, b, c, d in zip(p0, p1, p2, p3))
+    pts = [at(i / 400) for i in range(401)]
+    way = [0.0]
+    for a, b in zip(pts, pts[1:]):
+        way.append(way[-1] + math.dist(a, b))
+    g.add('<path class="wav" d="M{} {} C{} {}, {} {}, {} {}"/>'.format(*p0, *p1, *p2, *p3))
+    for k in range(n):
+        x, y = pts[min(range(401), key=lambda i: abs(way[i] - way[-1] * k / (n - 1)))]
+        g.add(f'<circle class="dot" cx="{x:.1f}" cy="{y:.1f}" r="2.1"/>')
+
+
 def vla(label, cols, vlm, expert, arcs, arc_label):
     """One layout for both models. cols: dicts with x, w, head, draw, enc, note, n (tokens), count, touch. arc_label: x and
     the two lines beside the arcs, which join only the inputs that attend to each other (in SmolVLA, not the joints)."""
     W, H = 640, 452
     g = Svg(W, H, label)
 
-    def step(n, x, y, text):
-        g.add(f'<circle class="no" cx="{x + 9}" cy="{y - 4}" r="9"/>')
-        g.text(x + 9, y, str(n), "no-t")
-        g.text(x + 25, y, text, "step", "start")
+    def step(*a):
+        _step(g, *a)
 
     step(1, 0, 14, "Every input becomes tokens")
     # 1. one column per input: picture, encoder, tokens
@@ -524,10 +560,200 @@ def pi05():
                (500, "attention: image, touch", "and text use each other"))
 
 
+# --- Pretraining: Touch in the Wild's visuo-tactile encoder --------------------------------------------------------------
+
+def pretrain():
+    g = Svg(640, 492, "Touch in the Wild's visuo-tactile encoder. Step 1, 60 to 80 percent of the touch map is hidden, and the camera "
+            "image stays whole. Step 2, the encoder turns the image into 768 numbers with CLIP's image encoder, and the touch map "
+            "into 768 with a 3-layer CNN; in cross-attention each reads the other, and together they make 1,536 numbers. Step 3, a "
+            "small decoder, used only for training, rebuilds the whole touch map from those numbers, and training makes it match the "
+            "real one. Step 4, a policy gets a copy of the trained encoder, which keeps training. Nothing is hidden now: from the "
+            "encoder's 1,536 numbers for each of the last two moments and the gripper's pose and opening, a Diffusion Policy "
+            "predicts the next 16 actions.")
+
+    def picture(key, x, y, w, h, touch=True):
+        px = ' class="px"' if touch else ""
+        g.add(f'<image{px} href="{PT[key]}" x="{x}" y="{y}" width="{w}" height="{h}" preserveAspectRatio="none"/>')
+        if touch:
+            g.rect(x, y, w, h, "frame t", 0)
+
+    def cross(x0, y0, x1, y1, t=""):
+        """An S-curve with an arrowhead that points right."""
+        g.add(f'<path class="arc{t}" d="M{x0} {y0} C{x0 + 34} {y0}, {x1 - 40} {y1}, {x1 - 6} {y1}"/>')
+        g.add(f'<path class="ah{t}" d="M{x1} {y1} L{x1 - 7} {y1 - 4} L{x1 - 7} {y1 + 4} Z"/>')
+
+    ci, ct = 92, 220                                        # the image row and the touch row
+    mid = (ci + ct) // 2
+    # 1. the two inputs
+    _step(g, 1, 0, 14, "Hide most of the touch")
+    g.text(64, 40, "Camera image")
+    picture("cam", 18, 46, 92, 92, False)
+    g.text(64, 166, "Touch", "tt")
+    picture("hidden", 0, 172, 128, 96)
+    g.text(64, 283, "60–80% hidden (gray)", "tt sm")
+    # 2. the encoder
+    _step(g, 2, 190, 14, "Combine image and touch")
+    g.rect(190, 26, 250, 272, "blk", 10)
+    g.arrow([(112, ci), (204, ci)])
+    g.arrow([(130, ct), (204, ct)], "ln t")
+    g.trap(206, ci - 27, 94, 54, 8)
+    g.text(252, ci - 2, "Image encoder")
+    g.text(252, ci + 12, "CLIP ViT-B/16", "mut")
+    g.trap(206, ct - 27, 94, 54, 8, "enc t")
+    g.text(252, ct - 2, "Tactile CNN", "tt")
+    g.text(252, ct + 12, "3 layers", "tt sm")
+    for cy, t in ((ci, ""), (ct, " t")):
+        g.arrow([(300, cy), (312, cy)], "ln" + t, False)
+        g.tokens(314, [cy - 36 + 15 * k for k in range(5)], "tok" + t, 12)
+        g.text(320, cy + 51, "768", "mut")
+    g.text(384, 60, "Cross-attention")
+    g.text(384, 74, "each reads the other", "mut")
+    cross(328, ci, 400, mid - 32)
+    cross(328, ct, 400, mid + 32, " t")
+    cross(328, ci + 14, 400, mid + 18)
+    cross(328, ct - 14, 400, mid - 18, " t")
+    for k in range(8):
+        g.rect(402, mid - 60 + 15 * k + (1.5 if k > 3 else -1.5), 12, 12, "tok" if k < 4 else "tok t", 2)
+    g.text(408, mid + 77, "1,536", "mut")
+    g.text(408, mid + 89, "numbers", "mut")
+    g.text(315, 289, "The encoder: this is what you keep", "cap")
+    # 3. the decoder
+    _step(g, 3, 462, 14, "Rebuild the whole map")
+    g.arrow([(414, mid), (460, mid)])
+    g.add(f'<path class="enc drop" d="M462 {mid - 19} L522 {mid - 27} L522 {mid + 27} L462 {mid + 19} Z"/>')
+    g.text(492, mid - 2, "Decoder")
+    g.text(492, mid + 12, "2 layers", "mut")
+    g.text(492, mid + 44, "only for", "mut")
+    g.text(492, mid + 56, "training", "mut")
+    g.arrow([(522, mid), (536, mid)])
+    g.text(589, mid - 47, "Rebuilt", "tt")
+    picture("rebuilt", 538, mid - 39, 102, 76.5)
+    g.text(589, mid + 55, "↕ made to match", "mut")
+    picture("real", 538, mid + 63, 102, 76.5)
+    g.text(589, mid + 155, "Real", "tt")
+    # 4. the encoder in a policy: two moments, whole maps
+    y = 400
+    _step(g, 4, 0, 346, "Use the encoder in a policy")
+    for x, w, h in ((0, 68, 68), (80, 90, 67.5)):           # the moment before, behind the current one
+        g.rect(x + 5, y - 39, w, h, "ph2", 0)
+    picture("cam", 0, y - 34, 68, 68, False)
+    picture("real", 80, y - 34, 90, 67.5)
+    g.text(87, y + 50, "last two moments, nothing hidden", "mut")
+    g.arrow([(180, y), (222, y)])
+    g.rect(224, y - 30, 110, 60, "blk", 10)
+    g.text(279, y - 2, "Encoder")
+    g.text(279, y + 12, "keeps training", "mut")
+    g.arrow([(279, 298), (279, y - 32)])
+    g.text(287, 334, "copied", "mut", "start")
+    g.arrow([(334, y), (408, y)])
+    g.text(370, y - 7, "2 × 1,536", "mut")
+    g.rect(410, y - 30, 108, 60, "blk", 10)
+    g.text(464, y + 4, "Diffusion Policy")
+    g.text(464, y + 74, "Gripper pose and opening")
+    g.arrow([(464, y + 60), (464, y + 32)])
+    g.arrow([(518, y), (536, y)])
+    g.rect(538, y - 30, 102, 60, "ph2", 8)
+    _path(g, (550, y + 17), (572, y - 42), (604, y - 28), (628, y + 13), 16)
+    g.text(589, y + 50, "Next 16 actions")
+    return g.svg()
+
+
+# --- World models: 3D World Simulator --------------------------------------------------------------------------------------
+
+def world():
+    g = Svg(640, 476, "3D World Simulator with touch. Step 1, one 3D scene: about 750,000 points from the depth cameras and 1,536 touch "
+            "points, one per taxel, lie in the same space. Step 2, an encoder squeezes the scene into a grid of 64 by 16 by 64 cells "
+            "with 8 numbers each, one grid per moment. Step 3, the dynamics model, a 3D U-Net, takes the last 8 grids and the robot's "
+            "actions and predicts the next grid, 0.1 seconds later. The first 8 grids are real; after that the model's own "
+            "predictions go back in, again and again. Step 4, a decoder turns any grid back into camera views from any angle and "
+            "into 3D touch points.")
+
+    def panel(key, x, y, w, h, t=""):
+        """A picture on a light panel, so that the black robot arms stay visible in the dark theme."""
+        g.rect(x, y, w, h, "ph" + t, 6)
+        g.add(f'<image href="{WM[key]}" x="{x + 2}" y="{y + 2}" width="{w - 4}" height="{h - 4}" preserveAspectRatio="xMidYMid meet"/>')
+
+    def frame(x, y, w, h):
+        g.rect(x, y, w, h, "frame t", 6)
+
+    # 1. one 3D scene, and a close-up of its touch points
+    _step(g, 1, 0, 14, "Put sight and touch in one 3D scene")
+    sx, sy, sw, sh = 0, 26, 212, 137
+    panel("scene", sx, sy, sw, sh)
+    zx0, zy0, zx1, zy1 = (round(v, 1) for v in (sx + 2 + .3901 * (sw - 4), sy + 2 + .4331 * (sh - 4), sx + 2 + .6821 * (sw - 4), sy + 2 + .7372 * (sh - 4)))
+    cx, cy, cw, ch = 232, 40, 144, 97
+    g.add(f'<path class="zoom" d="M{zx1} {zy0} L{cx} {cy + 5} M{zx1} {zy1} L{cx} {cy + ch - 5}"/>')
+    g.rect(zx0, zy0, round(zx1 - zx0, 1), round(zy1 - zy0, 1), "frame t", 2)
+    panel("tips", cx, cy, cw, ch)
+    frame(cx, cy, cw, ch)
+    g.text(sx + sw / 2, 179, "Camera points")
+    g.text(sx + sw / 2, 192, "750,000 per moment", "mut")
+    g.text(cx + cw / 2, 153, "Touch points", "tt")
+    g.text(cx + cw / 2, 166, "1,536, one per taxel", "tt sm")
+    # 2. the encoder
+    _step(g, 2, 404, 14, "Squeeze it into a small grid")
+    mid = 89
+    g.arrow([(378, mid), (398, mid)])
+    g.trap(400, mid - 31, 72, 62, 9)
+    g.text(436, mid - 1, "Encoder")
+    g.text(436, mid + 12, "sparse CNN", "mut")
+    g.arrow([(472, mid), (484, mid)])
+    lx, lw, lh = 486, 154, 100
+    panel("grid", lx, mid - lh / 2, lw, lh)
+    g.text(lx + lw / 2, 153, "64 × 16 × 64 cells")
+    g.text(lx + lw / 2, 166, "8 numbers in each", "mut")
+    # the grids flow left to the stack: real ones first, then the model's own
+    line, top, nx, nw, nh = 222, 272, 316, 118, 77
+    g.arrow([(lx + lw / 2, 174), (lx + lw / 2, line), (62, line), (62, top - 10)])
+    g.add(f'<circle class="dot" cx="{nx + nw / 2}" cy="{line}" r="2.6"/>')
+    g.arrow([(nx + nw / 2, top - 2), (nx + nw / 2, line)], "ln", False)
+    g.text((nx + nw / 2 + lx + lw / 2) / 2, line - 7, "real grids to start with", "mut")
+    g.text((62 + nx + nw / 2) / 2, line - 7, "then its own predictions, again and again", "mut")
+    # 3. the dynamics model
+    _step(g, 3, 160, 253, "Predict the next grid")
+    for k in (2, 1, 0):
+        if k:
+            g.rect(6 * k, top - 4 * k, 108, 71, "ph", 6)
+        else:
+            panel("grid", 0, top, 108, 71)
+    g.text(58, top + 86, "The last 8 grids")
+    g.text(58, top + 99, "0.8 seconds", "mut")
+    uy = top + nh / 2
+    g.arrow([(122, uy), (166, uy)])
+    g.rect(168, uy - 34, 116, 68, "blk", 10)
+    g.text(226, uy - 2, "Dynamics model")
+    g.text(226, uy + 12, "3D U-Net", "mut")
+    g.rect(0, 392, 118, 50, "ph2", 8)
+    g.add(_curves(9, 392, 100, 50, False))
+    g.text(58, 458, "The robot's actions")
+    g.text(58, 471, "14 numbers per step", "mut")
+    g.arrow([(118, 417), (226, 417), (226, uy + 36)])
+    g.arrow([(284, uy), (nx - 2, uy)])
+    panel("next", nx, top, nw, nh)
+    g.text(nx + nw / 2, top + nh + 15, "The next grid")
+    g.text(nx + nw / 2, top + nh + 28, "0.1 seconds later", "mut")
+    # 4. the decoder
+    _step(g, 4, 452, 253, "Decode sight and touch")
+    g.arrow([(nx + nw, uy), (450, uy)])
+    g.add(f'<path class="enc" d="M452 {uy - 21} L510 {uy - 30} L510 {uy + 30} L452 {uy + 21} Z"/>')
+    g.text(481, uy + 4, "Decoder")
+    ox, ow = 530, 110
+    panel("view", ox, 264, ow, 68)
+    g.text(ox + ow / 2, 347, "Camera views")
+    g.text(ox + ow / 2, 360, "from any angle", "mut")
+    panel("feel", ox, 374, ow, 75)
+    frame(ox, 374, ow, 75)
+    g.text(ox + ow / 2, 464, "Touch points", "tt")
+    g.arrow([(510, uy - 10), (ox - 2, uy - 10)])
+    g.arrow([(496, uy + 28), (496, 411), (ox - 2, 411)], "ln t")
+    return g.svg()
+
+
 def main():
     il = "imitation-learning/"
     for page, figures in ((il + "separate-encoder.md", (("act", act), ("dp", dp))), (il + "3d-space.md", (("vitac", vitac),)),
-                          ("vla.md", (("smolvla", smolvla), ("pi05", pi05)))):
+                          ("vla.md", (("smolvla", smolvla), ("pi05", pi05))), ("pretraining.md", (("pretrain", pretrain),)),
+                          ("world-models.md", (("world", world),))):
         path = PAGES / page
         s = path.read_text()
         for name, fn in figures:

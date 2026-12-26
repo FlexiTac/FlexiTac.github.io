@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pretraining with touch | FlexiTac Docs</title>
-<meta name="description" content="Learning tactile representations from large datasets.">
+<meta name="description" content="How Touch in the Wild pretrains an encoder on camera images and touch, what that gives a robot policy, and how to run it yourself.">
 <link rel="canonical" href="https://flexitac.github.io/doc/robot-learning/pretraining/">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <meta property="og:title" content="Pretraining with touch | FlexiTac Docs">
-<meta property="og:description" content="Learning tactile representations from large datasets.">
+<meta property="og:description" content="How Touch in the Wild pretrains an encoder on camera images and touch, what that gives a robot policy, and how to run it yourself.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://flexitac.github.io/doc/robot-learning/pretraining/">
 <meta property="og:image" content="https://flexitac.github.io/static/images/flexitac.jpg">
@@ -16,8 +16,8 @@
 <link rel="icon" type="image/svg+xml" href="/static/images/favicon.svg">
 <link rel="apple-touch-icon" href="/static/images/apple-touch-icon.png">
 <script>try{var t=localStorage.getItem("ft-docs-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="stylesheet" href="/doc/assets/docs.css?v=20261222b">
-<script src="/doc/assets/docs.js?v=20261222b" defer></script>
+<link rel="stylesheet" href="/doc/assets/docs.css?v=20261223a">
+<script src="/doc/assets/docs.js?v=20261223a" defer></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
@@ -41,34 +41,310 @@
 </header>
 <div class="layout">
   <nav class="sidebar" id="sidebar" aria-label="Documentation">
-    <div class="sidebar-inner"><details class="group" open><summary>Get Started</summary><ul><li><a href="/doc/">Introduction</a></li><li><a href="/doc/get-started/">Quickstart</a><ul><li><a href="/doc/get-started/order-parts/">Order parts</a></li><li><a href="/doc/get-started/fabricate/">Fabricate a sensor</a></li><li><a href="/doc/get-started/stream/">Stream sensor</a></li></ul></li><li><a href="/doc/get-started/pyflexitac/">PyFlexiTac</a></li><li><a href="/doc/get-started/customize/">Customize a sensor</a></li><li><a href="/doc/get-started/troubleshooting/">Troubleshooting</a></li></ul></details><details class="group" open><summary>Learning with FlexiTac</summary><ul><li><a href="/doc/robot-learning/">Overview</a></li><li><a href="/doc/robot-learning/data-collection/">Data collection</a></li><li><a href="/doc/robot-learning/tactile-representation/">Tactile representation</a></li><li><a href="/doc/robot-learning/imitation-learning/">Imitation learning</a><ul><li><a href="/doc/robot-learning/imitation-learning/separate-encoder/">Separate encoder</a></li><li><a href="/doc/robot-learning/imitation-learning/3d-space/">One 3D space</a></li><li><a href="/doc/robot-learning/imitation-learning/pretrained/">Pretrained features</a></li><li><a href="/doc/robot-learning/imitation-learning/consensus/">Policy consensus</a></li><li><a href="/doc/robot-learning/imitation-learning/lerobot/">Example with LeRobot</a></li></ul></li><li><a href="/doc/robot-learning/vla/">VLA</a></li><li><a href="/doc/robot-learning/reinforcement-learning/">Reinforcement learning<span class="soon">Soon</span></a></li><li><a href="/doc/robot-learning/pretraining/" aria-current="page">Pretraining<span class="soon">Soon</span></a></li><li><a href="/doc/robot-learning/world-models/">World models<span class="soon">Soon</span></a></li></ul></details><details class="group" open><summary>FlexiTac in Simulation</summary><ul><li><a href="/doc/simulation/">Isaac Sim &amp; VT-Refine</a></li></ul></details><details class="group" open><summary>Ecosystem</summary><ul><li><a href="/doc/resources/">All resources</a></li><li><a href="/doc/contributing/">Contributing</a></li><li><a href="/">FlexiTac homepage<span class="ext" aria-hidden="true">↗</span></a></li><li><a href="/flexitac-gen/">FlexiTac-Gen<span class="ext" aria-hidden="true">↗</span></a></li><li><a href="https://tna001-ai.github.io/LeFlexiTac/docs.html" target="_blank" rel="noopener">LeFlexiTac<span class="ext" aria-hidden="true">↗</span></a></li><li><a href="https://binghao-huang.github.io/Awesome-FlexiTac/" target="_blank" rel="noopener">Awesome FlexiTac<span class="ext" aria-hidden="true">↗</span></a></li><li><a href="/learn/">Interactive course<span class="ext" aria-hidden="true">↗</span></a></li></ul></details>
+    <div class="sidebar-inner"><details class="group" open><summary>Get Started</summary><ul><li><a href="/doc/">Introduction</a></li><li><a href="/doc/get-started/">Quickstart</a><ul><li><a href="/doc/get-started/order-parts/">Order parts</a></li><li><a href="/doc/get-started/fabricate/">Fabricate a sensor</a></li><li><a href="/doc/get-started/stream/">Stream sensor</a></li></ul></li><li><a href="/doc/get-started/pyflexitac/">PyFlexiTac</a></li><li><a href="/doc/get-started/customize/">Customize a sensor</a></li><li><a href="/doc/get-started/troubleshooting/">Troubleshooting</a></li></ul></details><details class="group" open><summary>Learning with FlexiTac</summary><ul><li><a href="/doc/robot-learning/">Overview</a></li><li><a href="/doc/robot-learning/data-collection/">Data collection</a></li><li><a href="/doc/robot-learning/tactile-representation/">Tactile representation</a></li><li><a href="/doc/robot-learning/imitation-learning/">Imitation learning</a><ul><li><a href="/doc/robot-learning/imitation-learning/separate-encoder/">Separate encoder</a></li><li><a href="/doc/robot-learning/imitation-learning/3d-space/">One 3D space</a></li><li><a href="/doc/robot-learning/imitation-learning/pretrained/">Pretrained features</a></li><li><a href="/doc/robot-learning/imitation-learning/consensus/">Policy consensus</a></li><li><a href="/doc/robot-learning/imitation-learning/lerobot/">Example with LeRobot</a></li></ul></li><li><a href="/doc/robot-learning/vla/">VLA</a></li><li><a href="/doc/robot-learning/reinforcement-learning/">Reinforcement learning<span class="soon">Soon</span></a></li><li><a href="/doc/robot-learning/pretraining/" aria-current="page">Pretraining</a></li><li><a href="/doc/robot-learning/world-models/">World models</a></li></ul></details><details class="group" open><summary>FlexiTac in Simulation</summary><ul><li><a href="/doc/simulation/">Isaac Sim &amp; VT-Refine</a></li></ul></details><details class="group" open><summary>Ecosystem</summary><ul><li><a href="/doc/resources/">All resources</a></li><li><a href="/doc/contributing/">Contributing</a></li><li><a href="/">FlexiTac homepage<span class="ext" aria-hidden="true">↗</span></a></li><li><a href="/flexitac-gen/">FlexiTac-Gen<span class="ext" aria-hidden="true">↗</span></a></li><li><a href="https://tna001-ai.github.io/LeFlexiTac/docs.html" target="_blank" rel="noopener">LeFlexiTac<span class="ext" aria-hidden="true">↗</span></a></li><li><a href="https://binghao-huang.github.io/Awesome-FlexiTac/" target="_blank" rel="noopener">Awesome FlexiTac<span class="ext" aria-hidden="true">↗</span></a></li><li><a href="/learn/">Interactive course<span class="ext" aria-hidden="true">↗</span></a></li></ul></details>
       <div class="sidebar-foot"><a href="/">← FlexiTac home</a></div>
     </div>
   </nav>
   <div class="main">
-    <details class="mtoc"><summary><span>On this page</span><span class="mtoc-cur">Overview</span></summary><ul><li class="l2"><a href="#_top">Overview</a></li><li class="l2"><a href="#today">Available today</a></li><li class="l3"><a href="#touch-in-the-wild">Touch in the Wild: a visuo-tactile encoder</a></li></ul></details>
+    <details class="mtoc"><summary><span>On this page</span><span class="mtoc-cur">Overview</span></summary><ul><li class="l2"><a href="#_top">Overview</a></li><li class="l2"><a href="#how">How the encoder learns</a></li><li class="l3"><a href="#learned">What it learned</a></li><li class="l2"><a href="#gains">What it gives a policy</a></li><li class="l2"><a href="#run">Run it yourself</a></li><li class="l2"><a href="#limits">Limitations</a></li></ul></details>
     <div class="content-row">
       <main id="content" class="content" tabindex="-1">
         <div class="hero" id="_top">
           <h1>Pretraining with touch</h1>
-          <p class="lead">Learning tactile representations from large datasets.</p>
+          <p class="lead">How Touch in the Wild pretrains an encoder on camera images and touch, what that gives a robot policy, and how to run it yourself.</p>
         </div>
         <div class="md">
-<aside class="aside note" aria-label="Coming soon"><p class="aside-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>Coming soon</p><div class="aside-body"><p>We're writing a full guide to this topic. Until then, Touch in the Wild's pretrained encoder and its data are available today.</p></div></aside>
-<h2 id="today"><a class="anchor" href="#today" aria-hidden="true" tabindex="-1">#</a>Available today</h2>
-<h3 id="touch-in-the-wild"><a class="anchor" href="#touch-in-the-wild" aria-hidden="true" tabindex="-1">#</a>Touch in the Wild: a visuo-tactile encoder</h3>
-<p>Touch in the Wild pretrains a visuo-tactile encoder on its handheld demonstrations, then uses it to condition a <a href="/doc/robot-learning/imitation-learning/pretrained/">Diffusion Policy</a>. Pretrain it on your own <a href="/doc/robot-learning/data-collection/#umi">recordings</a> or on the <a href="https://huggingface.co/datasets/binghaohuang-robot/touch_in_the_wild-dataset" target="_blank" rel="noopener">released dataset<span class="ext" aria-hidden="true">↗</span></a>, or start from the <a href="https://huggingface.co/xinyue-zhu/pretrained_mae" target="_blank" rel="noopener">pretrained checkpoint<span class="ext" aria-hidden="true">↗</span></a>. The pretraining set alone is about 88 GB. <a href="https://github.com/XinyueZhuXY/touch_in_the_wild#%E2%80%8Dpretraining-the-visuotactile-mae" target="_blank" rel="noopener">README: Pretraining<span class="ext" aria-hidden="true">↗</span></a> · <a href="https://github.com/XinyueZhuXY/touch_in_the_wild#evaluate-a-checkpoint" target="_blank" rel="noopener">Evaluate a checkpoint<span class="ext" aria-hidden="true">↗</span></a></p>
+<script>(function(){var m={"#today":"#run","#touch-in-the-wild":"#run"},t=m[location.hash];if(t)location.replace(t);})();</script>
+<p>A robot's <strong>policy</strong> is the network that moves it. It learns from <em>demonstrations</em>, recordings of a person doing the task, and has two things to learn from them: what its camera and touch readings mean, and how to move. Demonstrations are slow to collect, so there are rarely many. Pretraining teaches the first part in advance, on recordings of any task. What it trains is the <strong>encoder</strong>: the part of a policy that turns a camera image and a touch map (a grid of pressure readings) into a list of numbers for the rest to work with.</p>
+<p><a href="https://binghao-huang.github.io/touch_in_the_wild/" target="_blank" rel="noopener">Touch in the Wild<span class="ext" aria-hidden="true">↗</span></a> pretrained one on recordings with more than 2.6 million pairs of camera images and touch maps, made with a handheld gripper, and released both the encoder and the recordings. This page shows how the encoder learns, what it gives a policy, and how to run it. You need a robot only to try out a finished policy.</p>
+<h2 id="how"><a class="anchor" href="#how" aria-hidden="true" tabindex="-1">#</a>How the encoder learns</h2>
+<p>The exercise is simple: <strong>hide most of a touch map, then rebuild it from what is left and the camera image.</strong> To do that well, the encoder has to know what contacts look like and how they relate to what the camera sees. The full map is the answer, so nobody has to label anything. This is called a <em>masked autoencoder</em> (MAE).</p>
+<figure class="archsvg">
+<!-- arch:pretrain -->
+<svg class="arch" viewBox="0 0 640 492" width="640" height="492" role="img" aria-label="Touch in the Wild's visuo-tactile encoder. Step 1, 60 to 80 percent of the touch map is hidden, and the camera image stays whole. Step 2, the encoder turns the image into 768 numbers with CLIP's image encoder, and the touch map into 768 with a 3-layer CNN; in cross-attention each reads the other, and together they make 1,536 numbers. Step 3, a small decoder, used only for training, rebuilds the whole touch map from those numbers, and training makes it match the real one. Step 4, a policy gets a copy of the trained encoder, which keeps training. Nothing is hidden now: from the encoder's 1,536 numbers for each of the last two moments and the gripper's pose and opening, a Diffusion Policy predicts the next 16 actions.">
+<circle class="no" cx="9" cy="10" r="9"/>
+<text class="no-t" x="9" y="14" text-anchor="middle">1</text>
+<text class="step" x="25" y="14" text-anchor="start">Hide most of the touch</text>
+<text x="64" y="40" text-anchor="middle">Camera image</text>
+<image href="/doc/assets/img/pretrain-cam.webp?v=3c85719c" x="18" y="46" width="92" height="92" preserveAspectRatio="none"/>
+<text class="tt" x="64" y="166" text-anchor="middle">Touch</text>
+<image class="px" href="/doc/assets/img/pretrain-hidden.webp?v=ec1db9a5" x="0" y="172" width="128" height="96" preserveAspectRatio="none"/>
+<rect class="frame t" x="0" y="172" width="128" height="96" rx="0"/>
+<text class="tt sm" x="64" y="283" text-anchor="middle">60–80% hidden (gray)</text>
+<circle class="no" cx="199" cy="10" r="9"/>
+<text class="no-t" x="199" y="14" text-anchor="middle">2</text>
+<text class="step" x="215" y="14" text-anchor="start">Combine image and touch</text>
+<rect class="blk" x="190" y="26" width="250" height="272" rx="10"/>
+<path class="ln" d="M112 92 L204 92"/>
+<path class="ah" d="M204 92 L197 88 L197 96 Z"/>
+<path class="ln t" d="M130 220 L204 220"/>
+<path class="ah t" d="M204 220 L197 216 L197 224 Z"/>
+<path class="enc" d="M206 65 L300 73 L300 111 L206 119 Z"/>
+<text x="252" y="90" text-anchor="middle">Image encoder</text>
+<text class="mut" x="252" y="104" text-anchor="middle">CLIP ViT-B/16</text>
+<path class="enc t" d="M206 193 L300 201 L300 239 L206 247 Z"/>
+<text class="tt" x="252" y="218" text-anchor="middle">Tactile CNN</text>
+<text class="tt sm" x="252" y="232" text-anchor="middle">3 layers</text>
+<path class="ln" d="M300 92 L312 92"/>
+<rect class="tok" x="314" y="56" width="12" height="12" rx="2"/>
+<rect class="tok" x="314" y="71" width="12" height="12" rx="2"/>
+<rect class="tok" x="314" y="86" width="12" height="12" rx="2"/>
+<rect class="tok" x="314" y="101" width="12" height="12" rx="2"/>
+<rect class="tok" x="314" y="116" width="12" height="12" rx="2"/>
+<text class="mut" x="320" y="143" text-anchor="middle">768</text>
+<path class="ln t" d="M300 220 L312 220"/>
+<rect class="tok t" x="314" y="184" width="12" height="12" rx="2"/>
+<rect class="tok t" x="314" y="199" width="12" height="12" rx="2"/>
+<rect class="tok t" x="314" y="214" width="12" height="12" rx="2"/>
+<rect class="tok t" x="314" y="229" width="12" height="12" rx="2"/>
+<rect class="tok t" x="314" y="244" width="12" height="12" rx="2"/>
+<text class="mut" x="320" y="271" text-anchor="middle">768</text>
+<text x="384" y="60" text-anchor="middle">Cross-attention</text>
+<text class="mut" x="384" y="74" text-anchor="middle">each reads the other</text>
+<path class="arc" d="M328 92 C362 92, 360 124, 394 124"/>
+<path class="ah" d="M400 124 L393 120 L393 128 Z"/>
+<path class="arc t" d="M328 220 C362 220, 360 188, 394 188"/>
+<path class="ah t" d="M400 188 L393 184 L393 192 Z"/>
+<path class="arc" d="M328 106 C362 106, 360 174, 394 174"/>
+<path class="ah" d="M400 174 L393 170 L393 178 Z"/>
+<path class="arc t" d="M328 206 C362 206, 360 138, 394 138"/>
+<path class="ah t" d="M400 138 L393 134 L393 142 Z"/>
+<rect class="tok" x="402" y="94.5" width="12" height="12" rx="2"/>
+<rect class="tok" x="402" y="109.5" width="12" height="12" rx="2"/>
+<rect class="tok" x="402" y="124.5" width="12" height="12" rx="2"/>
+<rect class="tok" x="402" y="139.5" width="12" height="12" rx="2"/>
+<rect class="tok t" x="402" y="157.5" width="12" height="12" rx="2"/>
+<rect class="tok t" x="402" y="172.5" width="12" height="12" rx="2"/>
+<rect class="tok t" x="402" y="187.5" width="12" height="12" rx="2"/>
+<rect class="tok t" x="402" y="202.5" width="12" height="12" rx="2"/>
+<text class="mut" x="408" y="233" text-anchor="middle">1,536</text>
+<text class="mut" x="408" y="245" text-anchor="middle">numbers</text>
+<text class="cap" x="315" y="289" text-anchor="middle">The encoder: this is what you keep</text>
+<circle class="no" cx="471" cy="10" r="9"/>
+<text class="no-t" x="471" y="14" text-anchor="middle">3</text>
+<text class="step" x="487" y="14" text-anchor="start">Rebuild the whole map</text>
+<path class="ln" d="M414 156 L460 156"/>
+<path class="ah" d="M460 156 L453 152 L453 160 Z"/>
+<path class="enc drop" d="M462 137 L522 129 L522 183 L462 175 Z"/>
+<text x="492" y="154" text-anchor="middle">Decoder</text>
+<text class="mut" x="492" y="168" text-anchor="middle">2 layers</text>
+<text class="mut" x="492" y="200" text-anchor="middle">only for</text>
+<text class="mut" x="492" y="212" text-anchor="middle">training</text>
+<path class="ln" d="M522 156 L536 156"/>
+<path class="ah" d="M536 156 L529 152 L529 160 Z"/>
+<text class="tt" x="589" y="109" text-anchor="middle">Rebuilt</text>
+<image class="px" href="/doc/assets/img/pretrain-rebuilt.webp?v=54557e8d" x="538" y="117" width="102" height="76.5" preserveAspectRatio="none"/>
+<rect class="frame t" x="538" y="117" width="102" height="76.5" rx="0"/>
+<text class="mut" x="589" y="211" text-anchor="middle">↕ made to match</text>
+<image class="px" href="/doc/assets/img/pretrain-real.webp?v=098bf7a4" x="538" y="219" width="102" height="76.5" preserveAspectRatio="none"/>
+<rect class="frame t" x="538" y="219" width="102" height="76.5" rx="0"/>
+<text class="tt" x="589" y="311" text-anchor="middle">Real</text>
+<circle class="no" cx="9" cy="342" r="9"/>
+<text class="no-t" x="9" y="346" text-anchor="middle">4</text>
+<text class="step" x="25" y="346" text-anchor="start">Use the encoder in a policy</text>
+<rect class="ph2" x="5" y="361" width="68" height="68" rx="0"/>
+<rect class="ph2" x="85" y="361" width="90" height="67.5" rx="0"/>
+<image href="/doc/assets/img/pretrain-cam.webp?v=3c85719c" x="0" y="366" width="68" height="68" preserveAspectRatio="none"/>
+<image class="px" href="/doc/assets/img/pretrain-real.webp?v=098bf7a4" x="80" y="366" width="90" height="67.5" preserveAspectRatio="none"/>
+<rect class="frame t" x="80" y="366" width="90" height="67.5" rx="0"/>
+<text class="mut" x="87" y="450" text-anchor="middle">last two moments, nothing hidden</text>
+<path class="ln" d="M180 400 L222 400"/>
+<path class="ah" d="M222 400 L215 396 L215 404 Z"/>
+<rect class="blk" x="224" y="370" width="110" height="60" rx="10"/>
+<text x="279" y="398" text-anchor="middle">Encoder</text>
+<text class="mut" x="279" y="412" text-anchor="middle">keeps training</text>
+<path class="ln" d="M279 298 L279 368"/>
+<path class="ah" d="M279 368 L275 361 L283 361 Z"/>
+<text class="mut" x="287" y="334" text-anchor="start">copied</text>
+<path class="ln" d="M334 400 L408 400"/>
+<path class="ah" d="M408 400 L401 396 L401 404 Z"/>
+<text class="mut" x="370" y="393" text-anchor="middle">2 × 1,536</text>
+<rect class="blk" x="410" y="370" width="108" height="60" rx="10"/>
+<text x="464" y="404" text-anchor="middle">Diffusion Policy</text>
+<text x="464" y="474" text-anchor="middle">Gripper pose and opening</text>
+<path class="ln" d="M464 460 L464 432"/>
+<path class="ah" d="M464 432 L460 439 L468 439 Z"/>
+<path class="ln" d="M518 400 L536 400"/>
+<path class="ah" d="M536 400 L529 396 L529 404 Z"/>
+<rect class="ph2" x="538" y="370" width="102" height="60" rx="8"/>
+<path class="wav" d="M550 417 C572 358, 604 372, 628 413"/>
+<circle class="dot" cx="550.0" cy="417.0" r="2.1"/>
+<circle class="dot" cx="552.9" cy="409.9" r="2.1"/>
+<circle class="dot" cx="556.0" cy="403.2" r="2.1"/>
+<circle class="dot" cx="559.8" cy="396.4" r="2.1"/>
+<circle class="dot" cx="564.1" cy="390.2" r="2.1"/>
+<circle class="dot" cx="569.3" cy="384.6" r="2.1"/>
+<circle class="dot" cx="575.4" cy="380.2" r="2.1"/>
+<circle class="dot" cx="582.5" cy="377.7" r="2.1"/>
+<circle class="dot" cx="590.1" cy="377.7" r="2.1"/>
+<circle class="dot" cx="597.3" cy="380.1" r="2.1"/>
+<circle class="dot" cx="603.9" cy="384.0" r="2.1"/>
+<circle class="dot" cx="609.6" cy="388.8" r="2.1"/>
+<circle class="dot" cx="615.0" cy="394.4" r="2.1"/>
+<circle class="dot" cx="619.6" cy="400.3" r="2.1"/>
+<circle class="dot" cx="624.0" cy="406.5" r="2.1"/>
+<circle class="dot" cx="628.0" cy="413.0" r="2.1"/>
+<text x="589" y="450" text-anchor="middle">Next 16 actions</text>
+</svg>
+<!-- /arch:pretrain -->
+<figcaption>Blue marks touch. In the touch maps, the left finger is above the right one; bright cells are pressed hardest, dark purple is no contact and gray is hidden. Drawn to match the <a href="https://arxiv.org/abs/2507.15062" target="_blank" rel="noopener">paper</a> and <a href="https://github.com/XinyueZhuXY/touch_in_the_wild/blob/2a94626/pretrain_mae/pretrain_mae_model.py" target="_blank" rel="noopener">its code</a>; the example is real.</figcaption>
+</figure>
+<ol><li><strong>Hide most of the touch.</strong> Each finger's sensor gives a 12 × 32 map. The two are stacked, left finger on top, and cut into 48 patches of 4 × 4 cells. A random 60 to 80% of the patches are hidden, different ones every time. The camera image stays whole. In one sample in twenty nothing is hidden, so the encoder also sees complete maps, as it will in a policy.</li><li><strong>Combine image and touch.</strong> CLIP's image encoder, which has already learned from images and captions on the web, turns the camera image into 768 numbers. A small CNN turns the touch map into another 768. In cross-attention, the touch numbers are first updated from the image, then the image numbers from the updated touch. Together they are the encoder's output: 1,536 numbers.</li><li><strong>Rebuild the whole map.</strong> A small decoder turns those numbers back into a touch map, and training makes it match the real one (mean squared error over every cell). Everything in the figure's top row learns together, CLIP included.</li><li><strong>Use the encoder in a policy.</strong> The decoder has done its job and is left out, and nothing is hidden any more. A <a href="/doc/robot-learning/imitation-learning/separate-encoder/">Diffusion Policy</a> takes the encoder's numbers for the last two moments, plus the gripper's pose (position and orientation) and how far it is open, and predicts the next 16 actions. The encoder keeps training with the policy, at about a tenth of its learning rate.</li></ol>
+<h3 id="learned"><a class="anchor" href="#learned" aria-hidden="true" tabindex="-1">#</a>What it learned</h3>
+<p>Here is the released encoder on three moments from recordings that were kept out of its training. It gets the first two columns and rebuilds the third:</p>
+<figure class="rebuilt">
+<div class="rebuilt-grid">
+<span>Camera image</span><span>Touch it sees</span><span>What it rebuilds</span><span>Real touch</span>
+<img src="/doc/assets/img/pretrain-cam.webp?v=3c85719c" width="224" height="224" alt="Fish-eye view from the gripper: the two fingers hold a white tumbler above a table outdoors" loading="lazy"><img src="/doc/assets/img/pretrain-hidden.webp?v=ec1db9a5" width="256" height="192" alt="Touch map with 34 of 48 patches hidden; four visible patches show pieces of a wide upright band" loading="lazy"><img src="/doc/assets/img/pretrain-rebuilt.webp?v=54557e8d" width="256" height="192" alt="Rebuilt touch map: a wide upright band on each finger, in the right place" loading="lazy"><img src="/doc/assets/img/pretrain-real.webp?v=098bf7a4" width="256" height="192" alt="Real touch map: almost the same two bands, slightly sharper" loading="lazy">
+<img src="/doc/assets/img/pretrain-cam2.webp?v=28f997d5" width="224" height="224" alt="The fingers hold a book upright in front of a library shelf" loading="lazy"><img src="/doc/assets/img/pretrain-hidden2.webp?v=07d0d335" width="256" height="192" alt="Touch map with 34 of 48 patches hidden; two visible patches show pieces of an upright line, one a contact at the right edge" loading="lazy"><img src="/doc/assets/img/pretrain-rebuilt2.webp?v=4ca12067" width="256" height="192" alt="Rebuilt touch map: an upright line on each finger and a contact along the right edge, in the right places but blurrier" loading="lazy"><img src="/doc/assets/img/pretrain-real2.webp?v=33fc0a90" width="256" height="192" alt="Real touch map: a sharp upright line on each finger and a contact along the right edge" loading="lazy">
+<img src="/doc/assets/img/pretrain-cam3.webp?v=11592e43" width="224" height="224" alt="The fingers hold a flat white package in front of the shelves of a hardware store" loading="lazy"><img src="/doc/assets/img/pretrain-hidden3.webp?v=e9689168" width="256" height="192" alt="Touch map with 34 of 48 patches hidden; one visible patch shows a piece of a slanted line, another a small contact at the bottom" loading="lazy"><img src="/doc/assets/img/pretrain-rebuilt3.webp?v=2fe26957" width="256" height="192" alt="Rebuilt touch map: a blurred slanted line on each finger; the small contact at the bottom is missing" loading="lazy"><img src="/doc/assets/img/pretrain-real3.webp?v=5fa7ed37" width="256" height="192" alt="Real touch map: a sharp slanted line on each finger and a small separate contact at the bottom" loading="lazy">
+</div>
+<figcaption>A tumbler, a book and a flat package: a very good result, a typical one and a poor one.</figcaption>
+</figure>
+<ul><li><strong>It knows what contacts look like.</strong> From a few visible patches, it usually works out where a contact runs on both fingers. The result is blurrier than the real map, and small contacts can get lost, like the one at the bottom of the last map.</li><li><strong>It uses the camera.</strong> When we swapped in the image from another recording, its error on the hidden cells doubled.</li><li><strong>New recordings are harder for it.</strong> Training keeps a tenth of the recordings out. On 25 of those, we measured an average error of 0.007, about four times that on the ones it trained on. A blank map, which guesses no contact anywhere, scores 0.012.</li></ul>
+<p>Rebuilding is only the exercise, though. What counts is how much the encoder helps a policy.</p>
+<h2 id="gains"><a class="anchor" href="#gains" aria-hidden="true" tabindex="-1">#</a>What it gives a policy</h2>
+<p>The paper trains the same policy with and without the pretrained encoder, then has a robot arm put a test tube into a rack:</p>
+<figure class="gains">
+<p class="gains-title">Trials that ended with the tube in the rack</p>
+<p class="gains-key"><span><i class="g0"></i>Without pretraining</span><span><i class="g1"></i>With pretraining</span></p>
+<div class="gain" style="--a:70;--b:85" title="197 demonstrations, 60 epochs: 70% without pretraining, 85% with"><p><b>All the data</b><span>197 demonstrations, 60 epochs</span></p><div role="img" aria-label="70% without pretraining, 85% with"><i class="bar"></i><i class="g0"></i><i class="g1"></i><span class="v0">70%</span><span class="v1">85%</span></div></div>
+<div class="gain" style="--a:40;--b:60" title="60 demonstrations, 60 epochs: 40% without pretraining, 60% with"><p><b>Fewer demonstrations</b><span>60 demonstrations, 60 epochs</span></p><div role="img" aria-label="40% without pretraining, 60% with"><i class="bar"></i><i class="g0"></i><i class="g1"></i><span class="v0">40%</span><span class="v1">60%</span></div></div>
+<div class="gain" style="--a:0;--b:30" title="30 demonstrations, 60 epochs: 0% without pretraining, 30% with"><p><b>Very few demonstrations</b><span>30 demonstrations, 60 epochs</span></p><div role="img" aria-label="0% without pretraining, 30% with"><i class="bar"></i><i class="g0"></i><i class="g1"></i><span class="v0">0%</span><span class="v1">30%</span></div></div>
+<div class="gain" style="--a:5;--b:65" title="197 demonstrations, 10 epochs: 5% without pretraining, 65% with"><p><b>Short training</b><span>197 demonstrations, 10 epochs</span></p><div role="img" aria-label="5% without pretraining, 65% with"><i class="bar"></i><i class="g0"></i><i class="g1"></i><span class="v0">5%</span><span class="v1">65%</span></div></div>
+<p class="gains-axis" aria-hidden="true"><span>0%</span><span>100%</span></p>
+<figcaption>Without pretraining, the encoder starts from CLIP's weights for the image and from scratch for the rest. An epoch is one pass over the demonstrations. From the <a href="https://arxiv.org/abs/2507.15062" target="_blank" rel="noopener">paper</a>: the first row is from Table 1 (20 trials per policy), the others are read from Fig. 7.</figcaption>
+</figure>
+<ul><li><strong>It helps most when data or training is short.</strong> With 30 demonstrations, the policy without pretraining often got stuck right after the grasp.</li><li><strong>It helps the policy look at the contact.</strong> With pretraining, its attention stays on the gripper and the object. Without, it often drifts to the background, such as the edge of a table.</li><li><strong>It carries over to new tasks.</strong> An encoder pretrained without any test-tube recordings did nearly as well: 80% instead of 85%.</li><li><strong>Other tasks gain too.</strong> Inserting a pencil, moving fluid with a pipette and wiping a whiteboard each went up by 10 points.</li></ul>
+<h2 id="run"><a class="anchor" href="#run" aria-hidden="true" tabindex="-1">#</a>Run it yourself</h2>
+<dl class="facts">
+<dt>Computer</dt><dd>Linux with an NVIDIA GPU, up to the RTX 40 series: the project uses PyTorch 2.1, which is older than the RTX 50 series</dd>
+<dt>GPU memory</dt><dd>About 7 GB for the trial run, 19 GB for the full pretraining or a policy</dd>
+<dt>Disk</dt><dd>About 10 GB for the trial run, 190 GB for the full pretraining, 30 GB for a policy, plus the software</dd>
+<dt>Time</dt><dd>Minutes for the trial run, about 5 hours for the full pretraining, 18 hours or more for a policy, all estimated on a 24 GB laptop GPU</dd>
+<dt>Robot</dt><dd>None, except to run a finished policy</dd>
+</dl>
+<ol class="steps"><li id="install-touch-in-the-wild"><p class="step-title">Install Touch in the Wild</p><figure class="code terminal has-title"><figcaption><span class="dots" aria-hidden="true"></span><span class="title">Install</span></figcaption><pre data-lang="bash"><code><span class="tk-k">sudo</span> apt install build-essential git libgl1
+<span class="tk-k">git</span> clone https://github.com/XinyueZhuXY/touch_in_the_wild.git
+<span class="tk-k">cd</span> touch_in_the_wild
+<span class="tk-k">git</span> checkout 2a94626
+mamba env create <span class="tk-f">-f</span> conda_environment.yaml
+mamba activate touchwild</code></pre><button class="copy" type="button" aria-label="Copy code" data-copy><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button></figure>
+<p><code>mamba</code> comes with <a href="https://conda-forge.org/download/" target="_blank" rel="noopener">Miniforge<span class="ext" aria-hidden="true">↗</span></a>, and <code>2a94626</code> is the version this page was checked against. The README also asks for Docker; you only need that to process your own videos. Run everything below in this folder.</p></li><li id="get-the-encoder-and-some-recordings"><p class="step-title">Get the encoder and some recordings</p><figure class="code terminal has-title"><figcaption><span class="dots" aria-hidden="true"></span><span class="title">Download</span></figcaption><pre data-lang="bash"><code>huggingface-cli download xinyue-zhu/pretrained_mae \
+  <span class="tk-f">--local-dir</span> released_encoder
+huggingface-cli download \
+  binghaohuang-robot/touch_in_the_wild-dataset \
+  in_the_wild_data/campus/dataset.zarr.zip \
+  <span class="tk-f">--repo-type</span> dataset <span class="tk-f">--local-dir</span> data</code></pre><button class="copy" type="button" aria-label="Copy code" data-copy><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button></figure>
+<p>This is the released encoder (1.5 GB) and 38 recordings made on a campus (0.6 GB), each with the camera's view and both touch maps.</p></li><li id="see-what-the-encoder-rebuilds"><p class="step-title">See what the encoder rebuilds</p><figure class="code terminal has-title"><figcaption><span class="dots" aria-hidden="true"></span><span class="title">Rebuild hidden touch</span></figcaption><pre data-lang="bash"><code><span class="tk-k">python</span> <span class="tk-f">-m</span> pretrain_mae.pretrain_eval \
+  <span class="tk-f">--checkpoint</span> released_encoder/pretrain_mae.pth \
+  <span class="tk-f">--dataset</span> data/in_the_wild_data/campus/dataset.zarr.zip \
+  <span class="tk-f">--plot_images</span></code></pre><button class="copy" type="button" aria-label="Copy code" data-copy><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button></figure>
+<p>It goes through about 440 frames in random order and saves a folder of pictures for each, such as <code>eval_outputs/sample_00000</code>. Nearly half of the frames show no contact, so look through a few:</p>
+<ul><li><strong><code>compare.png</code></strong> shows the camera image, the touch map with its hidden patches in black, the rebuilt map and the real one.</li><li><strong><code>vision_self_attn.png</code></strong> shows where in the image the encoder looks. When the gripper holds something, that is mostly the fingertips.</li><li><strong><code>cross_attn.png</code></strong> is always one flat color. Cross-attention gets the image as a single list of numbers here, so there are no places to choose between.</li></ul>
+<p>The last line printed is the average error. Expect about 0.0014. That is this encoder at its best, because it has trained on these recordings.</p>
+<p>The first run also downloads CLIP (0.6 GB). If your GPU isn't supported, put <code>CUDA_VISIBLE_DEVICES=""</code> in front of the command to use the processor instead.</p></li><li id="pretrain-an-encoder-of-your-own"><p class="step-title">Pretrain an encoder of your own</p><p>Start with the trial run. It shows the whole process in a few minutes.</p>
+<div class="tabs" data-sync="titw-pretrain"><div role="tablist"><button role="tab" id="tab-1-0" aria-controls="panel-1-0" aria-selected="true" tabindex="0" data-label="Trial run">Trial run</button><button role="tab" id="tab-1-1" aria-controls="panel-1-1" aria-selected="false" tabindex="-1" data-label="Full run">Full run</button></div><div role="tabpanel" id="panel-1-0" aria-labelledby="tab-1-0"><figure class="code terminal has-title"><figcaption><span class="dots" aria-hidden="true"></span><span class="title">Trial run</span></figcaption><pre data-lang="bash"><code>WANDB_MODE=offline python <span class="tk-f">-m</span> pretrain_mae.pretrain_mae \
+  task.dataset_path=data/in_the_wild_data/campus/dataset.zarr.zip \
+  dataloader.batch_size=32 \
+  training.ema_decay=0.99</code></pre><button class="copy" type="button" aria-label="Copy code" data-copy><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button></figure>
+<p>After each of the five epochs it prints <code>Val MSE</code>, the error on four recordings kept out of training. It should end at about 0.006, half that of a blank map. Then see what your encoder rebuilds. <code>YOUR_RUN</code> is the new folder in <code>pretrain_checkpoints/</code>:</p>
+<figure class="code terminal has-title"><figcaption><span class="dots" aria-hidden="true"></span><span class="title">Test your encoder</span></figcaption><pre data-lang="bash"><code><span class="tk-k">python</span> <span class="tk-f">-m</span> pretrain_mae.pretrain_eval \
+  <span class="tk-f">--checkpoint</span> pretrain_checkpoints/YOUR_RUN/epoch_0004.pth \
+  <span class="tk-f">--dataset</span> data/in_the_wild_data/campus/dataset.zarr.zip \
+  <span class="tk-f">--plot_images</span> <span class="tk-f">--out_dir</span> eval_trial</code></pre><button class="copy" type="button" aria-label="Copy code" data-copy><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button></figure>
+<p>Most contacts are in the right place, but fainter than the released encoder's.</p>
+<ul><li><strong>Why the last two settings?</strong> A batch size of 32 gives about 450 training steps; the default of 128 would give about 115. And the encoder you use is a running average of the weights during training. By default it covers thousands of steps, too many for a run this short.</li><li><strong>It only knows the campus.</strong> On the <code>kitchen</code> recordings, an encoder we trained this way did no better than a blank map. The full set has more than 2,700 recordings from 12 places. In the paper, training on all of them instead of a tenth cut the error on new recordings to less than a fifth.</li></ul></div><div role="tabpanel" id="panel-1-1" aria-labelledby="tab-1-1" hidden><figure class="code terminal has-title"><figcaption><span class="dots" aria-hidden="true"></span><span class="title">Full run</span></figcaption><pre data-lang="bash"><code>huggingface-cli download \
+  binghaohuang-robot/touch_in_the_wild-dataset \
+  pretrain_data/pretrain.zarr.zip \
+  <span class="tk-f">--repo-type</span> dataset <span class="tk-f">--local-dir</span> data
+WANDB_MODE=offline python <span class="tk-f">-m</span> pretrain_mae.pretrain_mae \
+  task.dataset_path=data/pretrain_data/pretrain.zarr.zip \
+  +task.cache_dir=data/cache</code></pre><button class="copy" type="button" aria-label="Copy code" data-copy><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button></figure>
+<p>This downloads 88 GB, and the cache takes about as much again. Without the last line, everything is loaded into memory instead. Training takes about 18,500 steps of about 1 second. If your GPU runs out of memory, lower <code>dataloader.batch_size</code>.</p></div></div>
+<p>After every epoch, a checkpoint of about 1.5 GB is saved in a new folder under <code>pretrain_checkpoints/</code>.</p></li><li id="use-the-encoder"><p class="step-title">Use the encoder</p><div class="tabs" data-sync="titw-use"><div role="tablist"><button role="tab" id="tab-2-0" aria-controls="panel-2-0" aria-selected="true" tabindex="0" data-label="Train a policy">Train a policy</button><button role="tab" id="tab-2-1" aria-controls="panel-2-1" aria-selected="false" tabindex="-1" data-label="Your own code">Your own code</button></div><div role="tabpanel" id="panel-2-0" aria-labelledby="tab-2-0"><figure class="code terminal has-title"><figcaption><span class="dots" aria-hidden="true"></span><span class="title">Train a policy</span></figcaption><pre data-lang="bash"><code>ENCODER=released_encoder/pretrain_mae.pth
+TUBES=four_tasks/test_tube_collection
+huggingface-cli download \
+  binghaohuang-robot/touch_in_the_wild-dataset \
+  <span class="tk-v">$TUBES</span>/test_tube_collection.zarr.zip \
+  <span class="tk-f">--repo-type</span> dataset <span class="tk-f">--local-dir</span> data
+<span class="tk-k">python</span> train.py \
+  <span class="tk-f">--config-name</span> train_diffusion_unet_timm_umi_workspace \
+  task.dataset_path=data/<span class="tk-v">$TUBES</span>/test_tube_collection.zarr.zip \
+  task.dataset.n_train_episodes=30 \
+  policy.obs_encoder.pretrain_ckpt_path=<span class="tk-v">$ENCODER</span> \
+  training.num_epochs=61 \
+  logging.mode=offline</code></pre><button class="copy" type="button" aria-label="Copy code" data-copy><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button></figure>
+<p>This trains Touch in the Wild's Diffusion Policy on 30 of its test-tube demonstrations, the case in which pretraining raised success from 0% to 30%. It takes about 18 hours. Without the <code>n_train_episodes</code> line it uses all 197 and takes almost 5 days. The download is 13.5 GB, and all of it is loaded into memory.</p>
+<ul><li><strong>Check that the encoder was loaded.</strong> The log should say <em>TactileAutoencoderModel weights loaded successfully!</em> With a wrong path it says <em>Skipping pretrain loading</em> and carries on without pretraining.</li><li><strong>To use an encoder of your own,</strong> put the path of its checkpoint in <code>ENCODER</code>.</li><li><strong>Find your policy</strong> under <code>data/outputs/</code>. One is saved every tenth epoch, counting from 0. That is why the command asks for 61 epochs: with the paper's 60, the last one saved would be from epoch 50.</li><li><strong>See what pretraining adds.</strong> Train again without the <code>pretrain_ckpt_path</code> line, then compare the two on a robot. The losses alone won't tell you: in the paper, policies with similar training losses still succeeded at different rates.</li><li><strong>On a robot,</strong> it takes the arm, gripper and sensors listed under <a href="/doc/robot-learning/imitation-learning/pretrained/#requirements">Requirements</a>.</li></ul></div><div role="tabpanel" id="panel-2-1" aria-labelledby="tab-2-1" hidden><figure class="code editor has-title"><figcaption><span class="dots" aria-hidden="true"></span><span class="title">use_encoder.py</span></figcaption><pre data-lang="python"><code><span class="tk-k">import</span> torch
+<span class="tk-k">from</span> pretrain_mae.pretrain_mae_model <span class="tk-k">import</span> TactileAutoencoderModel
+
+encoder = TactileAutoencoderModel(predict_channel=<span class="tk-n">1</span>)
+saved = torch.load(<span class="tk-s">"released_encoder/pretrain_mae.pth"</span>,
+                   map_location=<span class="tk-s">"cpu"</span>)
+weights = saved[<span class="tk-s">"ema_state_dict"</span>]
+weights.pop(<span class="tk-s">"n_averaged"</span>)
+weights = {name.removeprefix(<span class="tk-s">"module."</span>): w
+           <span class="tk-k">for</span> name, w <span class="tk-k">in</span> weights.items()}
+encoder.load_state_dict(weights)
+encoder.eval()
+
+<span class="tk-c"># image: batch, camera, RGB, height, width</span>
+<span class="tk-c"># touch: batch, rows, left + right columns</span>
+<span class="tk-c"># all values from 0 to 1</span>
+image = torch.rand(<span class="tk-n">1</span>, <span class="tk-n">1</span>, <span class="tk-n">3</span>, <span class="tk-n">224</span>, <span class="tk-n">224</span>)
+touch = torch.rand(<span class="tk-n">1</span>, <span class="tk-n">12</span>, <span class="tk-n">64</span>)
+<span class="tk-k">with</span> torch.no_grad():
+    features = encoder.encode_unmasked(image, touch)
+<span class="tk-k">print</span>(features.shape)  <span class="tk-c"># torch.Size([1, 1536])</span></code></pre><button class="copy" type="button" aria-label="Copy code" data-copy><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button></figure>
+<p>Save the file in the <code>touch_in_the_wild</code> folder, so that the import works. Then replace the random inputs with your camera image and touch maps, and give the 1,536 numbers to your own policy.</p>
+<p>PyFlexiTac's <a href="/doc/get-started/pyflexitac/#python"><code>normalized</code></a> maps already have the right shape and range. Join the two fingers side by side; the encoder stacks them itself:</p>
+<figure class="code editor"><pre data-lang="python"><code><span class="tk-k">import</span> numpy <span class="tk-k">as</span> np
+both = np.concatenate([left, right], axis=<span class="tk-n">1</span>)
+touch = torch.from_numpy(both)[<span class="tk-k">None</span>]</code></pre><button class="copy" type="button" aria-label="Copy code" data-copy><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button></figure></div></div></li></ol>
+<details class="more" id="own-data">
+<summary>Pretrain on your own recordings <span>With the handheld gripper or your own setup</span></summary>
+<p><strong>With any camera and two 12 × 32 sensors,</strong> write your recordings into one file, in the layout the training script reads. It takes at least three recordings, because the script sets some aside to measure the error. Every image must show the same moment as its touch map (<a href="/doc/robot-learning/data-collection/#tips">tips</a>).</p>
+<figure class="code editor has-title"><figcaption><span class="dots" aria-hidden="true"></span><span class="title">make_dataset.py</span></figcaption><pre data-lang="python"><code><span class="tk-k">import</span> numpy <span class="tk-k">as</span> np
+<span class="tk-k">import</span> zarr
+
+<span class="tk-c"># One (images, touch) pair per recording: replace the zeros.</span>
+<span class="tk-c">#   images: uint8 RGB, (frames, 224, 224, 3)</span>
+<span class="tk-c">#   touch:  float32, 0 to 1, (frames, 12, 64), left + right columns</span>
+recordings = [(np.zeros((<span class="tk-n">300</span>, <span class="tk-n">224</span>, <span class="tk-n">224</span>, <span class="tk-n">3</span>), np.uint8),
+               np.zeros((<span class="tk-n">300</span>, <span class="tk-n">12</span>, <span class="tk-n">64</span>), np.float32))] * <span class="tk-n">10</span>
+
+images = np.concatenate([i <span class="tk-k">for</span> i, t <span class="tk-k">in</span> recordings])
+touch = np.concatenate([t <span class="tk-k">for</span> i, t <span class="tk-k">in</span> recordings])
+ends = np.cumsum([len(t) <span class="tk-k">for</span> i, t <span class="tk-k">in</span> recordings])
+<span class="tk-k">with</span> zarr.ZipStore(<span class="tk-s">"my_dataset.zarr.zip"</span>, mode=<span class="tk-s">"w"</span>) <span class="tk-k">as</span> store:
+    root = zarr.group(store)
+    root.create_dataset(<span class="tk-s">"data/camera0_rgb"</span>, data=images,
+                        chunks=(<span class="tk-n">1</span>, <span class="tk-n">224</span>, <span class="tk-n">224</span>, <span class="tk-n">3</span>))
+    root.create_dataset(<span class="tk-s">"data/camera0_tactile"</span>, data=touch,
+                        chunks=(<span class="tk-n">100</span>, <span class="tk-n">12</span>, <span class="tk-n">64</span>))
+    root.create_dataset(<span class="tk-s">"meta/episode_ends"</span>, data=ends)</code></pre><button class="copy" type="button" aria-label="Copy code" data-copy><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button></figure>
+<p>Run it in the <code>touchwild</code> environment, which has the version of <code>zarr</code> it needs. Then pretrain with <code>task.dataset_path=my_dataset.zarr.zip</code>. If you have less than about three hours of recordings, keep the last two settings of the trial run. Training uses every fifth frame, and you can use the result just like the released encoder.</p>
+<p><strong>With the handheld gripper and its GoPro,</strong> Touch in the Wild's pipeline makes this file for you:</p>
+<ol><li><strong>Record</strong> as described under <a href="/doc/robot-learning/data-collection/#umi">UMI data</a>, and mind its warning about the firmware. Pretraining needs only video and touch, so leave out the mapping and gripper-calibration videos. Put the videos and the touch file (<code>tactile_recording_….json</code>) into one folder, and keep a copy, because the pipeline moves the videos.</li><li><strong>Install Docker,</strong> which the pipeline uses to read the GoPro's motion data.</li><li><strong>Add a missing line.</strong> At this version, <code>scripts_tactile_pipeline/04_generate_replay_buffer_tactile.py</code> needs <code>import sys</code> at the top.</li><li><strong>Build the dataset:</strong></li></ol>
+<figure class="code terminal has-title"><figcaption><span class="dots" aria-hidden="true"></span><span class="title">Build the dataset</span></figcaption><pre data-lang="bash"><code><span class="tk-k">python</span> run_tactile_pipeline.py YOUR_FOLDER \
+  <span class="tk-f">--bag</span> YOUR_FOLDER/tactile_recording_YYYYMMDD_HHMMSS.json
+<span class="tk-k">python</span> scripts_tactile_pipeline/04_generate_replay_buffer_tactile.py \
+  YOUR_FOLDER <span class="tk-f">-o</span> YOUR_FOLDER/dataset.zarr.zip</code></pre><button class="copy" type="button" aria-label="Copy code" data-copy><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button></figure>
+</details>
+<h2 id="limits"><a class="anchor" href="#limits" aria-hidden="true" tabindex="-1">#</a>Limitations</h2>
+<ul><li><strong>One setup.</strong> Every recording comes from the same gripper: a fish-eye camera at the wrist and two 12 × 32 sensors. For another camera or sensor, pretrain on your own recordings.</li><li><strong>Shape more than force.</strong> Each finger's map is scaled by its own strongest reading, so the encoder learns where and how an object touches, and little about how hard.</li><li><strong>One moment at a time.</strong> The encoder sees a single image and touch map, not how a contact changes. The policy gets the last two.</li><li><strong>Not in LeFlexiTac.</strong> ACT, Diffusion Policy, Pi0.5 and SmolVLA <a href="/doc/robot-learning/imitation-learning/lerobot/">in LeFlexiTac</a> train a small tactile CNN of their own and don't load this encoder.</li></ul>
         </div>
         <footer class="page-foot">
           <div class="meta">
             <a href="https://github.com/FlexiTac/FlexiTac.github.io/edit/main/doc/_src/pages/robot-learning/pretraining.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4Zm9-13 4 4"/></svg>Edit page</a>
             <a href="https://github.com/FlexiTac/FlexiTac.github.io/issues/new?title=Docs:+Pretraining+with+touch&amp;labels=documentation" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>Report a problem</a>
-            <span class="updated">Last updated: <time datetime="2026-11-29">Nov 29, 2026</time></span>
+            <span class="updated">Last updated: <time datetime="2026-12-26">Dec 26, 2026</time></span>
           </div>
           <nav class="pager" aria-label="Pagination"><a class="prev" href="/doc/robot-learning/reinforcement-learning/" rel="prev"><span>Previous</span><strong>Reinforcement learning</strong></a><a class="next" href="/doc/robot-learning/world-models/" rel="next"><span>Next</span><strong>World models</strong></a></nav>
         </footer>
       </main>
-      <aside class="toc" aria-label="On this page"><div class="toc-inner"><h2>On this page</h2><ul><li class="l2"><a href="#_top">Overview</a></li><li class="l2"><a href="#today">Available today</a></li><li class="l3"><a href="#touch-in-the-wild">Touch in the Wild: a visuo-tactile encoder</a></li></ul></div></aside>
+      <aside class="toc" aria-label="On this page"><div class="toc-inner"><h2>On this page</h2><ul><li class="l2"><a href="#_top">Overview</a></li><li class="l2"><a href="#how">How the encoder learns</a></li><li class="l3"><a href="#learned">What it learned</a></li><li class="l2"><a href="#gains">What it gives a policy</a></li><li class="l2"><a href="#run">Run it yourself</a></li><li class="l2"><a href="#limits">Limitations</a></li></ul></div></aside>
     </div>
     <footer class="site-foot">
       <p>FlexiTac © 2026 Columbia University · Hardware licensed <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a> · <a href="https://github.com/FlexiTac/FlexiTac.github.io/tree/main/doc/_src" target="_blank" rel="noopener">Docs source on GitHub</a></p>

@@ -1004,6 +1004,42 @@ a.fb-node:hover .flow-label { color: var(--accent); }
 .arch .knob { fill: var(--muted); }
 .archsvg figcaption { margin: .5rem 0 0; font-size: .82rem; line-height: 1.5; color: var(--muted); text-align: center; }
 
+/* Pretraining: the encoder figure, the rebuilt touch maps and the results chart */
+.arch image.px { image-rendering: pixelated; }
+.arch .drop { stroke-dasharray: 4 3; }
+.arch .zoom { fill: none; stroke: var(--accent); stroke-width: 1; opacity: .55; }
+.md figure.rebuilt, .md figure.gains { margin: .25rem 0 1rem; padding: .85rem .9rem .7rem; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--bg-soft); }
+.rebuilt figcaption, .gains figcaption { margin: .65rem auto 0; font-size: .82rem; line-height: 1.5; color: var(--muted); text-align: center; }
+.rebuilt-grid { display: grid; grid-template-columns: 3fr 4fr 4fr 4fr; gap: .5rem .6rem; max-width: 38rem; margin: 0 auto; }
+.rebuilt-grid span { align-self: end; font-size: .78rem; line-height: 1.3; font-weight: 600; text-align: center; color: var(--text-2); }
+.rebuilt-grid img { display: block; width: 100%; height: auto; border-radius: 4px; }
+.rebuilt-grid img[width="256"] { image-rendering: pixelated; }
+.md .gains p { margin: 0; }
+.md .gains .gains-title { font-size: .88rem; font-weight: 650; text-align: center; color: var(--text); }
+.md .gains .gains-key { display: flex; justify-content: center; gap: .2rem 1.4rem; flex-wrap: wrap; margin: .3rem 0 .6rem; font-size: .82rem; }
+.gains-key span { display: inline-flex; align-items: center; gap: .45rem; }
+.gains .g0, .gains .g1 { box-sizing: border-box; width: .8rem; height: .8rem; border-radius: 50%; }
+.gains .g0 { border: 2px solid var(--muted); background: var(--bg-soft); }
+.gains .g1 { background: var(--accent); }
+.gain { display: grid; grid-template-columns: 12rem 1fr; align-items: center; column-gap: .5rem; padding: .3rem 0; }
+.gain p { font-size: .86rem; line-height: 1.35; }
+.gain p b { display: block; color: var(--text); }
+.gain p span { font-size: .78rem; color: var(--muted); }
+.gain > div { position: relative; height: 1.5rem; margin: 0 2.9rem; font-size: .84rem; }
+.gain > div::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 1px solid var(--line-strong); }
+.gain > div > * { position: absolute; top: 50%; left: calc(var(--a) * 1%); transform: translate(-50%, -50%); }
+.gain > div > .g1, .gain > div > .v1 { left: calc(var(--b) * 1%); }
+.gain > div > .bar { width: calc((var(--b) - var(--a)) * 1%); height: 4px; transform: translate(0, -50%); background: var(--accent-line); }
+.gain > div > .v0, .gain > div > .v1 { padding: 0 .25rem; background: var(--bg-soft); }
+.gain > div > .v0 { transform: translate(calc(-100% - .45rem), -50%); color: var(--text-2); }
+.gain > div > .v1 { transform: translate(.45rem, -50%); font-weight: 650; color: var(--text); }
+.md .gains .gains-axis { display: flex; justify-content: space-between; margin: 0 1.7rem 0 14.8rem; font-size: .74rem; color: var(--muted); }
+@media (max-width: 640px) { .gain { grid-template-columns: 1fr; } .md .gains .gains-axis { margin-left: 2.3rem; } }
+
+/* World models: recorded and predicted, side by side in one clip */
+.sample.world-clip > video { max-width: none; background: none; }
+.md .world-clip .clip-cols { display: grid; grid-template-columns: 1fr 1fr; margin: 0 0 .35rem; font-size: .84rem; font-weight: 650; text-align: center; color: var(--text); }
+
 /* Gold fingers in an FFC extender (Troubleshooting page; doc/assets/ffc.js). SVG units are millimetres. */
 .ffc { margin: 1.25rem 0 1.75rem; border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; background: var(--bg-raised); }
 .ffc-bar { display: flex; align-items: center; justify-content: space-between; gap: .5rem .8rem; flex-wrap: wrap; padding: .55rem .8rem; border-bottom: 1px solid var(--line); background: var(--bg-soft); }
@@ -1110,6 +1146,7 @@ a.fb-node:hover .flow-label { color: var(--accent); }
 .lp-row3, .lp-grid2 { display: grid; gap: .6rem; }
 .lp-row3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .lp-grid2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.lp-grid2 a:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .lp-row3 a, .lp-grid2 a {
   display: block; padding: .7rem .9rem; border: 1px solid var(--line); border-radius: var(--r);
   background: var(--bg-raised); color: var(--text); text-decoration: none; transition: border-color .15s ease;

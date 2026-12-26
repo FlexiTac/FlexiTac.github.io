@@ -28,8 +28,8 @@ The FlexiTac Developer Handbook is at https://flexitac.github.io/doc/. Every pag
 - [Example with LeRobot](https://flexitac.github.io/doc/robot-learning/imitation-learning/lerobot/): Add touch to ACT on LeFlexiTac's LeRobot fork, train it with and without touch on an SO-100/101 arm or from public data, then check that touch made the difference.
 - [VLA with touch](https://flexitac.github.io/doc/robot-learning/vla/): How FlexiTac touch joins a vision-language-action model, Pi0.5 or SmolVLA, and how to train and run one.
 - [Reinforcement learning with touch](https://flexitac.github.io/doc/robot-learning/reinforcement-learning/) (in progress): Tactile simulation and sim-to-real refinement.
-- [Pretraining with touch](https://flexitac.github.io/doc/robot-learning/pretraining/) (in progress): Learning tactile representations from large datasets.
-- [World models with touch](https://flexitac.github.io/doc/robot-learning/world-models/) (in progress): Predicting contact and its effects.
+- [Pretraining with touch](https://flexitac.github.io/doc/robot-learning/pretraining/): How Touch in the Wild pretrains an encoder on camera images and touch, what that gives a robot policy, and how to run it yourself.
+- [World models with touch](https://flexitac.github.io/doc/robot-learning/world-models/): How 3D World Simulator learns to predict what a robot will see and feel next, what that is good for, and how to run it and train your own.
 
 ## FlexiTac in Simulation
 

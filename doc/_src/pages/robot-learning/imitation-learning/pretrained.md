@@ -15,7 +15,7 @@ description: Pretrain a visuo-tactile encoder on many image and touch pairs, the
 
 ## How it works {#how}
 
-[Touch in the Wild](https://binghao-huang.github.io/touch_in_the_wild/) first pretrains an encoder on more than 2.6 million image and touch pairs from its handheld demonstrations. A CLIP image encoder reads the camera image, a three-layer CNN reads the two tactile maps, and cross-attention lets each attend to the other. Training hides parts of the tactile images and learns to rebuild them: a masked autoencoder (MAE). For a task, the encoder's output and the gripper's pose and width condition a Diffusion Policy, and the encoder keeps training with it at a lower learning rate ([Pretraining with touch](/doc/robot-learning/pretraining/)).
+[Touch in the Wild](https://binghao-huang.github.io/touch_in_the_wild/) first pretrains one encoder for image and touch together, on more than 2.6 million pairs from its handheld demonstrations. It hides most of each touch map and learns to rebuild it from the rest and the camera image. For a task, the encoder's output and the gripper's pose and width go to a Diffusion Policy, and the encoder keeps training with it at a lower learning rate. [Pretraining with touch](/doc/robot-learning/pretraining/) shows the encoder's architecture, what it adds, and how to train and use it.
 
 The pretraining counts most when task demonstrations are few: with 30 or 60 test-tube demonstrations, the same policy without it often stalled after the grasp ([paper](https://arxiv.org/abs/2507.15062), Sec. 5.3).
 

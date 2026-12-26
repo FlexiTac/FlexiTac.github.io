@@ -1200,14 +1200,14 @@ These pages take you from a working sensor to a policy that uses touch. Each top
 
 [2D tactile maps](https://flexitac.github.io/doc/robot-learning/tactile-representation/#2d) · [3D tactile points](https://flexitac.github.io/doc/robot-learning/tactile-representation/#3d) · [Multimodal features](https://flexitac.github.io/doc/robot-learning/imitation-learning/pretrained/)
 
-[**Imitation learning** ACT · Diffusion Policy](https://flexitac.github.io/doc/robot-learning/imitation-learning/) [**VLA** Pi0.5 · SmolVLA](https://flexitac.github.io/doc/robot-learning/vla/) [**Reinforcement learning** VT-Refine](https://flexitac.github.io/doc/simulation/#vt-refine) [**Pretraining** Visuo-tactile MAE](https://flexitac.github.io/doc/robot-learning/pretraining/)
+[**Imitation learning** ACT · Diffusion Policy](https://flexitac.github.io/doc/robot-learning/imitation-learning/) [**VLA** Pi0.5 · SmolVLA](https://flexitac.github.io/doc/robot-learning/vla/) [**Reinforcement learning** VT-Refine](https://flexitac.github.io/doc/simulation/#vt-refine) [**Pretraining** Visuo-tactile MAE](https://flexitac.github.io/doc/robot-learning/pretraining/) [**World models** 3D World Simulator](https://flexitac.github.io/doc/robot-learning/world-models/)
 
 ---
 
 ## Choose a research workflow
 
 - [**Train your first tactile policy** LeFlexiTac · ACT · SO-100/101 arm or public data](https://flexitac.github.io/doc/robot-learning/imitation-learning/lerobot/)
-- [**Work with existing tactile datasets** Touch in the Wild · VT-Refine](https://flexitac.github.io/doc/robot-learning/pretraining/#touch-in-the-wild)
+- [**Work with existing tactile datasets** Touch in the Wild · VT-Refine](https://flexitac.github.io/doc/robot-learning/pretraining/#run)
 - [**Learn with simulated touch** Isaac Sim · RL fine-tuning](https://flexitac.github.io/doc/simulation/)
 
 A concept map: not every data source, representation and learning method combine directly.
@@ -1292,7 +1292,7 @@ Workbench
 4. **Turn the recordings into a dataset**
    Run the SLAM pipeline on the session folder. [README: SLAM pipeline](https://github.com/XinyueZhuXY/touch_in_the_wild#creating-a-dataset-with-the-slam-pipeline)
 
-Next, [pretrain the visuo-tactile encoder](https://flexitac.github.io/doc/robot-learning/pretraining/#touch-in-the-wild) or start from the released one, then train a [Diffusion Policy](https://flexitac.github.io/doc/robot-learning/imitation-learning/pretrained/).
+Next, [pretrain the visuo-tactile encoder](https://flexitac.github.io/doc/robot-learning/pretraining/#run) or start from the released one, then train a [Diffusion Policy](https://flexitac.github.io/doc/robot-learning/imitation-learning/pretrained/).
 
 ## Good data, either way
 
@@ -1430,6 +1430,10 @@ VT-Refine's code, which 3D-ViTac's [repository](https://github.com/binghao-huang
 **[Learn tactile features from large datasets](https://flexitac.github.io/doc/robot-learning/pretraining/)**
 
 Touch in the Wild's visuo-tactile MAE, pretrained on its released data.
+
+**[Predict touch in 3D](https://flexitac.github.io/doc/robot-learning/world-models/)**
+
+3D World Simulator, a world model that learns from the same kind of tactile points.
 
 
 ---
@@ -1588,6 +1592,8 @@ Camera points Tactile points
 
 **Policy (right).** The two sets are joined into one cloud in the robot's base frame, so each tactile reading sits at its taxel's place among the cameras' points, and a one-hot flag marks each point as visual or tactile. A PointNet++ encoder turns the 1,536 points into 256 numbers, which condition a Diffusion Policy that denoises a sequence of joint positions ([paper](https://arxiv.org/abs/2410.24091), Sec. 4 and App. B.4).
 
+**Same points, another use.** A policy isn't the only thing that can learn from them. [3D World Simulator](https://flexitac.github.io/doc/robot-learning/world-models/) uses the same kind of touch points to predict what a robot will see and feel next.
+
 ## Results
 
 On 3D-ViTac's four two-arm tasks, this beat the same point-cloud policy given touch as separate tactile images through a CNN: 16 to 18 of 20 trials against 10 to 14 ([paper](https://arxiv.org/abs/2410.24091), Table 1). The cost is calibration: the cameras' points and the pads' poses must share one frame.
@@ -1620,7 +1626,7 @@ Image Touch
 
 ## How it works
 
-[Touch in the Wild](https://binghao-huang.github.io/touch_in_the_wild/) first pretrains an encoder on more than 2.6 million image and touch pairs from its handheld demonstrations. A CLIP image encoder reads the camera image, a three-layer CNN reads the two tactile maps, and cross-attention lets each attend to the other. Training hides parts of the tactile images and learns to rebuild them: a masked autoencoder (MAE). For a task, the encoder's output and the gripper's pose and width condition a Diffusion Policy, and the encoder keeps training with it at a lower learning rate ([Pretraining with touch](https://flexitac.github.io/doc/robot-learning/pretraining/)).
+[Touch in the Wild](https://binghao-huang.github.io/touch_in_the_wild/) first pretrains one encoder for image and touch together, on more than 2.6 million pairs from its handheld demonstrations. It hides most of each touch map and learns to rebuild it from the rest and the camera image. For a task, the encoder's output and the gripper's pose and width go to a Diffusion Policy, and the encoder keeps training with it at a lower learning rate. [Pretraining with touch](https://flexitac.github.io/doc/robot-learning/pretraining/) shows the encoder's architecture, what it adds, and how to train and use it.
 
 The pretraining counts most when task demonstrations are few: with 30 or 60 test-tube demonstrations, the same policy without it often stalled after the grasp ([paper](https://arxiv.org/abs/2507.15062), Sec. 5.3).
 
@@ -2086,34 +2092,521 @@ URL: https://flexitac.github.io/doc/robot-learning/reinforcement-learning/
 
 ---
 
-# Pretraining with touch (in progress)
+# Pretraining with touch
 
 URL: https://flexitac.github.io/doc/robot-learning/pretraining/
 
-> Learning tactile representations from large datasets.
+> How Touch in the Wild pretrains an encoder on camera images and touch, what that gives a robot policy, and how to run it yourself.
 
-> **Coming soon**
->
-> We're writing a full guide to this topic. Until then, Touch in the Wild's pretrained encoder and its data are available today.
+A robot's **policy** is the network that moves it. It learns from *demonstrations*, recordings of a person doing the task, and has two things to learn from them: what its camera and touch readings mean, and how to move. Demonstrations are slow to collect, so there are rarely many. Pretraining teaches the first part in advance, on recordings of any task. What it trains is the **encoder**: the part of a policy that turns a camera image and a touch map (a grid of pressure readings) into a list of numbers for the rest to work with.
 
-## Available today
+[Touch in the Wild](https://binghao-huang.github.io/touch_in_the_wild/) pretrained one on recordings with more than 2.6 million pairs of camera images and touch maps, made with a handheld gripper, and released both the encoder and the recordings. This page shows how the encoder learns, what it gives a policy, and how to run it. You need a robot only to try out a finished policy.
 
-### Touch in the Wild: a visuo-tactile encoder
+## How the encoder learns
 
-Touch in the Wild pretrains a visuo-tactile encoder on its handheld demonstrations, then uses it to condition a [Diffusion Policy](https://flexitac.github.io/doc/robot-learning/imitation-learning/pretrained/). Pretrain it on your own [recordings](https://flexitac.github.io/doc/robot-learning/data-collection/#umi) or on the [released dataset](https://huggingface.co/datasets/binghaohuang-robot/touch_in_the_wild-dataset), or start from the [pretrained checkpoint](https://huggingface.co/xinyue-zhu/pretrained_mae). The pretraining set alone is about 88 GB. [README: Pretraining](https://github.com/XinyueZhuXY/touch_in_the_wild#%E2%80%8Dpretraining-the-visuotactile-mae) · [Evaluate a checkpoint](https://github.com/XinyueZhuXY/touch_in_the_wild#evaluate-a-checkpoint)
+The exercise is simple: **hide most of a touch map, then rebuild it from what is left and the camera image.** To do that well, the encoder has to know what contacts look like and how they relate to what the camera sees. The full map is the answer, so nobody has to label anything. This is called a *masked autoencoder* (MAE).
+
+*Blue marks touch. In the touch maps, the left finger is above the right one; bright cells are pressed hardest, dark purple is no contact and gray is hidden. Drawn to match the [paper](https://arxiv.org/abs/2507.15062) and [its code](https://github.com/XinyueZhuXY/touch_in_the_wild/blob/2a94626/pretrain_mae/pretrain_mae_model.py); the example is real.*
+
+1. **Hide most of the touch.** Each finger's sensor gives a 12 × 32 map. The two are stacked, left finger on top, and cut into 48 patches of 4 × 4 cells. A random 60 to 80% of the patches are hidden, different ones every time. The camera image stays whole. In one sample in twenty nothing is hidden, so the encoder also sees complete maps, as it will in a policy.
+2. **Combine image and touch.** CLIP's image encoder, which has already learned from images and captions on the web, turns the camera image into 768 numbers. A small CNN turns the touch map into another 768. In cross-attention, the touch numbers are first updated from the image, then the image numbers from the updated touch. Together they are the encoder's output: 1,536 numbers.
+3. **Rebuild the whole map.** A small decoder turns those numbers back into a touch map, and training makes it match the real one (mean squared error over every cell). Everything in the figure's top row learns together, CLIP included.
+4. **Use the encoder in a policy.** The decoder has done its job and is left out, and nothing is hidden any more. A [Diffusion Policy](https://flexitac.github.io/doc/robot-learning/imitation-learning/separate-encoder/) takes the encoder's numbers for the last two moments, plus the gripper's pose (position and orientation) and how far it is open, and predicts the next 16 actions. The encoder keeps training with the policy, at about a tenth of its learning rate.
+
+### What it learned
+
+Here is the released encoder on three moments from recordings that were kept out of its training. It gets the first two columns and rebuilds the third:
+
+Camera image Touch it sees What it rebuilds Real touch
+
+![Fish-eye view from the gripper: the two fingers hold a white tumbler above a table outdoors](https://flexitac.github.io/doc/assets/img/pretrain-cam.webp?v=3c85719c)
+
+![Touch map with 34 of 48 patches hidden; four visible patches show pieces of a wide upright band](https://flexitac.github.io/doc/assets/img/pretrain-hidden.webp?v=ec1db9a5)
+
+![Rebuilt touch map: a wide upright band on each finger, in the right place](https://flexitac.github.io/doc/assets/img/pretrain-rebuilt.webp?v=54557e8d)
+
+![Real touch map: almost the same two bands, slightly sharper](https://flexitac.github.io/doc/assets/img/pretrain-real.webp?v=098bf7a4)
+
+![The fingers hold a book upright in front of a library shelf](https://flexitac.github.io/doc/assets/img/pretrain-cam2.webp?v=28f997d5)
+
+![Touch map with 34 of 48 patches hidden; two visible patches show pieces of an upright line, one a contact at the right edge](https://flexitac.github.io/doc/assets/img/pretrain-hidden2.webp?v=07d0d335)
+
+![Rebuilt touch map: an upright line on each finger and a contact along the right edge, in the right places but blurrier](https://flexitac.github.io/doc/assets/img/pretrain-rebuilt2.webp?v=4ca12067)
+
+![Real touch map: a sharp upright line on each finger and a contact along the right edge](https://flexitac.github.io/doc/assets/img/pretrain-real2.webp?v=33fc0a90)
+
+![The fingers hold a flat white package in front of the shelves of a hardware store](https://flexitac.github.io/doc/assets/img/pretrain-cam3.webp?v=11592e43)
+
+![Touch map with 34 of 48 patches hidden; one visible patch shows a piece of a slanted line, another a small contact at the bottom](https://flexitac.github.io/doc/assets/img/pretrain-hidden3.webp?v=e9689168)
+
+![Rebuilt touch map: a blurred slanted line on each finger; the small contact at the bottom is missing](https://flexitac.github.io/doc/assets/img/pretrain-rebuilt3.webp?v=2fe26957)
+
+![Real touch map: a sharp slanted line on each finger and a small separate contact at the bottom](https://flexitac.github.io/doc/assets/img/pretrain-real3.webp?v=5fa7ed37)
+
+*A tumbler, a book and a flat package: a very good result, a typical one and a poor one.*
+
+- **It knows what contacts look like.** From a few visible patches, it usually works out where a contact runs on both fingers. The result is blurrier than the real map, and small contacts can get lost, like the one at the bottom of the last map.
+- **It uses the camera.** When we swapped in the image from another recording, its error on the hidden cells doubled.
+- **New recordings are harder for it.** Training keeps a tenth of the recordings out. On 25 of those, we measured an average error of 0.007, about four times that on the ones it trained on. A blank map, which guesses no contact anywhere, scores 0.012.
+
+Rebuilding is only the exercise, though. What counts is how much the encoder helps a policy.
+
+## What it gives a policy
+
+The paper trains the same policy with and without the pretrained encoder, then has a robot arm put a test tube into a rack:
+
+Trials that ended with the tube in the rack
+
+Without pretraining With pretraining
+
+**All the data** 197 demonstrations, 60 epochs
+
+70%85%
+
+**Fewer demonstrations** 60 demonstrations, 60 epochs
+
+40%60%
+
+**Very few demonstrations** 30 demonstrations, 60 epochs
+
+0%30%
+
+**Short training** 197 demonstrations, 10 epochs
+
+5%65%
+
+*Without pretraining, the encoder starts from CLIP's weights for the image and from scratch for the rest. An epoch is one pass over the demonstrations. From the [paper](https://arxiv.org/abs/2507.15062): the first row is from Table 1 (20 trials per policy), the others are read from Fig. 7.*
+
+- **It helps most when data or training is short.** With 30 demonstrations, the policy without pretraining often got stuck right after the grasp.
+- **It helps the policy look at the contact.** With pretraining, its attention stays on the gripper and the object. Without, it often drifts to the background, such as the edge of a table.
+- **It carries over to new tasks.** An encoder pretrained without any test-tube recordings did nearly as well: 80% instead of 85%.
+- **Other tasks gain too.** Inserting a pencil, moving fluid with a pipette and wiping a whiteboard each went up by 10 points.
+
+## Run it yourself
+
+- **Computer:** Linux with an NVIDIA GPU, up to the RTX 40 series: the project uses PyTorch 2.1, which is older than the RTX 50 series
+- **GPU memory:** About 7 GB for the trial run, 19 GB for the full pretraining or a policy
+- **Disk:** About 10 GB for the trial run, 190 GB for the full pretraining, 30 GB for a policy, plus the software
+- **Time:** Minutes for the trial run, about 5 hours for the full pretraining, 18 hours or more for a policy, all estimated on a 24 GB laptop GPU
+- **Robot:** None, except to run a finished policy
+
+1. **Install Touch in the Wild**
+   *Install*
+   ```bash
+   sudo apt install build-essential git libgl1
+   git clone https://github.com/XinyueZhuXY/touch_in_the_wild.git
+   cd touch_in_the_wild
+   git checkout 2a94626
+   mamba env create -f conda_environment.yaml
+   mamba activate touchwild
+   ```
+   `mamba` comes with [Miniforge](https://conda-forge.org/download/), and `2a94626` is the version this page was checked against. The README also asks for Docker; you only need that to process your own videos. Run everything below in this folder.
+2. **Get the encoder and some recordings**
+   *Download*
+   ```bash
+   huggingface-cli download xinyue-zhu/pretrained_mae \
+     --local-dir released_encoder
+   huggingface-cli download \
+     binghaohuang-robot/touch_in_the_wild-dataset \
+     in_the_wild_data/campus/dataset.zarr.zip \
+     --repo-type dataset --local-dir data
+   ```
+   This is the released encoder (1.5 GB) and 38 recordings made on a campus (0.6 GB), each with the camera's view and both touch maps.
+3. **See what the encoder rebuilds**
+   *Rebuild hidden touch*
+   ```bash
+   python -m pretrain_mae.pretrain_eval \
+     --checkpoint released_encoder/pretrain_mae.pth \
+     --dataset data/in_the_wild_data/campus/dataset.zarr.zip \
+     --plot_images
+   ```
+   It goes through about 440 frames in random order and saves a folder of pictures for each, such as `eval_outputs/sample_00000`. Nearly half of the frames show no contact, so look through a few:
+   - **`compare.png`** shows the camera image, the touch map with its hidden patches in black, the rebuilt map and the real one.
+   - **`vision_self_attn.png`** shows where in the image the encoder looks. When the gripper holds something, that is mostly the fingertips.
+   - **`cross_attn.png`** is always one flat color. Cross-attention gets the image as a single list of numbers here, so there are no places to choose between.
+   The last line printed is the average error. Expect about 0.0014. That is this encoder at its best, because it has trained on these recordings.
+   The first run also downloads CLIP (0.6 GB). If your GPU isn't supported, put `CUDA_VISIBLE_DEVICES=""` in front of the command to use the processor instead.
+4. **Pretrain an encoder of your own**
+   Start with the trial run. It shows the whole process in a few minutes.
+   *Trial run*
+   ```bash
+   WANDB_MODE=offline python -m pretrain_mae.pretrain_mae \
+     task.dataset_path=data/in_the_wild_data/campus/dataset.zarr.zip \
+     dataloader.batch_size=32 \
+     training.ema_decay=0.99
+   ```
+   After each of the five epochs it prints `Val MSE`, the error on four recordings kept out of training. It should end at about 0.006, half that of a blank map. Then see what your encoder rebuilds. `YOUR_RUN` is the new folder in `pretrain_checkpoints/`:
+   *Test your encoder*
+   ```bash
+   python -m pretrain_mae.pretrain_eval \
+     --checkpoint pretrain_checkpoints/YOUR_RUN/epoch_0004.pth \
+     --dataset data/in_the_wild_data/campus/dataset.zarr.zip \
+     --plot_images --out_dir eval_trial
+   ```
+   Most contacts are in the right place, but fainter than the released encoder's.
+   - **Why the last two settings?** A batch size of 32 gives about 450 training steps; the default of 128 would give about 115. And the encoder you use is a running average of the weights during training. By default it covers thousands of steps, too many for a run this short.
+   - **It only knows the campus.** On the `kitchen` recordings, an encoder we trained this way did no better than a blank map. The full set has more than 2,700 recordings from 12 places. In the paper, training on all of them instead of a tenth cut the error on new recordings to less than a fifth.
+   *Full run*
+   ```bash
+   huggingface-cli download \
+     binghaohuang-robot/touch_in_the_wild-dataset \
+     pretrain_data/pretrain.zarr.zip \
+     --repo-type dataset --local-dir data
+   WANDB_MODE=offline python -m pretrain_mae.pretrain_mae \
+     task.dataset_path=data/pretrain_data/pretrain.zarr.zip \
+     +task.cache_dir=data/cache
+   ```
+   This downloads 88 GB, and the cache takes about as much again. Without the last line, everything is loaded into memory instead. Training takes about 18,500 steps of about 1 second. If your GPU runs out of memory, lower `dataloader.batch_size`.
+   After every epoch, a checkpoint of about 1.5 GB is saved in a new folder under `pretrain_checkpoints/`.
+5. **Use the encoder**
+   *Train a policy*
+   ```bash
+   ENCODER=released_encoder/pretrain_mae.pth
+   TUBES=four_tasks/test_tube_collection
+   huggingface-cli download \
+     binghaohuang-robot/touch_in_the_wild-dataset \
+     $TUBES/test_tube_collection.zarr.zip \
+     --repo-type dataset --local-dir data
+   python train.py \
+     --config-name train_diffusion_unet_timm_umi_workspace \
+     task.dataset_path=data/$TUBES/test_tube_collection.zarr.zip \
+     task.dataset.n_train_episodes=30 \
+     policy.obs_encoder.pretrain_ckpt_path=$ENCODER \
+     training.num_epochs=61 \
+     logging.mode=offline
+   ```
+   This trains Touch in the Wild's Diffusion Policy on 30 of its test-tube demonstrations, the case in which pretraining raised success from 0% to 30%. It takes about 18 hours. Without the `n_train_episodes` line it uses all 197 and takes almost 5 days. The download is 13.5 GB, and all of it is loaded into memory.
+   - **Check that the encoder was loaded.** The log should say *TactileAutoencoderModel weights loaded successfully!* With a wrong path it says *Skipping pretrain loading* and carries on without pretraining.
+   - **To use an encoder of your own,** put the path of its checkpoint in `ENCODER`.
+   - **Find your policy** under `data/outputs/`. One is saved every tenth epoch, counting from 0. That is why the command asks for 61 epochs: with the paper's 60, the last one saved would be from epoch 50.
+   - **See what pretraining adds.** Train again without the `pretrain_ckpt_path` line, then compare the two on a robot. The losses alone won't tell you: in the paper, policies with similar training losses still succeeded at different rates.
+   - **On a robot,** it takes the arm, gripper and sensors listed under [Requirements](https://flexitac.github.io/doc/robot-learning/imitation-learning/pretrained/#requirements).
+   *use_encoder.py*
+   ```python
+   import torch
+   from pretrain_mae.pretrain_mae_model import TactileAutoencoderModel
+   encoder = TactileAutoencoderModel(predict_channel=1)
+   saved = torch.load("released_encoder/pretrain_mae.pth",
+                      map_location="cpu")
+   weights = saved["ema_state_dict"]
+   weights.pop("n_averaged")
+   weights = {name.removeprefix("module."): w
+              for name, w in weights.items()}
+   encoder.load_state_dict(weights)
+   encoder.eval()
+   # image: batch, camera, RGB, height, width
+   # touch: batch, rows, left + right columns
+   # all values from 0 to 1
+   image = torch.rand(1, 1, 3, 224, 224)
+   touch = torch.rand(1, 12, 64)
+   with torch.no_grad():
+       features = encoder.encode_unmasked(image, touch)
+   print(features.shape)  # torch.Size([1, 1536])
+   ```
+   Save the file in the `touch_in_the_wild` folder, so that the import works. Then replace the random inputs with your camera image and touch maps, and give the 1,536 numbers to your own policy.
+   PyFlexiTac's [`normalized`](https://flexitac.github.io/doc/get-started/pyflexitac/#python) maps already have the right shape and range. Join the two fingers side by side; the encoder stacks them itself:
+   ```python
+   import numpy as np
+   both = np.concatenate([left, right], axis=1)
+   touch = torch.from_numpy(both)[None]
+   ```
+
+Pretrain on your own recordings With the handheld gripper or your own setup
+
+**With any camera and two 12 × 32 sensors,** write your recordings into one file, in the layout the training script reads. It takes at least three recordings, because the script sets some aside to measure the error. Every image must show the same moment as its touch map ([tips](https://flexitac.github.io/doc/robot-learning/data-collection/#tips)).
+
+*make_dataset.py*
+
+```python
+import numpy as np
+import zarr
+
+# One (images, touch) pair per recording: replace the zeros.
+#   images: uint8 RGB, (frames, 224, 224, 3)
+#   touch:  float32, 0 to 1, (frames, 12, 64), left + right columns
+recordings = [(np.zeros((300, 224, 224, 3), np.uint8),
+               np.zeros((300, 12, 64), np.float32))] * 10
+
+images = np.concatenate([i for i, t in recordings])
+touch = np.concatenate([t for i, t in recordings])
+ends = np.cumsum([len(t) for i, t in recordings])
+with zarr.ZipStore("my_dataset.zarr.zip", mode="w") as store:
+    root = zarr.group(store)
+    root.create_dataset("data/camera0_rgb", data=images,
+                        chunks=(1, 224, 224, 3))
+    root.create_dataset("data/camera0_tactile", data=touch,
+                        chunks=(100, 12, 64))
+    root.create_dataset("meta/episode_ends", data=ends)
+```
+
+Run it in the `touchwild` environment, which has the version of `zarr` it needs. Then pretrain with `task.dataset_path=my_dataset.zarr.zip`. If you have less than about three hours of recordings, keep the last two settings of the trial run. Training uses every fifth frame, and you can use the result just like the released encoder.
+
+**With the handheld gripper and its GoPro,** Touch in the Wild's pipeline makes this file for you:
+
+1. **Record** as described under [UMI data](https://flexitac.github.io/doc/robot-learning/data-collection/#umi), and mind its warning about the firmware. Pretraining needs only video and touch, so leave out the mapping and gripper-calibration videos. Put the videos and the touch file (`tactile_recording_….json`) into one folder, and keep a copy, because the pipeline moves the videos.
+2. **Install Docker,** which the pipeline uses to read the GoPro's motion data.
+3. **Add a missing line.** At this version, `scripts_tactile_pipeline/04_generate_replay_buffer_tactile.py` needs `import sys` at the top.
+4. **Build the dataset:**
+
+*Build the dataset*
+
+```bash
+python run_tactile_pipeline.py YOUR_FOLDER \
+  --bag YOUR_FOLDER/tactile_recording_YYYYMMDD_HHMMSS.json
+python scripts_tactile_pipeline/04_generate_replay_buffer_tactile.py \
+  YOUR_FOLDER -o YOUR_FOLDER/dataset.zarr.zip
+```
+
+## Limitations
+
+- **One setup.** Every recording comes from the same gripper: a fish-eye camera at the wrist and two 12 × 32 sensors. For another camera or sensor, pretrain on your own recordings.
+- **Shape more than force.** Each finger's map is scaled by its own strongest reading, so the encoder learns where and how an object touches, and little about how hard.
+- **One moment at a time.** The encoder sees a single image and touch map, not how a contact changes. The policy gets the last two.
+- **Not in LeFlexiTac.** ACT, Diffusion Policy, Pi0.5 and SmolVLA [in LeFlexiTac](https://flexitac.github.io/doc/robot-learning/imitation-learning/lerobot/) train a small tactile CNN of their own and don't load this encoder.
 
 
 ---
 
-# World models with touch (in progress)
+# World models with touch
 
 URL: https://flexitac.github.io/doc/robot-learning/world-models/
 
-> Predicting contact and its effects.
+> How 3D World Simulator learns to predict what a robot will see and feel next, what that is good for, and how to run it and train your own.
 
-> **Coming soon**
->
-> We're writing this page. Questions or ideas in the meantime? Ask on [Discord](https://discord.gg/6gw887Vxms).
+A **world model** predicts what happens next. Give it what the robot sees and feels now and the action it is about to take, and it returns the next moment. Feed that back in, again and again, and you have a simulator that was learned from recordings.
+
+[3D World Simulator](https://jwang771.github.io/3dworldsimulator/) predicts touch as well as sight, both in 3D. Touch has the same form as in [3D-ViTac](https://flexitac.github.io/doc/robot-learning/imitation-learning/3d-space/): every taxel (one sensing cell of a touch pad) is a point in the same space as the points that depth cameras measure. Only the job is different. 3D-ViTac gives the points to a policy, which decides how to move. Here they go to a model that predicts what a move will do. The code, trained models and recordings are public, and you can use them without a robot.
+
+## What it predicts
+
+Here the released model is given 0.8 seconds of a recording. For the next 28 seconds, it gets nothing but the robot's actions:
+
+*Shown at twice the real speed. The right hand handles a plug, the left hand holds the socket it belongs in. Below are the touch maps of each hand's two fingertips. The model covers only the space above the table, so the wall is missing.*
+
+- **Contact comes and goes at the right time.** The model is right 97% of the time about whether a finger touches something, and every release and new grasp comes within 0.3 seconds of the real one.
+- **The touch maps are close, but not exact.** Contacts are blurrier, about 3 mm off and a third weaker at their peak.
+- **Errors don't pile up.** After 20 seconds, the error is no larger than after 2.
+
+This is the model's best case, because it was trained on this recording. On new ones, expect larger errors.
+
+## How it works
+
+*Blue marks touch. Bright touch points are pressed hardest, dark purple ones not at all. The colors of the grids only tell cells apart. The pictures show a real recording and what the released model makes of it, and the steps follow [its code](https://github.com/jwang771/3d-world-simulator/tree/e17a08a).*
+
+1. **Put sight and touch in one 3D scene.** The depth cameras give about 750,000 points per moment, each with a position and a color. The robot's joint angles tell where its fingertips are, so [every taxel becomes a point too](https://flexitac.github.io/doc/robot-learning/tactile-representation/#build): 1,536 on four fingertips. Its color stands for how hard it is pressed, compared with the strongest point on the same pad. The model gets sight and touch as one set of points, all of the same kind.
+2. **Squeeze it into a small grid.** The *encoder*, a CNN that skips empty space, turns the points into a grid of 64 × 16 × 64 cells with 8 numbers in each. That is about a ninth of the numbers that went in, and every cell always stands for the same place.
+3. **Predict the next grid.** The *dynamics model*, a 3D U-Net, takes the last 8 grids and the robot's actions (for each arm, where the hand should go, how it is turned and how far the gripper opens). From these it predicts the grid 0.1 seconds later. To look further ahead, it continues from its own predictions. It practices this in training: first with one step, in the end with ten in a row.
+4. **Decode sight and touch.** The *decoder* turns a grid back into a scene of small colored blobs, as in Gaussian splatting, which can be drawn from any angle, and into touch points, each with a position and a pressure.
+
+The encoder and decoder learn first, together, by rebuilding the scenes they are given. The dynamics model learns second, and only from grids.
+
+## What it's good for
+
+The paper trains policies to put the plug into the socket, half of them on demonstrations made inside the world model, and tests all of them on the real robot:
+
+Trials that ended with the plug in the socket
+
+Policy without touch Policy with touch
+
+**Real demonstrations** 100, on the robot
+
+16%81%
+
+**Predicted demonstrations** 100, in the world model
+
+18%68%
+
+*Average of four policies (ACT, Diffusion Policy, Pi0.5 and Cosmos Policy). They see only the right wrist's camera, from which the socket is mostly hidden. Read from Fig. 6 of the [paper](https://arxiv.org/abs/2611.04492).*
+
+- **Make training data.** With touch, policies trained only on predicted demonstrations come close to those trained on real ones. Without it, neither kind works, so it matters that the model predicts touch.
+- **Test a policy before the robot does.** Policies that do well in the model also do well on the robot. The two success rates have a correlation of 0.96 for this task, 0.97 for folding cloth and 0.86 for pushing a T-shaped block.
+- **Plan ahead.** The robot can try out many moves in the model and make only the best one. The paper does this with cloth, rope and foam the model had never seen. That was a different model, trained without touch on a dataset of 198 objects, and it isn't released.
+
+It also predicts touch more accurately than the six other models in the paper: its average error is more than a third lower than the next best's.
+
+## Run it yourself
+
+Just curious? The [online demo](https://jwang771.github.io/3dworldsimulator/#demo) lets you move the robot in your browser. It runs on the authors' GPU and takes about 45 seconds to start. To run the model or train one of your own, you need:
+
+- **Computer:** Linux with an NVIDIA GPU and [conda](https://conda-forge.org/download/)
+- **GPU memory:** Training the dynamics model takes about 2.3 GB. We haven't measured the rest, and the autoencoder probably needs much more. The authors trained both on 32 GB
+- **Disk:** About 1 GB for the released models, 3 GB for the trial run, 120 GB for the full run, plus the software
+- **Time:** We estimate 10 to 30 minutes for the trial run. The full run can take days: on an RTX 5080 laptop GPU, one autoencoder step [took 1.6 seconds](https://github.com/jwang771/3d-world-simulator/pull/3), and there are 250,000. The paper gives about 16 hours per model on an RTX 5090, but for a smaller grid and fewer points than the code uses now
+- **Robot:** None
+
+1. **Install 3D World Simulator**
+   *Install*
+   ```bash
+   sudo apt install build-essential git
+   git clone https://github.com/jwang771/3d-world-simulator.git
+   cd 3d-world-simulator
+   git checkout e17a08a
+   conda env create -f environment.yml
+   conda activate 3dws
+   ```
+   `e17a08a` is the version this page was checked against. Run everything below in this folder.
+   **On an RTX 50 GPU,** also build one of the libraries yourself, because its ready-made version doesn't support these GPUs:
+   *Only for RTX 50 GPUs*
+   ```bash
+   mkdir -p spconv-build
+   TMPDIR=$PWD/spconv-build bash env/build_spconv.sh
+   ```
+   Keep the `spconv-build` folder: the library runs from there.
+2. **Run the released model**
+   *Download*
+   ```bash
+   hf download jwang771/3d-world-simulator \
+     --repo-type dataset --include "checkpoints/*" \
+     --local-dir hub
+   ```
+   Let it predict 20 seconds of a recording, seen from two cameras:
+   *Predict*
+   ```bash
+   python scripts/rollout.py \
+     --task hub/checkpoints/assembly \
+     --steps 200 --view cams --cams 0,1 --compare \
+     --no-background --out out/released.mp4
+   ```
+   In the video, the prediction is on top. Below it is the recording, drawn by the same decoder. The last line printed is the error at the first and the last step: the average squared difference between the predicted and the recorded grid. Both should be about 0.002. A model that predicts no change at all would get 0.005 and 0.019. The first run takes longer, because the renderer has to be compiled.
+   The video doesn't show touch. This script prints it:
+   *touch.py*
+   ```python
+   from models.world_model import WorldModel
+   wm = WorldModel("hub/checkpoints/assembly")
+   grids, actions = wm.load_episode()     # a recording
+   state = wm.seed(grids, actions)        # start from 8 grids
+   rest = actions[state.t:state.t + 200]
+   for i, action in enumerate(rest, 1):
+       grid = wm.step(state, action)      # predict 0.1 s ahead
+       # x, y, z in meters and a pressure from 0 to 1
+       points, pressure = wm.tactile_particles(grid)
+       pressed = points[pressure > 0.3]
+       print(f"{i / 10:.1f} s ahead: {len(pressed)} points pressed")
+   ```
+   Save it in the same folder and run `python touch.py`. The decoder makes several points per taxel, so look at how the number rises and falls: after about 17 seconds it drops to 0, because both hands have let go.
+   To steer the robot yourself, run `python -m demo.server_fast --release hub/checkpoints` and open `http://localhost:8000`. Choose the part assembly task and the *3D particles* view to see the touch points. There they go from black (no contact) through red to yellow.
+3. **Get the recordings**
+   Start with the trial run. It takes you through the whole training quickly, to check that every step works on your computer.
+   *Trial run*
+   ```bash
+   EPISODES=data/processed/assembly/packed
+   hf download jwang771/3d-world-simulator \
+     $EPISODES/episode_{206,207,209,12}.hdf5 \
+     --repo-type dataset --local-dir hub
+   mkdir -p data/trial/train data/trial/val
+   ln -s $PWD/hub/$EPISODES/episode_{206,207,209}.hdf5 \
+     data/trial/train
+   ln -s $PWD/hub/$EPISODES/episode_12.hdf5 data/trial/val
+   ```
+   Three recordings to train on and one to check with, 1.1 GB in total.
+   *Full run*
+   ```bash
+   hf download jwang771/3d-world-simulator \
+     --repo-type dataset --include "data/processed/assembly/*" \
+     --local-dir hub
+   mkdir -p data
+   ln -s $PWD/hub/data/processed/assembly data/assembly
+   python scripts/link_splits.py data/assembly
+   ```
+   All 210 recordings, 84 GB. The last command sets ten of them aside to check with.
+4. **Train the autoencoder**
+   This is the encoder and the decoder.
+   *Trial run*
+   ```bash
+   python scripts/train_vae.py --task assembly \
+     --data-root data --datasets trial \
+     --out-dir runs/trial/vae \
+     --n-epochs 3 --iters 100 --val-iters 5 \
+     --phase-a 1 --phase-b 0 --wrist-start 2
+   ```
+   The last two lines shorten the training and bring forward what normally starts later: drawing the scene (epoch 10) and using the wrist camera (epoch 70).
+   *Full run*
+   ```bash
+   python scripts/train_vae.py --task assembly \
+     --data-root data --out-dir runs/assembly/vae
+   ```
+   If it gets interrupted, run it again with `--resume runs/assembly/vae/checkpoints/latest.pth`.
+   After each epoch, it prints two errors: `train`, on the recordings it trains on, and `val`, on a few moments from those set aside. `val` is measured only every tenth epoch and repeated in between.
+5. **Turn the recordings into grids**
+   Encoding every recording once, in advance, saves a lot of time later. The script skips recordings that already have a grid, so if you train the autoencoder again, delete the old grids first.
+   *Trial run*
+   ```bash
+   for part in train val; do
+     python scripts/export_latents.py \
+       --vae-ckpt runs/trial/vae/checkpoints/latest.pth \
+       --packed-dir data/trial/$part \
+       --out-dir runs/trial/latents/$part
+   done
+   ```
+   *Full run*
+   ```bash
+   for part in train val; do
+     python scripts/export_latents.py \
+       --vae-ckpt runs/assembly/vae/checkpoints/latest.pth \
+       --packed-dir data/assembly/$part \
+       --out-dir runs/assembly/latents/$part
+   done
+   ```
+   The grids take up about 19 GB. Expect this to take more than an hour.
+6. **Train the dynamics model**
+   *Trial run*
+   ```bash
+   python scripts/train_dynamics.py \
+     --latent-dir runs/trial/latents/train \
+     --val-latent-dir runs/trial/latents/val \
+     --out-dir runs/trial/dynamics \
+     --tactile-alpha 20 --iters 50 --val-iters 5 \
+     --ar-schedule 1 2 --ar-schedule-epochs 1 2
+   ```
+   *Full run*
+   ```bash
+   python scripts/train_dynamics.py \
+     --latent-dir runs/assembly/latents/train \
+     --val-latent-dir runs/assembly/latents/val \
+     --out-dir runs/assembly/dynamics \
+     --tactile-alpha 20
+   ```
+   It can be resumed in the same way as the autoencoder.
+   - **`--tactile-alpha 20`** makes errors around the touch pads count 20 times as much. The released model was trained this way, but the README leaves the option out, and without it the weight is 1.
+   - **`ar` in the log** is the number of its own predictions the model continues from. In the full run, it grows from 1 to 10. `train` adds up the errors of all these predictions, so it jumps whenever `ar` grows. `val` is the average per prediction.
+7. **See what your model predicts**
+   Pack the two models into one folder, then run them as you ran the released ones, on a recording they have never seen. The first command fixes a bug in the packing script, which would otherwise leave out the part that decodes touch.
+   *Trial run*
+   ```bash
+   sed -i 's/tactile = ck.*/tactile = True/' \
+     scripts/export_release.py
+   python scripts/export_release.py --out runs/trial/task \
+     --run runs/trial/vae/checkpoints/latest.pth \
+     runs/trial/dynamics/checkpoints/latest.pth \
+     runs/trial/latents/val/episode_12_latents.h5 \
+     data/trial/val/episode_12.hdf5
+   python scripts/rollout.py --task runs/trial/task \
+     --steps 80 --view cams --cams 0,1 --compare \
+     --out out/trial.mp4
+   ```
+   After so little training, expect only a blur.
+   *Full run*
+   ```bash
+   sed -i 's/tactile = ck.*/tactile = True/' \
+     scripts/export_release.py
+   python scripts/export_release.py --out runs/assembly/task \
+     --run runs/assembly/vae/checkpoints/latest.pth \
+     runs/assembly/dynamics/checkpoints/latest.pth \
+     runs/assembly/latents/val/episode_12_latents.h5 \
+     data/assembly/val/episode_12.hdf5
+   python scripts/rollout.py --task runs/assembly/task \
+     --steps 200 --view cams --cams 0,1 --compare \
+     --out out/mine.mp4
+   ```
+   For the touch, put `runs/assembly/task` into `touch.py`.
+
+## Limitations
+
+- **One model per task.** Each released model knows one scene, from 100 to 200 recordings. For another task, you record and train again.
+- **No tools for policies yet.** The code can't record demonstrations made inside the model or run a policy there. You would build both yourself, starting from the loop in `touch.py`.
+- **Everything has to be calibrated.** As in 3D-ViTac, the cameras and the pads must share one 3D frame.
+- **Touch in your own recordings takes extra work.** To train with touch, you also need the 3D position of every taxel at every moment, and marks for the cells that belong to the robot and its fingers. The authors' tool for that isn't released. Without it, you can train a model that predicts only what the cameras see (`--recipe minimal`).
+- **Shape more than force.** While a pad is pressed, its strongest reading is almost always scaled to 1, so a light touch looks the same as a hard press. The model learns where and how a finger touches, and little about how hard.
 
 
 ---
@@ -2284,6 +2777,7 @@ The parts to buy (Velostat, laminating sheets, polyimide tape, cables, Arduino N
 | **LeFlexiTac**: touch for LeRobot | [Project](https://tna001-ai.github.io/LeFlexiTac/) · [Docs](https://tna001-ai.github.io/LeFlexiTac/docs.html) · [Code](https://github.com/TNA001-AI/lerobot_tactile) |
 | **Touch in the Wild** (NeurIPS 2025): handheld visuo-tactile data collection | [Project](https://binghao-huang.github.io/touch_in_the_wild/) · [Paper](https://arxiv.org/abs/2507.15062) · [Code](https://github.com/XinyueZhuXY/touch_in_the_wild) · [Data collection](https://github.com/XinyueZhuXY/touch_in_the_wild-data-collection) · [Gripper guide](https://docs.google.com/document/d/1Gxd2PzVo-sH_XbvnVw_r3eI5i3I3t0rr7JdhpN1PJMA/edit?tab=t.0#heading=h.dcjpnwh7wh40) · [Dataset](https://huggingface.co/datasets/binghaohuang-robot/touch_in_the_wild-dataset) · [Pretrained encoder](https://huggingface.co/xinyue-zhu/pretrained_mae) · [Video](https://www.youtube.com/watch?v=gMoedqqJ0Rg) |
 | **3D-ViTac** (CoRL 2024): the visuo-tactile point cloud | [Project](https://binghao-huang.github.io/3D-ViTac/) · [Paper](https://arxiv.org/abs/2410.24091) · [Training code](https://github.com/binghao-huang/3d-vitac-training-code) · [Video](https://www.youtube.com/watch?v=ZN3mHMNZC7Q) |
+| **3D World Simulator** (2026): a world model that predicts sight and touch in 3D | [Project](https://jwang771.github.io/3dworldsimulator/) · [Paper](https://arxiv.org/abs/2611.04492) · [Code](https://github.com/jwang771/3d-world-simulator) · [Dataset and trained models](https://huggingface.co/datasets/jwang771/3d-world-simulator) |
 
 How to use them: [Data collection](https://flexitac.github.io/doc/robot-learning/data-collection/), then the other [Learning with FlexiTac](https://flexitac.github.io/doc/robot-learning/) pages.
 
@@ -2323,6 +2817,7 @@ How to use them: [Tactile simulation](https://flexitac.github.io/doc/simulation/
 - The FPC drawings, the exploded view and the colours of the boards follow [Learn FlexiTac](https://flexitac.github.io/learn/).
 - The "What you'll build" renders on [Quickstart](https://flexitac.github.io/doc/get-started/) are made the same way: the sensor from the V2 Gerbers on the HandUMI finger, the reading board from its Gerbers and parts list, the Arduino Nano laid out as in Learn FlexiTac, and the FFC extenders modeled on Adafruit's product photos.
 - The sample clips on [Data collection](https://flexitac.github.io/doc/robot-learning/data-collection/) come from the [LeFlexiTac](https://tna001-ai.github.io/LeFlexiTac/) and [Touch in the Wild](https://binghao-huang.github.io/touch_in_the_wild/) project pages.
+- The pictures on [Pretraining](https://flexitac.github.io/doc/robot-learning/pretraining/) are made from Touch in the Wild's public recordings and its released encoder. The pictures and the clip on [World models](https://flexitac.github.io/doc/robot-learning/world-models/) are made from 3D World Simulator's public recordings and its released model.
 - The point cloud viewer and the tactile map on [Tactile representation](https://flexitac.github.io/doc/robot-learning/tactile-representation/) show one plug–socket demonstration replayed in [FlexiTac-IsaacSim-Simulation](https://github.com/binghao-huang/FlexiTac-IsaacSim-Simulation) (Isaac Sim 6.2 and Isaac Lab 3.0): the ALOHA robot with UMI-style fingers, the WarpSdf tactile sensors, and an RTX camera for the pictures and the depth behind the camera points.
 - The xArm render in the Introduction's Design card comes from the [FlexiTac-Gen](https://flexitac.github.io/flexitac-gen/) library: the gripper is UFACTORY's 3D model, and the sensor is the FlexiTac V2 design.
 - The FlexiTac hardware is © 2026 Columbia University, licensed under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). PyFlexiTac is MIT-licensed. Other projects carry their own licenses.
@@ -2399,6 +2894,7 @@ Not sure where a problem comes from? Ask on [Discord](https://discord.gg/6gw887V
 | `flexitac-*` commands, the Python API, `flexitac-flash` firmware | [WT-MM/PyFlexiTac](https://github.com/WT-MM/PyFlexiTac/issues) |
 | LeFlexiTac: teleoperation and training on the SO-100/101 | [TNA001-AI/lerobot_tactile](https://github.com/TNA001-AI/lerobot_tactile/issues) |
 | Touch in the Wild | [XinyueZhuXY/touch_in_the_wild](https://github.com/XinyueZhuXY/touch_in_the_wild/issues) |
+| 3D World Simulator | [jwang771/3d-world-simulator](https://github.com/jwang771/3d-world-simulator/issues) |
 | The Isaac Sim tactile simulation | [binghao-huang/FlexiTac-IsaacSim-Simulation](https://github.com/binghao-huang/FlexiTac-IsaacSim-Simulation/issues) |
 | These docs | [FlexiTac/FlexiTac.github.io](https://github.com/FlexiTac/FlexiTac.github.io/issues) |
 

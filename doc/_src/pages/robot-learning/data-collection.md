@@ -98,7 +98,7 @@ Record the tactile streams with ROS 2 while the GoPro films. [Data collection pr
 Run the SLAM pipeline on the session folder. [README: SLAM pipeline](https://github.com/XinyueZhuXY/touch_in_the_wild#creating-a-dataset-with-the-slam-pipeline)
 :::
 
-Next, [pretrain the visuo-tactile encoder](/doc/robot-learning/pretraining/#touch-in-the-wild) or start from the released one, then train a [Diffusion Policy](/doc/robot-learning/imitation-learning/pretrained/).
+Next, [pretrain the visuo-tactile encoder](/doc/robot-learning/pretraining/#run) or start from the released one, then train a [Diffusion Policy](/doc/robot-learning/imitation-learning/pretrained/).
 
 ## Good data, either way {#tips}
 
