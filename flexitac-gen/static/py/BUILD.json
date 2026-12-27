@@ -1,8 +1,8 @@
 {
   "generator_version": "deterministic-sensor-core/0.4.0",
-  "engine_zip_sha256": "cd0caf99f95f6fef010e6d83a33ce408bc7bcc28771724999f52d26920bf2b3d",
+  "engine_zip_sha256": "f1f411f47a1aaa95c11c125776b613581caece08b3d1f4d7673413e343d62f7c",
   "github": {
-    "stars": 201,
+    "stars": 206,
     "forks": 17
   },
   "library": {
