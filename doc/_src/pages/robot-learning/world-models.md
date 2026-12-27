@@ -22,7 +22,7 @@ Here the released model is given 0.8 seconds of a recording. For the next 28 sec
 - **The touch maps are close, but not exact.** Contacts are blurrier, about 3 mm off and a third weaker at their peak.
 - **Errors don't pile up.** After 20 seconds, the error is no larger than after 2.
 
-This is the model's best case, because it was trained on this recording. On new ones, expect larger errors.
+It does about as well on other recordings: on eight more, it was right about contact 94% to 100% of the time. The project doesn't say which recordings this model was trained on, so it may have seen all of them before.
 
 ## How it works {#how}
 
@@ -150,9 +150,9 @@ Just curious? The [online demo](https://jwang771.github.io/3dworldsimulator/#dem
 
 <dl class="facts">
 <dt>Computer</dt><dd>Linux with an NVIDIA GPU and <a href="https://conda-forge.org/download/" target="_blank" rel="noopener">conda</a></dd>
-<dt>GPU memory</dt><dd>Training the dynamics model takes about 2.3 GB. We haven't measured the rest, and the autoencoder probably needs much more. The authors trained both on 32 GB</dd>
-<dt>Disk</dt><dd>About 1 GB for the released models, 3 GB for the trial run, 120 GB for the full run, plus the software</dd>
-<dt>Time</dt><dd>We estimate 10 to 30 minutes for the trial run. The full run can take days: on an RTX 5080 laptop GPU, one autoencoder step <a href="https://github.com/jwang771/3d-world-simulator/pull/3" target="_blank" rel="noopener">took 1.6 seconds</a>, and there are 250,000. The paper gives about 16 hours per model on an RTX 5090, but for a smaller grid and fewer points than the code uses now</dd>
+<dt>GPU memory</dt><dd>4 GB. Only training your own encoder and decoder takes more: <a href="#autoencoder">24 GB</a></dd>
+<dt>Disk</dt><dd>18 GB for the software, 1 GB for the released models, 2 GB for the trial run and 110 GB for the full run</dd>
+<dt>Time</dt><dd>15 minutes to install and about 30 for the trial run, measured on a laptop with an RTX PRO 5000. At that speed, the full run takes about a day and a half</dd>
 <dt>Robot</dt><dd>None</dd>
 </dl>
 
@@ -165,18 +165,15 @@ cd 3d-world-simulator
 git checkout e17a08a
 conda env create -f environment.yml
 conda activate 3dws
+conda env config vars set \
+  CPATH=$CONDA_PREFIX/targets/x86_64-linux/include
+conda deactivate
+conda activate 3dws
 ```
 
-`e17a08a` is the version this page was checked against. Run everything below in this folder.
+This takes about 15 minutes. `e17a08a` is the version we tested. The `CPATH` setting tells the compiler where to find CUDA's header files. Without it, the renderer can't be built. Run everything below in this folder.
 
-**On an RTX 50 GPU,** also build one of the libraries yourself, because its ready-made version doesn't support these GPUs:
-
-```bash title="Only for RTX 50 GPUs"
-mkdir -p spconv-build
-TMPDIR=$PWD/spconv-build bash env/build_spconv.sh
-```
-
-Keep the `spconv-build` folder: the library runs from there.
+**On an RTX 50 GPU,** skip the extra build step in the project's guide. It fails, and you don't need it: the ready-made library worked in our test on a GPU of that generation.
 
 #### Run the released model
 ```bash title="Download"
@@ -194,7 +191,7 @@ python scripts/rollout.py \
   --no-background --out out/released.mp4
 ```
 
-In the video, the prediction is on top. Below it is the recording, drawn by the same decoder. The last line printed is the error at the first and the last step: the average squared difference between the predicted and the recorded grid. Both should be about 0.002. A model that predicts no change at all would get 0.005 and 0.019. The first run takes longer, because the renderer has to be compiled.
+In the video, the prediction is on top. Below it is the recording, drawn by the same decoder. The last line printed is the error at the first and the last step: the average squared difference between the predicted and the recorded grid. Both should be about 0.002. A model that predicts no change at all would get 0.005 and 0.019. The first run takes about a minute longer, because the renderer has to be compiled.
 
 The video doesn't show touch. This script prints it:
 
@@ -216,10 +213,17 @@ for i, action in enumerate(rest, 1):
 
 Save it in the same folder and run `python touch.py`. The decoder makes several points per taxel, so look at how the number rises and falls: after about 17 seconds it drops to 0, because both hands have let go.
 
-To steer the robot yourself, run `python -m demo.server_fast --release hub/checkpoints` and open `http://localhost:8000`. Choose the part assembly task and the *3D particles* view to see the touch points. There they go from black (no contact) through red to yellow.
+To steer the robot yourself, start the interactive demo:
+
+```bash title="Interactive demo"
+python -m demo.server_fast --release hub/checkpoints \
+  --host 127.0.0.1
+```
+
+Then open `http://localhost:8000/?task=assembly` and wait until the model has loaded, which takes about a minute. Drag the white dot to move the right hand. Under *3D particles* you see the touch points: black without contact, then red, then yellow. The `--host` option makes sure that only your own computer can open the demo.
 
 #### Get the recordings
-Start with the trial run. It takes you through the whole training quickly, to check that every step works on your computer.
+In the trial run, you train a small world model on three recordings. It's quick, and it already predicts something you can recognize.
 
 :::tabs[wm-run]
 #### Trial run
@@ -249,41 +253,16 @@ python scripts/link_splits.py data/assembly
 All 210 recordings, 84 GB. The last command sets ten of them aside to check with.
 :::
 
-#### Train the autoencoder
-This is the encoder and the decoder.
-
-:::tabs[wm-run]
-#### Trial run
-```bash title="Trial run"
-python scripts/train_vae.py --task assembly \
-  --data-root data --datasets trial \
-  --out-dir runs/trial/vae \
-  --n-epochs 3 --iters 100 --val-iters 5 \
-  --phase-a 1 --phase-b 0 --wrist-start 2
-```
-
-The last two lines shorten the training and bring forward what normally starts later: drawing the scene (epoch 10) and using the wrist camera (epoch 70).
-
-#### Full run
-```bash title="Full run"
-python scripts/train_vae.py --task assembly \
-  --data-root data --out-dir runs/assembly/vae
-```
-
-If it gets interrupted, run it again with `--resume runs/assembly/vae/checkpoints/latest.pth`.
-:::
-
-After each epoch, it prints two errors: `train`, on the recordings it trains on, and `val`, on a few moments from those set aside. `val` is measured only every tenth epoch and repeated in between.
-
 #### Turn the recordings into grids
-Encoding every recording once, in advance, saves a lot of time later. The script skips recordings that already have a grid, so if you train the autoencoder again, delete the old grids first.
+The released encoder does this, so you only have to train the dynamics model.
 
 :::tabs[wm-run]
 #### Trial run
 ```bash title="Trial run"
+sed -i 's/batch=16/batch=2/' scripts/export_latents.py
 for part in train val; do
   python scripts/export_latents.py \
-    --vae-ckpt runs/trial/vae/checkpoints/latest.pth \
+    --vae-ckpt hub/checkpoints/assembly/vae.pth \
     --packed-dir data/trial/$part \
     --out-dir runs/trial/latents/$part
 done
@@ -291,16 +270,19 @@ done
 
 #### Full run
 ```bash title="Full run"
+sed -i 's/batch=16/batch=2/' scripts/export_latents.py
 for part in train val; do
   python scripts/export_latents.py \
-    --vae-ckpt runs/assembly/vae/checkpoints/latest.pth \
+    --vae-ckpt hub/checkpoints/assembly/vae.pth \
     --packed-dir data/assembly/$part \
     --out-dir runs/assembly/latents/$part
 done
 ```
 
-The grids take up about 19 GB. Expect this to take more than an hour.
+This should take about 2.5 hours, and the grids take up about 18 GB.
 :::
+
+The first command makes the script work through fewer moments at a time. That lowers the GPU memory it needs from 15 GB to about 2 GB.
 
 #### Train the dynamics model
 :::tabs[wm-run]
@@ -309,28 +291,28 @@ The grids take up about 19 GB. Expect this to take more than an hour.
 python scripts/train_dynamics.py \
   --latent-dir runs/trial/latents/train \
   --val-latent-dir runs/trial/latents/val \
-  --out-dir runs/trial/dynamics \
-  --tactile-alpha 20 --iters 50 --val-iters 5 \
-  --ar-schedule 1 2 --ar-schedule-epochs 1 2
+  --out-dir runs/trial/dynamics --tactile-alpha 20 \
+  --ar-schedule 1 2 3 4 --ar-schedule-epochs 2 4 6 8
 ```
+
+This trains for 8 epochs instead of 500, which takes about 15 minutes.
 
 #### Full run
 ```bash title="Full run"
 python scripts/train_dynamics.py \
   --latent-dir runs/assembly/latents/train \
   --val-latent-dir runs/assembly/latents/val \
-  --out-dir runs/assembly/dynamics \
-  --tactile-alpha 20
+  --out-dir runs/assembly/dynamics --tactile-alpha 20
 ```
 
-It can be resumed in the same way as the autoencoder.
+This should take a little over a day. If it gets interrupted, run it again with `--resume runs/assembly/dynamics/checkpoints/latest.pth`.
 :::
 
 - **`--tactile-alpha 20`** makes errors around the touch pads count 20 times as much. The released model was trained this way, but the README leaves the option out, and without it the weight is 1.
-- **`ar` in the log** is the number of its own predictions the model continues from. In the full run, it grows from 1 to 10. `train` adds up the errors of all these predictions, so it jumps whenever `ar` grows. `val` is the average per prediction.
+- **`ar` in the log** is the number of its own predictions the model continues from. It grows from 1 to 4 in the trial run and to 10 in the full run. `train` adds up the errors of all these predictions, so it jumps whenever `ar` grows. `val` is the average per prediction, on the recordings set aside.
 
 #### See what your model predicts
-Pack the two models into one folder, then run them as you ran the released ones, on a recording they have never seen. The first command fixes a bug in the packing script, which would otherwise leave out the part that decodes touch.
+Pack your dynamics model together with the released encoder and decoder, then run them on a recording your model has never seen. The first command fixes a bug in the packing script, which would otherwise leave out the part that decodes touch.
 
 :::tabs[wm-run]
 #### Trial run
@@ -338,7 +320,7 @@ Pack the two models into one folder, then run them as you ran the released ones,
 sed -i 's/tactile = ck.*/tactile = True/' \
   scripts/export_release.py
 python scripts/export_release.py --out runs/trial/task \
-  --run runs/trial/vae/checkpoints/latest.pth \
+  --run hub/checkpoints/assembly/vae.pth \
   runs/trial/dynamics/checkpoints/latest.pth \
   runs/trial/latents/val/episode_12_latents.h5 \
   data/trial/val/episode_12.hdf5
@@ -347,14 +329,18 @@ python scripts/rollout.py --task runs/trial/task \
   --out out/trial.mp4
 ```
 
-After so little training, expect only a blur.
+<figure class="sample world-clip">
+<p class="clip-cols four" aria-hidden="true"><span>1 second</span><span>3 seconds</span><span>5 seconds</span><span>8 seconds</span></p>
+<img src="/doc/assets/img/world-trial.webp?v=93b2dce0" width="1360" height="449" loading="lazy" alt="Two rows of four pictures. In the predicted row, the scene holds together for eight seconds and the right hand reaches for the blue plug as in the recording. But the arms blur, the plug loses its lower half, and a little blue appears on the white socket.">
+<figcaption>Expect something like this: the prediction on top, the recording below. The model learned from only 52 seconds of recordings, so it gets the movement right but loses details.</figcaption>
+</figure>
 
 #### Full run
 ```bash title="Full run"
 sed -i 's/tactile = ck.*/tactile = True/' \
   scripts/export_release.py
 python scripts/export_release.py --out runs/assembly/task \
-  --run runs/assembly/vae/checkpoints/latest.pth \
+  --run hub/checkpoints/assembly/vae.pth \
   runs/assembly/dynamics/checkpoints/latest.pth \
   runs/assembly/latents/val/episode_12_latents.h5 \
   data/assembly/val/episode_12.hdf5
@@ -366,6 +352,48 @@ python scripts/rollout.py --task runs/assembly/task \
 For the touch, put `runs/assembly/task` into `touch.py`.
 :::
 ::::
+
+<details class="more" id="autoencoder">
+<summary>Train your own encoder and decoder <span>For a new task, or to train everything yourself</span></summary>
+
+The released ones know only their own scene, so a new task needs new ones. They are trained together, as an *autoencoder*. As published, this doesn't fit on a GPU with 24 GB of memory. With two changes, it does:
+
+```bash title="Save GPU memory"
+sed -i 's/^N_POINTS = .*/N_POINTS = 300000/' \
+  scripts/train_vae.py
+sed -i 's/lpips_fn(r, t)/torch.utils.checkpoint.checkpoint('\
+'lpips_fn, r, t, use_reentrant=False)/' \
+  models/gsplat_render_loss.py
+```
+
+The first makes it use up to 300,000 points per moment, as in the paper, instead of 673,000. The second recomputes part of the image comparison instead of storing it, with the same result.
+
+:::tabs[wm-run]
+#### Trial run
+```bash title="Trial run"
+python scripts/train_vae.py --task assembly \
+  --data-root data --datasets trial \
+  --out-dir runs/trial/vae \
+  --n-epochs 3 --iters 100 --val-iters 5 \
+  --phase-a 1 --phase-b 0 --wrist-start 2
+```
+
+This only checks that everything fits. It takes about 5 minutes, plus a 0.5 GB download the first time. The last line of the command brings forward what normally starts later: drawing the scene (epoch 10) and using the wrist camera (epoch 70).
+
+#### Full run
+```bash title="Full run"
+python scripts/train_vae.py --task assembly \
+  --data-root data --out-dir runs/assembly/vae
+```
+
+This should take about three days on our laptop. If it gets interrupted, run it again with `--resume runs/assembly/vae/checkpoints/latest.pth`.
+:::
+
+After each epoch, it prints two errors: `train`, on the recordings it trains on, and `val`, on a few moments from those set aside. `val` is measured only in every tenth epoch and in the last, and repeated in between.
+
+Then repeat steps 4 to 6 with `runs/assembly/vae/checkpoints/latest.pth` in place of `hub/checkpoints/assembly/vae.pth`. Delete the old grids first, because the script skips recordings that already have one.
+
+</details>
 
 ## Limitations {#limits}
 

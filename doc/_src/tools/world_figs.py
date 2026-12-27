@@ -1,6 +1,7 @@
 """Pictures and the clip for the World models page: one real episode, and what 3D World Simulator's released model predicts.
 
     python world_figs.py CHECKPOINT_DIR EPISODE WORK_DIR [PACKAGES_DIR]
+    python world_figs.py trial VIDEO          the picture of the trial run, from the out/trial.mp4 its last step makes
 
 CHECKPOINT_DIR  checkpoints/assembly/ of huggingface.co/datasets/jwang771/3d-world-simulator: vae.pth and dynamics.pth
                 (loaded with weights_only=True) and seed_episode_10.h5, which holds the episode's latents and actions
@@ -436,6 +437,18 @@ def encode(work):
     save(frames[100], "clip")
 
 
+def trial(video):
+    """The tutorial's trial run: the prediction above the recording, 1, 3, 5 and 8 seconds ahead, from the second camera."""
+    v, columns = cv2.VideoCapture(video), []
+    for seconds in (1, 3, 5, 8):
+        v.set(cv2.CAP_PROP_POS_FRAMES, 10 * seconds - 1)
+        frame = v.read()[1][:, 650:, ::-1]                      # the first camera's picture is 650 pixels wide
+        half, gap = len(frame) // 2, np.full((8, frame.shape[1], 3), 255, np.uint8)
+        column = np.concatenate([frame[50:half - 20], gap, frame[half + 50:-20]])
+        columns += [column, np.full((len(column), 8, 3), 255, np.uint8)]
+    save(Image.fromarray(np.concatenate(columns[:-1], 1)), "trial", width=1360)
+
+
 def tag_versions():
     """A new version tag for every changed file, so that browsers don't show a cached one."""
     tag = lambda m: f"{m[1]}?v={hashlib.sha1((DOC / m[1].removeprefix('/doc/')).read_bytes()).hexdigest()[:8]}"
@@ -447,6 +460,9 @@ PART = (0, 1)
 
 def main():
     global PART
+    if sys.argv[1] == "trial":
+        trial(sys.argv[2])
+        return tag_versions()
     checkpoints, work = Path(sys.argv[1]), Path(sys.argv[3])
     jobs = sys.argv[5] if len(sys.argv) > 5 else "pictures,clip,encode"       # "clip:0/3" draws every third frame, to share the work
     f = h5py.File(sys.argv[2])
